@@ -1,0 +1,733 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PizzaShop\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: static/js/app.js
+msgid "%s added to cart"
+msgstr "%s added to cart"
+
+#: static/js/app.js
+msgid "%s dishes are no longer available and were skipped"
+msgstr "%s dishes are no longer available and were skipped"
+
+#: static/js/app.js
+msgid "A new code has been sent."
+msgstr "A new code has been sent."
+
+#: static/js/app.js
+msgid "Accept new orders, change their status and move sold-out dishes to the stop-list."
+msgstr "Accept new orders, change their status and move sold-out dishes to the stop-list."
+
+#: static/js/app.js
+msgid "Added to favorites"
+msgstr "Added to favorites"
+
+#: static/js/app.js
+msgid "Admin panel"
+msgstr "Admin panel"
+
+#: static/js/app.js
+msgid "Arrived cold"
+msgstr "Arrived cold"
+
+#: static/js/app.js
+msgid "Arrived hot"
+msgstr "Arrived hot"
+
+#: static/js/app.js
+msgid "Cashback balance: %s so'm"
+msgstr "Cashback balance: %s so'm"
+
+#: static/js/app.js
+msgid "Changed my mind"
+msgstr "Changed my mind"
+
+#: static/js/app.js
+msgid "Choose a table"
+msgstr "Choose a table"
+
+#: static/js/app.js
+msgid "Choose from 1 to 5 stars."
+msgstr "Choose from 1 to 5 stars."
+
+#: static/js/app.js
+msgid "Choose the date and time for your pre-order"
+msgstr "Choose the date and time for your pre-order"
+
+#: static/js/app.js
+msgid "Choose the delivery location on the map"
+msgstr "Choose the delivery location on the map"
+
+#: static/js/app.js
+msgid "Choose your arrival time"
+msgstr "Choose your arrival time"
+
+#: static/js/app.js
+msgid "Choose your gender"
+msgstr "Choose your gender"
+
+#: static/js/app.js
+msgid "Continue to menu"
+msgstr "Continue to menu"
+
+#: static/js/app.js
+msgid "Courier"
+msgstr "Courier"
+
+#: static/js/app.js
+msgid "Customer"
+msgstr "Customer"
+
+#: static/js/app.js
+msgid "Customer login"
+msgstr "Customer login"
+
+#: static/js/app.js
+msgid "Delivery takes too long"
+msgstr "Delivery takes too long"
+
+#: static/js/app.js
+msgid "Enter the 4-digit code from the SMS"
+msgstr "Enter the 4-digit code from the SMS"
+
+#: static/js/app.js
+msgid "Enter your date of birth"
+msgstr "Enter your date of birth"
+
+#: static/js/app.js
+msgid "Enter your login"
+msgstr "Enter your login"
+
+#: static/js/app.js
+msgid "Enter your name"
+msgstr "Enter your name"
+
+#: static/js/app.js
+msgid "Enter your password"
+msgstr "Enter your password"
+
+#: static/js/app.js
+msgid "Fast delivery"
+msgstr "Fast delivery"
+
+#: static/js/app.js
+msgid "Full access: dishes, prices, photos, promo codes, staff and financial reports."
+msgstr "Full access: dishes, prices, photos, promo codes, staff and financial reports."
+
+#: static/js/app.js
+msgid "Happy hours: %s −%s%"
+msgstr "Happy hours: %s −%s%"
+
+#: static/js/app.js
+msgid "Late"
+msgstr "Late"
+
+#: static/js/app.js
+msgid "Location access denied. Move the map to your building."
+msgstr "Location access denied. Move the map to your building."
+
+#: static/js/app.js
+msgid "Log in or sign up to add dishes to your cart"
+msgstr "Log in or sign up to add dishes to your cart"
+
+#: static/js/app.js
+msgid "Log in or sign up to place an order."
+msgstr "Log in or sign up to place an order."
+
+#: static/js/app.js
+msgid "Manager"
+msgstr "Manager"
+
+#: static/js/app.js
+msgid "My account"
+msgstr "My account"
+
+#: static/js/app.js
+msgid "My deliveries"
+msgstr "My deliveries"
+
+#: static/js/app.js static/js/staff.js
+msgid "No connection. Check your internet and try again."
+msgstr "No connection. Check your internet and try again."
+
+#: static/js/app.js
+msgid "Nothing found. Move the map to your building instead."
+msgstr "Nothing found. Move the map to your building instead."
+
+#: static/js/app.js
+msgid "Notifications are blocked in the browser settings"
+msgstr "Notifications are blocked in the browser settings"
+
+#: static/js/app.js
+msgid "Open admin panel"
+msgstr "Open admin panel"
+
+#: static/js/app.js
+msgid "Open my deliveries"
+msgstr "Open my deliveries"
+
+#: static/js/app.js
+msgid "Open orders board"
+msgstr "Open orders board"
+
+#: static/js/app.js
+msgid "Open: %s"
+msgstr "Open: %s"
+
+#: static/js/app.js
+msgid "Order #%s: %s"
+msgstr "Order #%s: %s"
+
+#: static/js/app.js
+msgid "Order history, saved addresses and your cashback balance."
+msgstr "Order history, saved addresses and your cashback balance."
+
+#: static/js/app.js
+msgid "Ordered by mistake"
+msgstr "Ordered by mistake"
+
+#: static/js/app.js
+msgid "Orders board"
+msgstr "Orders board"
+
+#: static/js/app.js
+msgid "Phone number updated"
+msgstr "Phone number updated"
+
+#: static/js/app.js
+msgid "PizzaShop kitchen"
+msgstr "PizzaShop kitchen"
+
+#: static/js/app.js
+msgid "Polite courier"
+msgstr "Polite courier"
+
+#: static/js/app.js
+msgid "Promotion 2+1: every 3rd pizza is free"
+msgstr "Promotion 2+1: every 3rd pizza is free"
+
+#: static/js/app.js
+msgid "Removed from favorites"
+msgstr "Removed from favorites"
+
+#: static/js/app.js
+msgid "Rude courier"
+msgstr "Rude courier"
+
+#: static/js/app.js
+msgid "See the deliveries assigned to you with the customer's address and mark them as delivered."
+msgstr "See the deliveries assigned to you with the customer's address and mark them as delivered."
+
+#: static/js/app.js
+msgid "Something went wrong. Please try again."
+msgstr "Something went wrong. Please try again."
+
+#: static/js/app.js
+msgid "Sorry, this address is outside our delivery zones. Choose another address or takeaway."
+msgstr "Sorry, this address is outside our delivery zones. Choose another address or takeaway."
+
+#: static/js/app.js
+msgid "Sorry, we do not deliver this far (%s km). Choose a closer address or takeaway."
+msgstr "Sorry, we do not deliver this far (%s km). Choose a closer address or takeaway."
+
+#: static/js/app.js
+msgid "Staff login"
+msgstr "Staff login"
+
+#: static/js/app.js
+msgid "Super Admin"
+msgstr "Super Admin"
+
+#: static/js/app.js
+msgid "Takeaway discount −%s%"
+msgstr "Takeaway discount −%s%"
+
+#: static/js/app.js
+msgid "Tasty"
+msgstr "Tasty"
+
+#: static/js/app.js
+msgid "Test mode: SMS code %s"
+msgstr "Test mode: SMS code %s"
+
+#: static/js/app.js
+msgid "The photo is too large (max 8 MB)."
+msgstr "The photo is too large (max 8 MB)."
+
+#: static/js/app.js
+msgid "Use the format +998 90 123 45 67"
+msgstr "Use the format +998 90 123 45 67"
+
+#: static/js/app.js
+msgid "Want to change the order"
+msgstr "Want to change the order"
+
+#: static/js/app.js
+msgid "We are closed now, we open today at %s · pre-orders are available"
+msgstr "We are closed now, we open today at %s · pre-orders are available"
+
+#: static/js/app.js
+msgid "We are closed now, we open tomorrow at %s · pre-orders are available"
+msgstr "We are closed now, we open tomorrow at %s · pre-orders are available"
+
+#: static/js/app.js
+msgid "We are not taking orders right now"
+msgstr "We are not taking orders right now"
+
+#: static/js/app.js
+msgid "Welcome"
+msgstr "Welcome"
+
+#: static/js/app.js
+msgid "Welcome, %s!"
+msgstr "Welcome, %s!"
+
+#: static/js/app.js
+msgid "Wrong order"
+msgstr "Wrong order"
+
+#: static/js/app.js
+msgid "Your browser cannot detect location"
+msgstr "Your browser cannot detect location"
+
+#: static/js/app.js templates/partials/cart_drawer.html
+msgid "cm"
+msgstr "cm"
+
+#: static/js/app.js
+msgid "thin dough"
+msgstr "thin dough"
+
+#: static/js/staff.js
+msgid "Accept %s so'm cash from %s?"
+msgstr "Accept %s so'm cash from %s?"
+
+#: static/js/staff.js
+msgid "Ask the customer for the 4-digit delivery code and enter it."
+msgstr "Ask the customer for the 4-digit delivery code and enter it."
+
+#: static/js/staff.js
+msgid "At the address — hand over the order"
+msgstr "At the address — hand over the order"
+
+#: static/js/staff.js
+msgid "Free: %s · On the way: %s · Offline: %s"
+msgstr "Free: %s · On the way: %s · Offline: %s"
+
+#: static/js/staff.js
+msgid "GPS off"
+msgstr "GPS off"
+
+#: static/js/staff.js
+msgid "New order!"
+msgstr "New order!"
+
+#: static/js/staff.js
+msgid "No online couriers. Ask a courier to turn on Online."
+msgstr "No online couriers. Ask a courier to turn on Online."
+
+#: static/js/staff.js templates/dashboard/courier.html templates/dashboard/manager_panel.html
+msgid "Offline"
+msgstr "Offline"
+
+#: static/js/staff.js templates/dashboard/manager_panel.html
+msgid "On the way"
+msgstr "On the way"
+
+#: static/js/staff.js
+msgid "On the way to the customer"
+msgstr "On the way to the customer"
+
+#: static/js/staff.js templates/dashboard/manager_panel.html
+msgid "Online (free)"
+msgstr "Online (free)"
+
+#: static/js/staff.js
+msgid "Order #%s delivered?"
+msgstr "Order #%s delivered?"
+
+#: static/js/staff.js
+msgid "Pass order #%s to another courier?"
+msgstr "Pass order #%s to another courier?"
+
+#: static/js/staff.js
+msgid "Payment for order #%s received on the card?"
+msgstr "Payment for order #%s received on the card?"
+
+#: static/js/staff.js
+msgid "Pick up the order at the pizzeria"
+msgstr "Pick up the order at the pizzeria"
+
+#: static/js/staff.js
+msgid "Picked up — start the route"
+msgstr "Picked up — start the route"
+
+#: static/js/staff.js
+msgid "✅ Delivered"
+msgstr "✅ Delivered"
+
+#: static/js/staff.js
+msgid "👨‍🍳 Kitchen is still cooking — press “Picked up” when you take it"
+msgstr "👨‍🍳 Kitchen is still cooking — press “Picked up” when you take it"
+
+#: static/js/staff.js
+msgid "📍 Arrived"
+msgstr "📍 Arrived"
+
+#: static/js/staff.js
+msgid "📦 Picked up"
+msgstr "📦 Picked up"
+
+#: static/js/staff.js
+msgid "🛵 On my way"
+msgstr "🛵 On my way"
+
+#: templates/accounts/profile.html
+msgid "Add a photo (optional)"
+msgstr "Add a photo (optional)"
+
+#: templates/accounts/profile.html
+msgid "Confirm"
+msgstr "Confirm"
+
+#: templates/accounts/profile.html templates/orders/pay.html
+msgid "Copy"
+msgstr "Copy"
+
+#: templates/accounts/profile.html
+msgid "Delete your account permanently?"
+msgstr "Delete your account permanently?"
+
+#: templates/accounts/profile.html
+msgid "Not set"
+msgstr "Not set"
+
+#: templates/accounts/profile.html templates/partials/_order_tracker.html
+msgid "Notifications are on"
+msgstr "Notifications are on"
+
+#: templates/accounts/profile.html
+msgid "Order pizza with my link and get a bonus!"
+msgstr "Order pizza with my link and get a bonus!"
+
+#: templates/accounts/profile.html
+msgid "Send code"
+msgstr "Send code"
+
+#: templates/accounts/profile.html
+msgid "Turn on"
+msgstr "Turn on"
+
+#: templates/core/home.html
+msgid "No dishes in this category yet."
+msgstr "No dishes in this category yet."
+
+#: templates/core/home.html
+msgid "Nothing found for “%s”"
+msgstr "Nothing found for “%s”"
+
+#: templates/dashboard/admin_zones.html
+msgid "Click on the map to add points. Points: %s"
+msgstr "Click on the map to add points. Points: %s"
+
+#: templates/dashboard/courier.html
+msgid "%s orders"
+msgstr "%s orders"
+
+#: templates/dashboard/courier.html
+msgid "Building the route…"
+msgstr "Building the route…"
+
+#: templates/dashboard/courier.html
+msgid "No orders yet. We will beep when a new one arrives 🔔"
+msgstr "No orders yet. We will beep when a new one arrives 🔔"
+
+#: templates/dashboard/courier.html
+msgid "Online"
+msgstr "Online"
+
+#: templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_panel.html
+msgid "Real-time updates are on"
+msgstr "Real-time updates are on"
+
+#: templates/dashboard/courier.html
+msgid "Turn on Online to receive orders."
+msgstr "Turn on Online to receive orders."
+
+#: templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_panel.html
+msgid "Updating every few seconds"
+msgstr "Updating every few seconds"
+
+#: templates/dashboard/courier.html
+msgid "Waiting for GPS…"
+msgstr "Waiting for GPS…"
+
+#: templates/dashboard/courier.html templates/dashboard/manager_panel.html templates/orders/track.html templates/partials/cart_drawer.html
+msgid "min"
+msgstr "min"
+
+#: templates/dashboard/courier.html templates/dashboard/manager_panel.html templates/partials/_card_options.html templates/partials/ai_recommendation.html templates/partials/cart_drawer.html
+msgid "so'm"
+msgstr "UZS"
+
+#: templates/dashboard/courier.html
+msgid "✅ Paid"
+msgstr "✅ Paid"
+
+#: templates/dashboard/courier.html
+msgid "💵 Collect cash"
+msgstr "💵 Collect cash"
+
+#: templates/dashboard/courier.html
+msgid "💵 handed over"
+msgstr "💵 handed over"
+
+#: templates/dashboard/courier.html
+msgid "💵 to hand over"
+msgstr "💵 to hand over"
+
+#: templates/dashboard/kitchen.html
+msgid "In queue: %s"
+msgstr "In queue: %s"
+
+#: templates/dashboard/kitchen.html
+msgid "Sound off"
+msgstr "Sound off"
+
+#: templates/dashboard/kitchen.html
+msgid "Sound on"
+msgstr "Sound on"
+
+#: templates/dashboard/kitchen.html
+msgid "cooking"
+msgstr "cooking"
+
+#: templates/dashboard/kitchen.html
+msgid "no courier"
+msgstr "no courier"
+
+#: templates/dashboard/kitchen.html
+msgid "waiting"
+msgstr "waiting"
+
+#: templates/dashboard/manager_panel.html
+msgid "Active schedules: %s"
+msgstr "Active schedules: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Arrived"
+msgstr "Arrived"
+
+#: templates/dashboard/manager_panel.html
+msgid "Assign to courier"
+msgstr "Assign to courier"
+
+#: templates/dashboard/manager_panel.html
+msgid "Cash to hand over: %s"
+msgstr "Cash to hand over: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Free: %s"
+msgstr "Free: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Offline: %s"
+msgstr "Offline: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "On the way: %s"
+msgstr "On the way: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Only the Super Admin can change this for all branches"
+msgstr "Only the Super Admin can change this for all branches"
+
+#: templates/dashboard/manager_panel.html
+msgid "Picked up"
+msgstr "Picked up"
+
+#: templates/dashboard/manager_panel.html
+msgid "Reassign"
+msgstr "Reassign"
+
+#: templates/dashboard/manager_panel.html
+msgid "free"
+msgstr "free"
+
+#: templates/dashboard/manager_panel.html
+msgid "today: %s"
+msgstr "today: %s"
+
+#: templates/orders/track.html
+msgid "Order closed"
+msgstr "Order closed"
+
+#: templates/orders/track.html
+msgid "The courier will appear here once they are on the way."
+msgstr "The courier will appear here once they are on the way."
+
+#: templates/orders/track.html
+msgid "signal lost, last known position"
+msgstr "signal lost, last known position"
+
+#: templates/partials/_card_options.html
+msgid "Choose the second half"
+msgstr "Choose the second half"
+
+#: templates/partials/_card_options.html
+msgid "First half: %s · %s cm. The price is that of the more expensive half."
+msgstr "First half: %s · %s cm. The price is that of the more expensive half."
+
+#: templates/partials/_card_options.html
+msgid "Half and half"
+msgstr "Half and half"
+
+#: templates/partials/_order_tracker.html
+msgid "Courier %s is on the way"
+msgstr "Courier %s is on the way"
+
+#: templates/partials/_order_tracker.html
+msgid "Enjoy your meal!"
+msgstr "Enjoy your meal!"
+
+#: templates/partials/_order_tracker.html
+msgid "Enjoy your meal! +%s so'm cashback"
+msgstr "Enjoy your meal! +%s so'm cashback"
+
+#: templates/partials/_order_tracker.html
+msgid "Notify me about the status"
+msgstr "Notify me about the status"
+
+#: templates/partials/_order_tracker.html
+msgid "Thank you for your feedback! Your rating: %s"
+msgstr "Thank you for your feedback! Your rating: %s"
+
+#: templates/partials/_order_tracker.html
+msgid "The courier is on the way"
+msgstr "The courier is on the way"
+
+#: templates/partials/_resend.html templates/partials/cart_drawer.html
+msgid "Resend the code in %s s"
+msgstr "Resend the code in %s s"
+
+#: templates/partials/auth_modal.html
+msgid "Hi, %s!"
+msgstr "Hi, %s!"
+
+#: templates/partials/cart_drawer.html
+msgid "%s of %s orders to a free pizza"
+msgstr "%s of %s orders to a free pizza"
+
+#: templates/partials/cart_drawer.html
+msgid "Add %s so'm more for free delivery"
+msgstr "Add %s so'm more for free delivery"
+
+#: templates/partials/cart_drawer.html
+msgid "Balance: %s · up to %s for this order"
+msgstr "Balance: %s · up to %s for this order"
+
+#: templates/partials/cart_drawer.html
+msgid "Book a table"
+msgstr "Book a table"
+
+#: templates/partials/cart_drawer.html
+msgid "Choose any %s cm pizza — it costs 0 so'm"
+msgstr "Choose any %s cm pizza — it costs 0 so'm"
+
+#: templates/partials/cart_drawer.html
+msgid "Choose delivery location"
+msgstr "Choose delivery location"
+
+#: templates/partials/cart_drawer.html
+msgid "Choose “%s”"
+msgstr "Choose “%s”"
+
+#: templates/partials/cart_drawer.html
+msgid "Comment for the courier (e.g. call when you arrive)"
+msgstr "Comment for the courier (e.g. call when you arrive)"
+
+#: templates/partials/cart_drawer.html
+msgid "Comment for the order"
+msgstr "Comment for the order"
+
+#: templates/partials/cart_drawer.html
+msgid "Delivery address"
+msgstr "Delivery address"
+
+#: templates/partials/cart_drawer.html
+msgid "Delivery: %s so'm"
+msgstr "Delivery: %s so'm"
+
+#: templates/partials/cart_drawer.html
+msgid "Detecting address…"
+msgstr "Detecting address…"
+
+#: templates/partials/cart_drawer.html
+msgid "Free"
+msgstr "Free"
+
+#: templates/partials/cart_drawer.html
+msgid "Happy hours until %s"
+msgstr "Happy hours until %s"
+
+#: templates/partials/cart_drawer.html
+msgid "Log in to use your cashback"
+msgstr "Log in to use your cashback"
+
+#: templates/partials/cart_drawer.html
+msgid "Mark your building on the map"
+msgstr "Mark your building on the map"
+
+#: templates/partials/cart_drawer.html
+msgid "Place order"
+msgstr "Place order"
+
+#: templates/partials/cart_drawer.html
+msgid "Send the code again"
+msgstr "Send the code again"
+
+#: templates/partials/cart_drawer.html
+msgid "Takeaway discount −%s% is applied automatically"
+msgstr "Takeaway discount −%s% is applied automatically"
+
+#: templates/partials/cart_drawer.html
+msgid "We are closed now, we open at %s. Choose a time and we will deliver your pre-order."
+msgstr "We are closed now, we open at %s. Choose a time and we will deliver your pre-order."
+
+#: templates/partials/cart_drawer.html
+msgid "We will send a 4-digit code by SMS."
+msgstr "We will send a 4-digit code by SMS."
+
+#: templates/partials/cart_drawer.html
+msgid "Working hours: %s"
+msgstr "Working hours: %s"
+
+#: templates/partials/cart_drawer.html
+msgid "closed"
+msgstr "closed"
+
+#: templates/partials/cart_drawer.html
+msgid "free delivery"
+msgstr "free delivery"
+
+#: templates/partials/cart_drawer.html
+msgid "km"
+msgstr "km"
+
+#: templates/partials/pizza_card.html
+msgid "reviews: %s"
+msgstr "reviews: %s"
+
+#: templates/partials/theme_toggle.html
+msgid "Switch to dark mode"
+msgstr "Switch to dark mode"
+
+#: templates/partials/theme_toggle.html
+msgid "Switch to light mode"
+msgstr "Switch to light mode"

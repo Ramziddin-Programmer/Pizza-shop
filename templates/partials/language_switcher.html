@@ -1,0 +1,28 @@
+{% load i18n %}
+{# Til tanlash: har bir til — shu sahifaning o'sha tildagi manzili (/ → /ru/ → /en/). Joriy bo'lim (#menu) saqlanadi. #}
+<div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+  <button type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="true"
+          aria-label="{% translate 'Language' %}: {{ current_language.name }}"
+          class="flex h-10 items-center gap-1.5 rounded-full border border-white/10 px-3 text-sm font-semibold text-brand-light transition hover:border-brand-light/60">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+    </svg>
+    <span>{{ current_language.short }}</span>
+  </button>
+  <ul x-cloak x-show="open" x-transition.origin.top.right role="menu"
+      class="popup absolute right-0 top-12 z-50 w-44 p-1.5">
+    {% for lang in languages %}
+      <li role="none">
+        <a role="menuitemradio" aria-checked="{{ lang.active|yesno:'true,false' }}" href="{{ lang.url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}"
+           @click="$el.href = $el.href.split('#')[0] + location.hash"
+           class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition hover:bg-white/5 {% if lang.active %}text-brand-light{% endif %}">
+          <span>{{ lang.name }}</span>
+          <span class="flex items-center gap-2 text-xs text-brand-muted">
+            {{ lang.short }}
+            {% if lang.active %}<svg class="h-4 w-4 text-brand-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{% endif %}
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

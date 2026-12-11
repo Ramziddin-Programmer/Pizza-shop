@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Inventory" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-[32px] font-extrabold">{% translate "Inventory" %}</h1>
+      <p class="mt-1 max-w-3xl text-sm text-brand-muted">{% translate "Each branch has its own stock. When the cook starts an order, the ingredients of its recipe are written off from that branch (for example, a pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient runs out, the dishes that use it go to this branch's stop-list automatically and come back after restocking." %}</p>
+    </div>
+    {% include "dashboard/_branch_switch.html" %}
+  </div>
+
+  {% if branch %}
+  {% if stopped %}
+    <div class="mt-6 rounded-2xl border border-red-400/30 bg-red-500/10 p-4 text-sm" role="status">
+      <p class="font-semibold text-red-200">🚫 {% blocktranslate with name=branch.name %}Automatically on the stop-list in “{{ name }}”{% endblocktranslate %}</p>
+      <p class="mt-1 text-red-100/80">{% for p in stopped %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    </div>
+  {% endif %}
+
+  <div class="popup mt-6 overflow-x-auto p-2">
+    <table class="w-full min-w-[900px] text-left text-sm">
+      <thead class="text-xs text-brand-muted">
+        <tr><th class="p-3">{% translate "Ingredient" %}</th><th class="p-3 text-right">{% translate "In stock" %}</th><th class="p-3">{% translate "Used in" %}</th><th class="p-3">{% translate "Restock" %}</th><th class="p-3">{% translate "Stocktaking" %}</th><th class="p-3">{% translate "Low-stock alert at" %}</th></tr>
+      </thead>
+      <tbody class="divide-y divide-white/5">
+        {% for i in ingredients %}
+          <tr class="{% if i.state == 'out' %}bg-red-500/10{% elif i.state == 'low' %}bg-amber-500/10{% endif %}">
+            <td class="p-3">
+              <p class="font-semibold">{{ i.name }}</p>
+              <p class="text-[11px] {% if i.state == 'out' %}text-red-300{% elif i.state == 'low' %}text-amber-300{% elif i.state == 'ok' %}text-emerald-300{% else %}text-white/40{% endif %}">
+                {% if i.state == 'out' %}⛔ {% translate "Out of stock" %}{% elif i.state == 'low' %}⚠️ {% translate "Running low" %}{% elif i.state == 'ok' %}✅ {% translate "Enough" %}{% else %}{% translate "Not tracked" %}{% endif %}
+              </p>
+            </td>
+            <td class="p-3 text-right font-bold tabular-nums">{% if i.branch_stock %}{{ i.branch_stock.stock|floatformat:"-2" }} {{ i.get_unit_display }}{% else %}—{% endif %}</td>
+            <td class="max-w-[220px] p-3 text-xs text-brand-muted">{{ i.dishes|join:", "|default:"—" }}</td>
+            <td class="p-3">
+              <form method="post" class="flex gap-1">{% csrf_token %}<input type="hidden" name="id" value="{{ i.pk }}"><input type="hidden" name="action" value="add"><input type="hidden" name="branch" value="{{ branch.pk }}">
+                <input type="number" name="amount" min="0.01" step="any" required class="auth-input !h-9 w-24 !px-2 text-sm" placeholder="+" aria-label="{% translate 'Restock' %}: {{ i.name }}">
+                <button class="btn-grad h-9 !px-3 text-xs">{% translate "Add" %}</button></form>
+            </td>
+            <td class="p-3">
+              <form method="post" class="flex gap-1">{% csrf_token %}<input type="hidden" name="id" value="{{ i.pk }}"><input type="hidden" name="action" value="set"><input type="hidden" name="branch" value="{{ branch.pk }}">
+                <input type="number" name="amount" min="0" step="any" required class="auth-input !h-9 w-24 !px-2 text-sm" placeholder="=" aria-label="{% translate 'Stocktaking' %}: {{ i.name }}">
+                <button class="btn-outline h-9 !px-3 text-xs">{% translate "Set" %}</button></form>
+            </td>
+            <td class="p-3">
+              <form method="post" class="flex gap-1">{% csrf_token %}<input type="hidden" name="id" value="{{ i.pk }}"><input type="hidden" name="action" value="threshold"><input type="hidden" name="branch" value="{{ branch.pk }}">
+                <input type="number" name="amount" min="0" step="any" required class="auth-input !h-9 w-20 !px-2 text-sm" value="{% if i.branch_stock %}{{ i.branch_stock.low_stock_threshold|floatformat:'-2' }}{% endif %}" placeholder="min" aria-label="{% translate 'Low-stock alert at' %}: {{ i.name }}">
+                <button class="btn-outline h-9 !px-3 text-xs">OK</button></form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="p-6 text-center text-brand-muted">{% translate "No ingredients yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if recipe_products is not None %}
+  {# ---------------- Retseptlar (faqat Super Admin) ---------------- #}
+  <div class="popup mt-8 p-6">
+    <h2 class="text-xl font-semibold">📋 {% translate "Recipes" %}</h2>
+    <p class="mt-1 text-xs text-brand-muted">{% translate "How much of each ingredient one portion of a dish takes. Leave the size empty — the line applies to all sizes; a line for a specific size takes priority. Extra toppings are written off by their “extra portion”." %}</p>
+
+    <form method="post" class="mt-5 grid gap-3 md:grid-cols-[2fr_1fr_2fr_1fr_auto]" x-data="{ product: '' }">
+      {% csrf_token %}<input type="hidden" name="action" value="recipe_save">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}
+      <select name="product" required class="auth-input !h-10 text-sm" x-model="product" aria-label="{% translate 'Dish' %}">
+        <option value="">{% translate "Dish" %}…</option>
+        {% for p in recipe_products %}<option value="{{ p.pk }}">{{ p.name }}</option>{% endfor %}
+      </select>
+      <select name="size" class="auth-input !h-10 text-sm" aria-label="{% translate 'Size' %}">
+        <option value="">{% translate "All sizes" %}</option>
+        {% for p in recipe_products %}{% for s in p.sizes.all %}<option value="{{ s.pk }}" x-show="product == '{{ p.pk }}'">{{ s.display_name }}</option>{% endfor %}{% endfor %}
+      </select>
+      <select name="ingredient" required class="auth-input !h-10 text-sm" aria-label="{% translate 'Ingredient' %}">
+        <option value="">{% translate "Ingredient" %}…</option>
+        {% for i in ingredients %}<option value="{{ i.pk }}">{{ i.name }} ({{ i.get_unit_display }})</option>{% endfor %}
+      </select>
+      <input type="number" name="quantity" min="0.01" step="any" required class="auth-input !h-10 text-sm" placeholder="300" aria-label="{% translate 'Quantity' %}">
+      <button class="btn-grad h-10 !px-5 text-sm">{% translate "Save" %}</button>
+    </form>
+
+    <div class="mt-6 flex flex-col gap-2">
+      {% for p in recipe_products %}
+        <details class="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
+          <summary class="cursor-pointer font-medium">{{ p.name }} <span class="text-xs text-brand-muted">· {{ p.recipe.all|length }}</span></summary>
+          <ul class="mt-3 flex flex-col gap-1 text-sm">
+            {% for r in p.recipe.all %}
+              <li class="flex items-center justify-between gap-3">
+                <span>{{ r.ingredient.name }} — <b>{{ r.quantity|floatformat:"-2" }} {{ r.ingredient.get_unit_display }}</b>
+                  <span class="text-xs text-brand-muted">{% if r.size %}({{ r.size.display_name }}){% else %}({% translate "all sizes" %}){% endif %}</span></span>
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="recipe_delete"><input type="hidden" name="id" value="{{ r.pk }}">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}
+                  <button class="h-8 rounded-full px-3 text-xs text-red-300 hover:bg-red-500/10" data-confirm="{% filter force_escape %}{% translate "Delete?" %}{% endfilter %}">{% translate "Delete" %}</button></form>
+              </li>
+            {% empty %}
+              <li class="text-xs text-brand-muted">{% translate "No recipe yet — this dish does not change the stock." %}</li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

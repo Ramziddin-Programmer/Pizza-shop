@@ -1,0 +1,15 @@
+{% load i18n %}{# Buyurtma manzili + GPS + xarita havolalari (menejer va kuryer uchun) #}
+{% if order.delivery_type == "delivery" %}
+  <p class="text-sm">📍 {{ order.address_text|default:"—" }}{% if order.address_details %}, {{ order.address_details }}{% endif %}</p>
+  {% if order.map_links %}
+    {% if order.latitude is not None %}<p class="mt-1 font-mono text-xs text-brand-muted">GPS: {{ order.latitude }}, {{ order.longitude }}{% if order.distance_km %} · {{ order.distance_km }} km{% endif %}</p>{% endif %}
+    <div class="mt-2 flex flex-wrap gap-2 text-xs">
+      <a href="{{ order.map_links.yandex }}" target="_blank" rel="noopener" class="btn-outline h-8 !px-4">Yandex Maps</a>
+      <a href="{{ order.map_links.google }}" target="_blank" rel="noopener" class="btn-outline h-8 !px-4">Google Maps</a>
+    </div>
+  {% endif %}
+{% elif order.delivery_type == "table" %}
+  <p class="text-sm">🍽 {% blocktranslate with n=order.table_number g=order.guests_count %}Table #{{ n }}, guests: {{ g }}{% endblocktranslate %}{% if order.scheduled_at %} · {{ order.scheduled_at|date:"d.m H:i" }}{% endif %}</p>
+{% else %}
+  <p class="text-sm">🛍 {% translate "Takeaway" %}</p>
+{% endif %}

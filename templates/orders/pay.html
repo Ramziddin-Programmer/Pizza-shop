@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# Karta / Click to'lovi: filialning karta raqami (Super Admin kiritgan) yoki Click havolasi, summa, "To'ladim" #}
+{% block title %}{% blocktranslate with id=order.pk %}Payment for order #{{ id }}{% endblocktranslate %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-xl py-10 md:py-14" x-data="{ copied: '' }">
+  <a href="{% url 'orders:track' order.public_id %}" class="text-sm text-brand-muted transition hover:text-brand-light">← {% translate "Order tracking" %}</a>
+  <h1 class="mt-4 text-[32px] font-extrabold">💳 {% blocktranslate with id=order.pk %}Payment for order #{{ id }}{% endblocktranslate %}</h1>
+
+  {% if order.status != "pending_payment" %}
+    <div class="popup mt-6 p-6 text-center">
+      <p class="text-4xl">✅</p>
+      <p class="mt-2 text-lg font-bold">{% if order.status == "cancelled" %}{% translate "The order was cancelled." %}{% else %}{% translate "Payment confirmed — the order is being prepared!" %}{% endif %}</p>
+      <a href="{% url 'orders:track' order.public_id %}" class="btn-grad mt-5 h-11 !px-6 text-sm">{% translate "Track the order" %}</a>
+    </div>
+  {% else %}
+    <div class="popup mt-6 p-6">
+      <p class="text-sm text-brand-muted">{% translate "Amount to pay" %}</p>
+      <p class="text-4xl font-black text-brand-light">{{ order.total|floatformat:"0g" }} <span class="text-lg font-semibold">{% translate "so'm" %}</span></p>
+      {% if branch %}<p class="mt-1 text-xs text-brand-muted">🏪 {{ branch.name }} · {{ branch.address }}</p>{% endif %}
+
+      {% if branch.click_link %}
+        <a href="{{ branch.click_link }}" target="_blank" rel="noopener" class="btn-grad mt-6 h-12 w-full text-base font-bold">⚡ {% translate "Pay via Click" %}</a>
+      {% endif %}
+
+      {% if branch.card_number %}
+        <div class="mt-6 rounded-2xl bg-white/5 p-4">
+          <p class="text-xs text-brand-muted">{% translate "Transfer to the card" %}</p>
+          <p class="mt-1 flex flex-wrap items-center gap-3 font-mono text-2xl font-bold tracking-wider">
+            <span>{{ branch.card_number }}</span>
+            <button type="button" class="btn-outline h-8 !px-3 text-xs" @click="navigator.clipboard.writeText('{{ branch.card_number|cut:' ' }}'); copied = 'card'" x-text="copied === 'card' ? '✓' : gettext('Copy')"></button>
+          </p>
+          {% if branch.card_holder %}<p class="mt-1 text-sm">{{ branch.card_holder }}</p>{% endif %}
+          <p class="mt-3 text-xs text-brand-muted">{% blocktranslate with id=order.pk %}In the transfer comment write the order number: #{{ id }}{% endblocktranslate %}</p>
+        </div>
+      {% endif %}
+
+      {% if not branch.card_number and not branch.click_link %}
+        <p class="mt-6 rounded-2xl bg-amber-500/15 p-4 text-sm text-amber-100">{% translate "Card details for this branch are not set yet. Our operator will call you to arrange the payment." %}</p>
+      {% endif %}
+
+      {% if order.payment_claimed_at %}
+        <p class="mt-6 rounded-2xl bg-emerald-500/15 p-4 text-sm text-emerald-100">⏳ {% translate "Thank you! The manager is checking the payment. As soon as it is confirmed, the order goes to the kitchen." %}</p>
+      {% elif is_owner %}
+        <form method="post" action="{% url 'orders:pay_claim' order.public_id %}" class="mt-6">
+          {% csrf_token %}
+          <button class="btn-outline h-12 w-full text-base font-bold">✅ {% translate "I have paid" %}</button>
+        </form>
+        <p class="mt-2 text-center text-xs text-brand-muted">{% translate "Press after the transfer — the manager will check the card and confirm." %}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

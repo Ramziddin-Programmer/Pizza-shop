@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# Audit Log — faqat Super Admin. Yozuvlarni o'zgartirib / o'chirib bo'lmaydi (kodda ham, bazada ham — trigger). #}
+{% block title %}{% translate "Audit Log" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">🛡 {% translate "Audit Log" %}</h1>
+  <p class="mt-1 text-sm text-brand-muted">{% translate "Who logged in, who created staff, who reset a password, who changed a price or an order — with IP and time. Records cannot be edited or deleted." %}</p>
+
+  <form method="get" class="mt-5 flex flex-wrap gap-2">
+    <select name="action" class="auth-input !h-10 !w-auto" aria-label="{% translate 'Action' %}">
+      <option value="">{% translate "All actions" %}</option>
+      {% for value, label in actions %}<option value="{{ value }}" {% if current_action == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <input name="q" value="{{ q }}" class="auth-input !h-10 !w-64" placeholder="{% translate 'Who, object, IP…' %}">
+    <button class="btn-grad h-10 !px-5 text-sm">{% translate "Filter" %}</button>
+  </form>
+
+  <div class="popup mt-4 overflow-x-auto p-2">
+    <table class="w-full min-w-[900px] text-left text-sm">
+      <thead class="text-xs text-brand-muted"><tr>
+        <th class="px-3 py-2">{% translate "Time" %}</th><th>{% translate "Who" %}</th><th>{% translate "Action" %}</th><th>{% translate "Object" %}</th><th>{% translate "Changes" %}</th><th>IP</th>
+      </tr></thead>
+      <tbody>
+        {% for log in page %}
+          <tr class="border-t border-white/5 align-top">
+            <td class="whitespace-nowrap px-3 py-2 text-xs">{{ log.created_at|date:"d.m.Y H:i:s" }}</td>
+            <td class="py-2">{{ log.actor_repr|default:"—" }}<br><span class="text-[11px] text-brand-muted">{{ log.actor_role }}</span></td>
+            <td class="py-2"><span class="rounded-full px-2 py-0.5 text-xs {% if log.action == 'login_failed' or log.action == 'lockout' or log.action == 'delete' or log.action == 'cancel' %}bg-red-500/15 text-red-200{% elif log.action == 'password_reset' or log.action == 'password_change' or log.action == 'role_change' %}bg-amber-500/15 text-amber-100{% elif log.action == 'price_change' or log.action == 'payment_confirm' or log.action == 'cash_handover' %}bg-sky-500/15 text-sky-100{% else %}bg-white/10{% endif %}">{{ log.get_action_display }}</span></td>
+            <td class="py-2 text-xs">{{ log.object_repr|default:"—" }}<br><span class="text-brand-muted">{{ log.object_type }}{% if log.object_id %} #{{ log.object_id }}{% endif %}</span></td>
+            <td class="max-w-[320px] py-2 text-xs">
+              {% for key, pair in log.changes.items %}<div><b>{{ key }}</b>: {{ pair.0|default:"∅" }} → {{ pair.1|default:"∅" }}</div>{% endfor %}
+              {% if log.note %}<div class="text-brand-muted">{{ log.note }}</div>{% endif %}
+            </td>
+            <td class="whitespace-nowrap py-2 font-mono text-xs">{{ log.ip|default:"—" }}</td>
+          </tr>
+        {% empty %}<tr><td colspan="6" class="px-3 py-4 text-brand-muted">{% translate "No records." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page.has_other_pages %}
+    <div class="mt-4 flex items-center justify-center gap-3 text-sm">
+      {% if page.has_previous %}<a class="btn-outline h-9 !px-4" href="?page={{ page.previous_page_number }}&action={{ current_action|urlencode }}&q={{ q|urlencode }}">←</a>{% endif %}
+      <span class="text-brand-muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a class="btn-outline h-9 !px-4" href="?page={{ page.next_page_number }}&action={{ current_action|urlencode }}&q={{ q|urlencode }}">→</a>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

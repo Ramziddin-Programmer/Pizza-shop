@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static i18n pizza_tags %}
+{# Taom sahifasi: /menu/<slug>/ (apps/catalog/pages.py). SEO: sarlavha, tavsif, Open Graph, schema.org Product. #}
+
+{% block title %}{{ product.name }} — {{ site.name }}{% endblock %}
+{% block meta_description %}{% if product.description %}{{ product.description }}{% else %}{{ product.name }} — {% translate "order with delivery in 30 minutes" %}{% endif %} · {% translate "from" %} {{ product_data.sizes.0.price|num }} {% translate "so'm" %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
+{% block og %}
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{{ product.name }} — {{ site.name }}">
+  <meta property="og:description" content="{{ product.description|default:product.name }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {% if product.image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ product.image.url }}">{% endif %}
+  <meta property="product:price:amount" content="{{ product_data.sizes.0.price|floatformat:0 }}">
+  <meta property="product:price:currency" content="UZS">
+{% endblock %}
+
+{% block content %}
+<section class="pt-10 md:pt-14">
+  <nav class="text-sm text-brand-muted" aria-label="{% translate 'Breadcrumbs' %}">
+    <a href="{% url 'core:home' %}#menu" class="transition hover:text-brand-light">{% translate "Menu" %}</a>
+    <span class="mx-1.5">›</span><span>{{ product.category.name }}</span>
+    <span class="mx-1.5">›</span><span class="text-white">{{ product.name }}</span>
+  </nav>
+
+  <article x-data="pizzaCard({{ product.id }})" class="mt-8 grid items-center gap-10 lg:grid-cols-2">
+    <div class="relative mx-auto w-full max-w-[460px]">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" width="460" height="460" fetchpriority="high"
+           class="w-full object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)] {% if not product_data.available %}opacity-50 grayscale{% endif %}">
+      <button type="button" class="fav-btn !right-4 !top-4" :class="p.favorite && 'is-active'" @click="toggleFavorite()"
+              :aria-pressed="p.favorite" aria-label="{% translate 'Favorites' %}">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2.1 4.5 5.9 4.5c2.2 0 3.5 1.2 4.1 2.2.3.5.9.5 1.2 0 .6-1 1.9-2.2 4.1-2.2 3.8 0 5.6 3.9 3.9 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <h1 class="text-[36px] font-extrabold leading-tight md:text-[48px]">{{ product.name }}</h1>
+      {% if product_data.reviewsCount %}
+        <p class="mt-2 text-sm text-amber-300">★ {{ product_data.rating }} · {% blocktranslate with n=product_data.reviewsCount %}reviews: {{ n }}{% endblocktranslate %}</p>
+      {% endif %}
+      {% if product.description %}<p class="mt-4 max-w-lg text-brand-muted">{{ product.description }}</p>{% endif %}
+
+      {% if product_data.combo %}
+        <div class="mt-5 w-full max-w-lg rounded-2xl border border-brand/30 bg-brand/10 p-4 text-left text-sm">
+          <p class="font-semibold">🎁 {% translate "The set includes" %}</p>
+          <ul class="mt-2 list-inside list-disc text-brand-muted">{% for line in product_data.combo %}<li>{{ line }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+
+      <div class="mt-6 flex gap-4" role="group" aria-label="{% translate 'Size' %}">
+        <template x-for="s in p.sizes" :key="s.id">
+          <button type="button" class="size-dot min-w-11 px-2" :class="s.id === sizeId && 'is-active'"
+                  @click="sizeId = s.id" :aria-pressed="s.id === sizeId" x-text="s.label"></button>
+        </template>
+      </div>
+
+      <div class="lg:[&>div]:items-start">{% include "partials/_card_options.html" %}</div>
+
+      {% if product_data.ingredients %}
+        <div class="mt-5 w-full max-w-lg" x-show="!halfId">
+          <p class="text-xs text-brand-muted">+ {% translate "Ingredients" %}</p>
+          <div class="mt-2 flex flex-wrap justify-center gap-2 lg:justify-start">
+            <template x-for="ing in p.ingredients" :key="ing.id">
+              <button type="button" class="rounded-full border px-3 py-1.5 text-xs transition"
+                      :class="extras.includes(ing.id) ? 'border-brand bg-brand/20 text-white' : 'border-white/15 text-brand-muted hover:border-white/40'"
+                      @click="toggleExtra(ing.id)" x-text="ing.name + ' +' + formatSum(ing.price)"></button>
+            </template>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="mt-8 flex items-center gap-6">
+        <p class="text-[32px] font-bold leading-none">
+          <span x-text="formatSum(total)">{{ product_data.sizes.0.price|num }}</span><sup class="ml-1 text-xs font-medium text-brand-light">{% translate "so'm" %}</sup>
+        </p>
+        <div class="flex items-center gap-3">
+          <button type="button" class="qty-minus" @click="dec()" aria-label="{% translate 'Decrease' %}">−</button>
+          <span class="w-5 text-center" x-text="qty">1</span>
+          <button type="button" class="qty-plus" @click="inc()" aria-label="{% translate 'Increase' %}">+</button>
+        </div>
+      </div>
+      <button type="button" class="btn-grad mt-6 h-12 w-full max-w-xs text-base" @click="order()" {% if not product_data.available %}disabled{% endif %}>
+        <span x-show="!justAdded">{% if product_data.available %}{% translate "Add to cart" %}{% else %}{% translate "Sold out" %}{% endif %}</span>
+        <span x-cloak x-show="justAdded">{% translate "Added" %} ✓</span>
+      </button>
+      <p class="mt-4 text-xs text-brand-muted">🛵 {% translate "Delivery in 30 minutes" %} · {{ site.working_hours_display }}</p>
+    </div>
+  </article>
+
+  {% if reviews %}
+  <section class="mt-20">
+    <h2 class="text-2xl font-bold">{% translate "Reviews" %}</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {% for r in reviews %}
+        <div class="popup p-5 text-sm">
+          <div class="flex justify-between"><b>{{ r.name }}</b><span class="text-xs text-brand-muted">{{ r.date }}</span></div>
+          <p class="text-amber-400">{% for _ in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+          {% if r.text %}<p class="mt-1 text-white/80">{{ r.text }}</p>{% endif %}
+          {% if r.photo %}<img src="{{ r.photo }}" alt="" loading="lazy" class="mt-2 max-h-48 rounded-2xl object-cover">{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if related %}
+  <section class="mt-20">
+    <h2 class="text-2xl font-bold">{% translate "You may also like" %}</h2>
+    <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {% for p in related %}{% include "partials/pizza_card.html" with p=p in_menu=False %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</section>
+
+{{ products_data|json_script:"products-data" }}
+{% endblock %}
+
+{% block jsonld %}{% for item in jsonld %}<script type="application/ld+json">{{ item|jsonld }}</script>{% endfor %}{% endblock %}

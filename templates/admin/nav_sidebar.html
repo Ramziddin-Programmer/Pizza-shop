@@ -1,0 +1,60 @@
+{% load i18n static admin_theme %}
+{% comment %}
+  Yon menyu (Django'ning standart nav_sidebar.html o'rniga). Har bir ilova — yig'iladigan guruh, har bir model — ikonli havola.
+  Joriy sahifa guruhi ochiq turadi. Qidiruv va mobil ochish/yopish — static/js/admin.js
+{% endcomment %}
+<div class="pz-sidebar-backdrop" data-pz-sidebar-close></div>
+<aside id="pz-sidebar" class="pz-sidebar" aria-label="{% translate 'Sidebar' %}">
+  <div class="pz-sidebar-head">
+    <a href="{% url 'admin:index' %}" class="pz-brand">
+      <img src="{% static 'img/logo.svg' %}" alt="{{ site_header|default:'PizzaShop' }}" width="132" height="27">
+      <span class="pz-brand-badge">Admin</span>
+    </a>
+    <button type="button" class="pz-iconbtn pz-sidebar-x" data-pz-sidebar-close aria-label="{% translate 'Close' %}">{% pz_icon "x" %}</button>
+  </div>
+
+  <label class="pz-search">
+    {% pz_icon "search" %}
+    <input type="search" data-pz-filter placeholder="{% translate 'Search sections…' %}" aria-label="{% translate 'Search sections…' %}">
+  </label>
+
+  <nav class="pz-nav">
+    {% url 'admin:index' as admin_index %}
+    <a href="{{ admin_index }}" class="pz-nav-link{% if request.path == admin_index %} is-active{% endif %}">
+      {% pz_icon "dashboard" %}<span>{% translate 'Dashboard' %}</span>
+    </a>
+
+    {% pz_panels as panel_groups %}
+    {% for group in panel_groups %}
+      <div class="pz-nav-label">{{ group.label }}</div>
+      {% for p in group.items %}
+        <a href="{{ p.url }}" class="pz-nav-link{% if p.active %} is-active{% endif %}" data-pz-item>{% pz_icon p.icon %}<span>{{ p.label }}</span></a>
+      {% endfor %}
+    {% endfor %}
+
+    <div class="pz-nav-label">{% translate 'Data' %}</div>
+    {% for app in available_apps %}
+      <details class="pz-nav-group" data-pz-group{% if app.app_url in request.path|urlencode %} open{% endif %}>
+        <summary class="pz-nav-link">
+          {% pz_app_icon app.app_label %}<span>{{ app.name }}</span>{% pz_icon "chevron" "pz-icon pz-icon--sm pz-caret" %}
+        </summary>
+        <div class="pz-nav-sub">
+          {% for model in app.models %}
+            {% if model.admin_url %}
+              <a href="{{ model.admin_url }}" data-pz-item
+                 class="pz-nav-sublink{% if model.admin_url in request.path|urlencode %} is-active{% endif %}"
+                 {% if model.admin_url in request.path|urlencode %}aria-current="page"{% endif %}>
+                {% pz_model_icon app.app_label model.object_name "pz-icon pz-icon--sm" %}<span>{{ model.name }}</span>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </details>
+    {% endfor %}
+    <p class="pz-nav-empty" data-pz-empty hidden>{% translate 'Nothing found' %}</p>
+  </nav>
+
+  {% if site_url %}
+    <a href="{{ site_url }}" class="pz-sidebar-foot" target="_blank" rel="noopener">{% pz_icon "external" %}<span>{% translate 'Open the website' %}</span></a>
+  {% endif %}
+</aside>

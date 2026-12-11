@@ -1,0 +1,27 @@
+# Aniq versiyalar (==): serverga aynan lokal sinalgan (testlardan o'tgan) versiyalar o'rnatiladi.
+# Yangilash: versiyani o'zgartiring → pip install -r requirements.txt → python manage.py test → keyin deploy.
+Django==5.2.19                  # LTS (2028-yil apreligacha xavfsizlik yangilanishlari)
+Pillow==13.0.0                  # ImageField + WebP konvertatsiya
+python-dotenv==1.2.4
+dj-database-url==3.1.2
+psycopg[binary]==3.3.9          # PostgreSQL (production)
+django-modeltranslation==0.20.6 # bazadagi matnlar 3 tilda
+django-axes==8.3.1              # login urinishlarini cheklash
+polib==1.2.0                    # tools/i18n.py: .po → .mo (gettext o'rnatmasdan)
+aiogram==3.24.0                 # Telegram bot (3.25+ Python 3.12.0 da import xatosi beradi)
+argon2-cffi==25.1.0             # Argon2 parol xeshlari
+google-auth==2.63.3
+requests==2.34.2
+openpyxl==3.1.5                 # moliya hisobotlari: Excel (.xlsx) eksport
+
+# --- Production / infratuzilma ---
+whitenoise==6.12.0              # statik fayllarni gunicorn o'zi siqib beradi
+redis==8.2.0                    # kesh: OTP kodlari, rate limit (REDIS_URL)
+sentry-sdk==3.0.2               # xatolarni kuzatish (SENTRY_DSN bo'lsa)
+pywebpush==2.5.0                # PWA push-bildirishnomalar (VAPID)
+
+# --- Real-time (WebSocket) va QR chek ---
+channels==4.3.2                 # Django Channels: xodim panellari WebSocket orqali yangilanadi
+channels-redis==4.3.0           # kanal qatlami (REDIS_URL) — web va bot jarayonlari orasida hodisalar
+daphne==4.2.3                   # ASGI server (HTTP + WebSocket): `runserver` ham, Docker web servisi ham
+segno==1.6.6                    # chekdagi QR-kodlar (SVG, tashqi servissiz)

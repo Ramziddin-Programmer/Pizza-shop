@@ -1,0 +1,111 @@
+{% load static i18n %}
+{# Ish vaqti qatori — oddiy oqimda, skroll bilan birga ketadi. U ekrandan chiqqanda navbar "glass" holatiga o'tadi #}
+<div id="top-bar" class="border-b border-white/5 transition-colors"
+     x-data="workHours('{{ site.opening_time|time:'H:i' }}', '{{ site.closing_time|time:'H:i' }}', {{ site.accept_orders|yesno:'true,false' }})"
+     :class="!isOpen && 'border-transparent bg-brand-grad'">
+  <div class="container flex h-9 items-center justify-between text-xs text-brand-muted" :class="!isOpen && '!text-white font-semibold'">
+    <p class="flex items-center gap-2">
+      <span class="relative flex h-2 w-2">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" :class="isOpen ? 'bg-emerald-400' : 'hidden'"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full {% if site.is_open %}bg-emerald-400{% else %}bg-red-500{% endif %}"
+              :class="isOpen ? 'bg-emerald-400' : 'bg-red-500'"></span>
+      </span>
+      <span x-text="label">{% if site.is_open %}{% blocktranslate with hours=site.working_hours_display %}Open: {{ hours }}{% endblocktranslate %}{% else %}{% blocktranslate with time=site.opening_time|time:'H:i' %}Closed now · opens at {{ time }}{% endblocktranslate %}{% endif %}</span>
+    </p>
+    <a href="tel:{{ site.phone|cut:' ' }}" class="transition hover:text-brand-light">{{ site.phone }}</a>
+  </div>
+</div>
+
+{# Asosiy navbar — qotib turadi (sticky). Skrollda: yarim shaffof fon + backdrop-blur (static/src/input.css → .nav-shell) #}
+<header x-data="navbar" class="nav-shell sticky top-0 z-40" :class="scrolled && 'is-scrolled'">
+  <nav class="container flex h-[88px] items-center justify-between gap-3 transition-[height] duration-300 sm:gap-4"
+       :class="scrolled && '!h-16'" aria-label="{% translate 'Main' %}">
+    <a href="{{ anchor_base }}#home" class="shrink-0" aria-label="{{ site.name }} — {% translate 'home' %}">
+      <img src="{% static 'img/logo.svg' %}" alt="{{ site.name }}" width="159" height="33" class="h-6 w-auto max-w-full sm:h-7 md:h-8">
+    </a>
+
+    <ul class="hidden items-center gap-10 lg:flex xl:gap-16">
+      <li><a href="{{ anchor_base }}#home" class="nav-link" :class="active === 'home' && 'is-active'">{% translate "Home" %}</a></li>
+      <li><a href="{{ anchor_base }}#menu" class="nav-link" :class="active === 'menu' && 'is-active'">{% translate "Menu" %}</a></li>
+      <li><a href="{{ anchor_base }}#events" class="nav-link" :class="active === 'events' && 'is-active'">{% translate "Events" %}</a></li>
+      <li><a href="{{ anchor_base }}#about" class="nav-link" :class="active === 'about' && 'is-active'">{% translate "About us" %}</a></li>
+    </ul>
+
+    {% comment %}Telefonda (< 640px) faqat: [profil] · savatcha · hamburger — til va tema hamburger menyusi ichida (pastda).
+       Aks holda 360px ekranga sig'maydi va hamburger ekrandan chiqib ketadi.{% endcomment %}
+    <div class="flex shrink-0 items-center gap-2.5 sm:gap-4 lg:gap-5">
+      <div class="hidden items-center gap-4 sm:flex lg:gap-5">
+        {% include "partials/language_switcher.html" %}
+        {% include "partials/theme_toggle.html" %}
+      </div>
+
+      {# Log in → modal (partials/auth_modal.html). Kirgandan keyin — foydalanuvchi menyusi #}
+      <button type="button" x-show="!$store.auth.user" @click="$store.auth.openModal('login')"
+              class="btn-grad hidden h-10 w-[140px] text-sm sm:inline-flex lg:w-[163px]">{% translate "Log in" %}</button>
+
+      <div x-cloak x-show="$store.auth.user" class="relative" x-data="{ menu: false }" @click.outside="menu = false"
+           @keydown.escape="menu = false">
+        <button type="button" @click="menu = !menu" :aria-expanded="menu" aria-haspopup="true"
+                class="flex h-10 items-center gap-2.5 rounded-full border border-brand/40 py-1 pl-1 pr-1 transition hover:border-brand-light sm:pr-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-grad text-xs font-bold"
+                x-text="$store.auth.user?.initials"></span>
+          <span class="hidden max-w-[110px] truncate text-sm lg:inline" x-text="$store.auth.user?.name"></span>
+          <svg class="hidden h-4 w-4 text-brand-muted transition sm:block" :class="menu && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div x-show="menu" x-transition.origin.top.right class="popup absolute right-0 top-12 z-50 w-64 p-2">
+          <div class="px-3 pb-3 pt-2">
+            <p class="truncate font-semibold" x-text="$store.auth.user?.name"></p>
+            <p class="truncate text-xs text-brand-muted" x-text="$store.auth.user?.login"></p>
+            <span class="mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                  :class="$store.auth.role?.badge" x-text="$store.auth.role?.label"></span>
+          </div>
+          <div class="border-t border-white/10 pt-1">
+            <button type="button" @click="menu = false; $store.auth.goToPanel()"
+                    class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm hover:bg-white/5">
+              <span x-text="$store.auth.role?.panel"></span>
+              <svg class="h-4 w-4 text-brand-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" @click="menu = false; $store.auth.logout()"
+                    class="w-full rounded-xl px-3 py-2.5 text-left text-sm text-red-300 hover:bg-white/5">{% translate "Log out" %}</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="icon-btn relative" @click="$store.cart.open = true" aria-label="{% translate 'Open cart' %}">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span x-cloak x-show="$store.cart.count > 0" x-text="$store.cart.count"
+              class="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-brand"></span>
+      </button>
+
+      <button type="button" class="flex h-10 w-8 shrink-0 items-center justify-center text-brand-light lg:hidden" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen" aria-label="{% translate 'Menu' %}">
+        <svg x-show="!mobileOpen" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="mobileOpen" x-cloak class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  {# Mobil menyu #}
+  <div x-cloak x-show="mobileOpen" x-transition.origin.top @click.outside="mobileOpen = false"
+       class="popup absolute inset-x-5 top-full mt-3 p-6 lg:hidden">
+    <ul class="flex flex-col gap-5 text-lg" @click="mobileOpen = false">
+      <li><a href="{{ anchor_base }}#home" class="nav-link text-lg">{% translate "Home" %}</a></li>
+      <li><a href="{{ anchor_base }}#menu" class="nav-link text-lg">{% translate "Menu" %}</a></li>
+      <li><a href="{{ anchor_base }}#events" class="nav-link text-lg">{% translate "Events" %}</a></li>
+      <li><a href="{{ anchor_base }}#about" class="nav-link text-lg">{% translate "About us" %}</a></li>
+      <li x-show="!$store.auth.user"><button type="button" @click="$store.auth.openModal('login')" class="btn-grad h-11 w-full">{% translate "Log in" %}</button></li>
+      {# Telefonda til va tema shu yerda (navbar'da joy yo'q). @click.stop — tema almashtirilganda menyu yopilmasin #}
+      <li class="flex items-center justify-between gap-3 border-t border-white/10 pt-5 sm:hidden" @click.stop>
+        <div class="flex items-center gap-1.5" role="group" aria-label="{% translate 'Language' %}">
+          {% for lang in languages %}
+            <a href="{{ lang.url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}" @click="$el.href = $el.href.split('#')[0] + location.hash"
+               {% if lang.active %}aria-current="true"{% endif %}
+               class="flex h-9 min-w-[44px] items-center justify-center rounded-full border px-3 text-sm font-semibold transition {% if lang.active %}border-brand-light text-brand-light{% else %}border-white/10 text-brand-muted hover:text-brand-light{% endif %}">{{ lang.short }}</a>
+          {% endfor %}
+        </div>
+        {% include "partials/theme_toggle.html" %}
+      </li>
+    </ul>
+  </div>
+</header>

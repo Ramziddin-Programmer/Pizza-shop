@@ -1,0 +1,51 @@
+{% load i18n %}{# Xodimlar paneli: sarlavha, bo'limlar va xabarlar #}
+{% if user.role == "super_admin" or user.role == "manager" %}
+  {# Bo'limlar chap menyudan ochiladi (Super Admin — /admin/, Menejer — /dashboard/manager/): bu yerda faqat "Ortga" va mavzu tugmasi #}
+  {% include "dashboard/_admin_topbar.html" %}
+{% else %}
+<div class="flex flex-wrap items-center justify-between gap-4">
+  <div class="flex items-center gap-3">
+    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-grad font-extrabold shadow-glow-sm">{{ user.initials }}</span>
+    <div class="min-w-0">
+      <p class="truncate font-semibold">{{ user.display_name }}</p>
+      <p class="text-xs text-brand-muted">{{ user.position_display }}{% if staff_branch %} · 📍 {{ staff_branch.name }}{% endif %}</p>
+    </div>
+  </div>
+  <nav class="flex flex-wrap items-center gap-2 text-sm">
+    {% include "partials/theme_toggle.html" %}
+    {% if user.role == "super_admin" %}<a href="{% url 'admin:index' %}" class="category-tab !h-10 !px-5 leading-10">{% translate "Home" %}</a>
+      <a href="{% url 'dashboard:admin_analytics' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'super_admin_home' %}is-active{% endif %}">{% translate "Analytics" %}</a>
+    {% elif user.role == "manager" %}<a href="{% url 'dashboard:manager_home' %}" class="category-tab !h-10 !px-5 leading-10">{% translate "Home" %}</a>
+    {% elif user.role == "courier" %}<a href="{% url 'dashboard:courier_home' %}" class="category-tab !h-10 !px-5 leading-10">{% translate "Home" %}</a>
+    {% elif user.role == "cook" or user.role == "cook_assistant" %}<a href="{% url 'dashboard:cook_home' %}" class="category-tab !h-10 !px-5 leading-10">{% translate "Home" %}</a>
+    {% elif user.role == "waiter" or user.role == "other" %}<a href="{% url 'dashboard:staff_home' %}" class="category-tab !h-10 !px-5 leading-10">{% translate "Home" %}</a>{% endif %}
+    {% if user.role == "manager" or user.role == "super_admin" %}
+      <a href="{% url 'dashboard:orders' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'orders' %}is-active{% endif %}">{% translate "Orders board" %}</a>
+      <a href="{% url 'dashboard:promotions' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'promotions' %}is-active{% endif %}">{% translate "Promotions" %}</a>
+      <a href="{% url 'dashboard:kitchen' %}" class="category-tab !h-10 !px-5 leading-10">{% translate "Kitchen screen" %}</a>
+      <a href="{% url 'dashboard:inventory' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'inventory' %}is-active{% endif %}">{% translate "Inventory" %}</a>
+      {% if user.role == "super_admin" %}<a href="{% url 'dashboard:live_map' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'manager_home' %}is-active{% endif %}">🗺 {% translate "Live map" %}</a>{% endif %}
+      <a href="{% url 'dashboard:couriers' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'couriers' %}is-active{% endif %}">🛵 {% translate "Couriers" %}</a>
+      <a href="{% url 'dashboard:staff' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'staff' %}is-active{% endif %}">{% translate "Staff" %}</a>
+      <a href="{% url 'dashboard:finance' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'finance' %}is-active{% endif %}">💰 {% translate "Finance" %}</a>
+      {% if user.role == "super_admin" %}
+        <a href="{% url 'dashboard:branches' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'branches' %}is-active{% endif %}">🏪 {% translate "Branches" %}</a>
+        <a href="{% url 'dashboard:audit' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'audit' %}is-active{% endif %}">🛡 {% translate "Audit Log" %}</a>
+        <a href="{% url 'dashboard:admin_products' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'products' %}is-active{% endif %}">{% translate "Menu & prices" %}</a>
+        <a href="{% url 'dashboard:admin_zones' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'zones' %}is-active{% endif %}">{% translate "Delivery zones" %}</a>
+        <a href="{% url 'dashboard:admin_customers' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'customers' %}is-active{% endif %}">{% translate "Top-100 customers" %}</a>
+        <a href="{% url 'dashboard:admin_reviews' %}" class="category-tab !h-10 !px-5 leading-10 {% if panel == 'reviews' %}is-active{% endif %}">{% translate "Reviews" %}</a>
+      {% endif %}
+    {% endif %}
+    <a href="{% url 'accounts:password_change' %}" class="category-tab !h-10 !px-5 leading-10">🔑 {% translate "Password" %}</a>
+    <form method="post" action="{% url 'accounts:staff_logout' %}" data-clear-cache>{% csrf_token %}<button class="category-tab !h-10 !px-5 leading-10">{% translate "Log out" %}</button></form>
+  </nav>
+</div>
+{% endif %}
+{% if messages %}
+  <div class="mt-6 flex flex-col gap-2">
+    {% for m in messages %}
+      <p class="rounded-2xl border px-4 py-3 text-sm {% if m.level_tag == 'error' %}border-red-400/40 bg-red-500/10 text-red-200{% else %}border-emerald-400/30 bg-emerald-500/10 text-emerald-200{% endif %}">{{ m }}</p>
+    {% endfor %}
+  </div>
+{% endif %}

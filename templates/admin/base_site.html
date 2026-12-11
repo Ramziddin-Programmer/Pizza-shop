@@ -1,0 +1,70 @@
+{% extends "admin/base.html" %}
+{% load i18n static admin_theme %}
+{% comment %}
+  PizzaShop admin ko'rinishi: chap tomonda yon menyu (admin/nav_sidebar.html), tepada panel, pitsa ranglari.
+  Uslub — static/css/admin.css, JS (tema, mobil menyu, menyu qidiruvi) — static/js/admin.js.
+  Tema saytdagi bilan bitta: localStorage "pizzashop_theme" (dark — asosiy, light — ixtiyoriy).
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block dark-mode-vars %}
+  <script nonce="{{ request.csp_nonce }}">try{document.documentElement.dataset.theme=localStorage.getItem("pizzashop_theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+  <link rel="preload" href="{% static 'fonts/Montserrat-VariableFont_wght.ttf' %}" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}?v={{ asset_v }}">
+  <link rel="icon" href="{% static 'img/icons/icon-192.png' %}">
+{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+  <script src="{% static 'js/admin.js' %}?v={{ asset_v }}" defer></script>
+{% endblock %}
+
+{% block branding %}
+  <button type="button" class="pz-iconbtn pz-menu-btn" data-pz-sidebar-open aria-label="{% translate 'Menu' %}">{% pz_icon "menu" %}</button>
+  <a href="{% url 'admin:index' %}" class="pz-brand pz-brand--header">
+    <img src="{% static 'img/logo.svg' %}" alt="{{ site_header|default:'PizzaShop' }}" width="120" height="25">
+  </a>
+  {% if title and not is_popup %}<div class="pz-header-title">{{ title }}</div>{% endif %}
+{% endblock %}
+
+{% block usertools %}
+  {% if has_permission %}
+    <div id="user-tools" class="pz-usertools">
+      {% if site_url %}
+        <a href="{{ site_url }}" class="pz-chip" target="_blank" rel="noopener">{% pz_icon "external" %}<span>{% translate 'View site' %}</span></a>
+      {% endif %}
+      <button type="button" class="pz-iconbtn" data-pz-theme aria-label="{% translate 'Toggle theme' %}" title="{% translate 'Toggle theme' %}">
+        <span class="pz-theme-dark">{% pz_icon "moon" %}</span><span class="pz-theme-light">{% pz_icon "sun" %}</span>
+      </button>
+      <details class="pz-user">
+        <summary>
+          <span class="pz-avatar">{{ user|initials }}</span>
+          <span class="pz-user-name">{% firstof user.get_short_name user.get_username %}</span>
+          {% pz_icon "down" "pz-icon pz-icon--sm" %}
+        </summary>
+        <div class="pz-dropdown">
+          <div class="pz-dropdown-head">
+            <strong>{% firstof user.get_full_name user.get_username %}</strong>
+            <span>{{ user.email|default:user.get_username }}</span>
+          </div>
+          {% url 'dashboard:admin_analytics' as panel_url %}
+          {% if panel_url %}<a href="{{ panel_url }}">{% pz_icon "chart" %}{% translate 'Analytics' %}</a>{% endif %}
+          {% if user.has_usable_password %}
+            <a href="{% url 'admin:password_change' %}">{% pz_icon "password" %}{% translate 'Change password' %}</a>
+          {% endif %}
+          <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+            {% csrf_token %}
+            <button type="submit">{% pz_icon "logout" %}{% translate 'Log out' %}</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  <div class="pz-footer">© {% now "Y" %} {{ site_header|default:'PizzaShop' }}</div>
+{% endblock %}

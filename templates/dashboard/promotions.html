@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Promotions" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Promotions" %}</h1>
+  <p class="mt-1 text-sm text-brand-muted">{% translate "Only managers and the super admin can change these. Customers see the result in the cart." %}
+    {% if branch %}{% blocktranslate with name=branch.name %}You manage promotions of branch “{{ name }}” only.{% endblocktranslate %}{% endif %}</p>
+  {% if no_branch %}<p class="mt-4 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">{% translate "You are not assigned to a branch. Ask the Super Admin." %}</p>{% endif %}
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+    {# ---------------- Baxtli soatlar ---------------- #}
+    <div class="popup p-6">
+      <h2 class="text-xl font-semibold">⏰ {% translate "Happy hours" %}</h2>
+      <p class="mt-1 text-xs text-brand-muted">{% translate "Discounts that switch on automatically on the chosen days and hours (Tashkent time). If several apply, the biggest one wins; takeaway discount and happy hours do not add up." %}</p>
+
+      <ul class="mt-5 flex flex-col gap-3">
+        {% for h in happy_hours %}
+          <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3 {% if not h.is_active %}opacity-50{% endif %}">
+            <div class="min-w-0 flex-1">
+              <p class="font-medium">{{ h.title }} <span class="text-brand-light">−{{ h.discount_percent }}%</span>
+                {% if h.running_now %}<span class="ml-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[11px] text-emerald-300">{% translate "running now" %}</span>{% endif %}</p>
+              <p class="text-xs text-brand-light">🏪 {% if h.branch %}{{ h.branch.name }}{% else %}{% translate "All branches" %}{% endif %}</p>
+              <p class="text-xs text-brand-muted">{{ h.start_time|time:"H:i" }}–{{ h.end_time|time:"H:i" }} · {{ h.weekdays_display }}{% if h.order_types %} · {{ h.order_types_display }}{% endif %}{% if h.starts_on or h.ends_on %} · {{ h.starts_on|date:"d.m.Y"|default:"…" }} – {{ h.ends_on|date:"d.m.Y"|default:"…" }}{% endif %}</p>
+            </div>
+            {% if h.can_manage %}
+            <form method="post" class="flex gap-2">
+              {% csrf_token %}<input type="hidden" name="id" value="{{ h.pk }}">
+              <button name="action" value="hh_toggle" class="btn-outline h-9 !px-4 text-xs">{% if h.is_active %}{% translate "Turn off" %}{% else %}{% translate "Turn on" %}{% endif %}</button>
+              <button name="action" value="hh_delete" class="h-9 rounded-full px-3 text-xs text-red-300 hover:bg-red-500/10" data-confirm="{% filter force_escape %}{% translate "Delete?" %}{% endfilter %}">{% translate "Delete" %}</button>
+            </form>
+            {% else %}<span class="text-[11px] text-white/40">{% translate "Set by the Super Admin" %}</span>{% endif %}
+          </li>
+        {% empty %}
+          <li class="text-sm text-brand-muted">{% translate "No happy hours yet." %}</li>
+        {% endfor %}
+      </ul>
+
+      <form method="post" class="mt-6 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2" novalidate>
+        {% csrf_token %}<input type="hidden" name="action" value="hh_create">
+        <div class="sm:col-span-2">{% include "dashboard/_field.html" with field=hh_form.title %}</div>
+        {% include "dashboard/_field.html" with field=hh_form.start_time %}
+        {% include "dashboard/_field.html" with field=hh_form.end_time %}
+        {% include "dashboard/_field.html" with field=hh_form.discount_percent %}
+        <div></div>
+        <div class="sm:col-span-2">{% include "dashboard/_chips.html" with field=hh_form.weekdays %}</div>
+        <div class="sm:col-span-2">{% include "dashboard/_chips.html" with field=hh_form.order_types %}</div>
+        {% include "dashboard/_field.html" with field=hh_form.starts_on %}
+        {% include "dashboard/_field.html" with field=hh_form.ends_on %}
+        {% if hh_form.branch %}<div class="sm:col-span-2">{% include "dashboard/_field.html" with field=hh_form.branch %}</div>{% endif %}
+        {% for e in hh_form.non_field_errors %}<p class="auth-error sm:col-span-2">{{ e }}</p>{% endfor %}
+        <button class="btn-grad h-12 sm:col-span-2">{% translate "Create happy hours" %}</button>
+      </form>
+    </div>
+
+    {# ---------------- Telegram aksiya xabari ---------------- #}
+    <div class="popup p-6">
+      <h2 class="text-xl font-semibold">📣 {% translate "Telegram promo message" %}</h2>
+      <p class="mt-1 text-xs text-brand-muted">{% translate "Sent by the bot to customers who connected Telegram. Use {name} for the customer's name and {cart} for the dishes left in their cart." %}</p>
+      {% if not telegram_ready %}
+        <p class="mt-4 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">{% translate "Telegram bot is not configured (TELEGRAM_BOT_TOKEN)." %}</p>
+      {% endif %}
+
+      <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-2xl bg-black/25 p-3"><p class="text-xl font-bold text-brand-light">{{ audience_counts.abandoned }}</p><p class="text-[11px] text-brand-muted">{% translate "abandoned carts" %}</p></div>
+        <div class="rounded-2xl bg-black/25 p-3"><p class="text-xl font-bold text-brand-light">{{ audience_counts.regular }}</p><p class="text-[11px] text-brand-muted">{% translate "regular customers" %}</p></div>
+        <div class="rounded-2xl bg-black/25 p-3"><p class="text-xl font-bold text-brand-light">{{ audience_counts.all }}</p><p class="text-[11px] text-brand-muted">{% translate "all with Telegram" %}</p></div>
+      </div>
+      <p class="mt-2 text-[11px] text-white/40">{% blocktranslate with a=abandoned_total r=regular_total %}Counted with default settings, only customers with Telegram. Saved carts in total: {{ a }}, customers with 3+ orders: {{ r }}.{% endblocktranslate %}</p>
+
+      <form method="post" class="mt-5 flex flex-col gap-4" novalidate>
+        {% csrf_token %}<input type="hidden" name="action" value="broadcast">
+        {% include "dashboard/_chips.html" with field=bc_form.audience %}
+        {% include "dashboard/_field.html" with field=bc_form.message %}
+        <div class="grid gap-4 sm:grid-cols-2">
+          {% include "dashboard/_field.html" with field=bc_form.min_orders %}
+          {% include "dashboard/_field.html" with field=bc_form.abandoned_hours %}
+        </div>
+        {% if bc_form.branch %}{% include "dashboard/_field.html" with field=bc_form.branch %}{% endif %}
+        <button class="btn-grad h-12" {% if not telegram_ready %}disabled{% endif %} data-confirm="{% filter force_escape %}{% translate "Send the message now?" %}{% endfilter %}">{% translate "Send via Telegram" %}</button>
+      </form>
+
+      <h3 class="mt-8 text-sm font-semibold">{% translate "History" %}</h3>
+      <ul class="mt-3 flex flex-col gap-2 text-xs">
+        {% for b in broadcasts %}
+          <li class="rounded-2xl bg-black/20 px-4 py-3">
+            <p class="flex justify-between gap-2"><span>{{ b.get_audience_display }}</span><span class="text-brand-muted">{{ b.created_at|date:"d.m H:i" }} · {{ b.created_by.display_name|default:"—" }}</span></p>
+            <p class="mt-1 truncate text-brand-muted">{{ b.message }}</p>
+            <p class="mt-1">{% if b.finished_at %}✅ {{ b.sent }} / {{ b.recipients }}{% if b.failed %} · <span class="text-red-300">{{ b.failed }} ✕ {{ b.error }}</span>{% endif %}{% else %}⏳ {% translate "sending…" %}{% endif %}</p>
+          </li>
+        {% empty %}
+          <li class="text-brand-muted">{% translate "Nothing sent yet." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

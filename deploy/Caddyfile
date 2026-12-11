@@ -1,0 +1,23 @@
+# HTTPS sertifikatini Caddy o'zi oladi (Let's Encrypt). DOMAIN — .env da (masalan pizzashop.uz).
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Admin yuklagan rasmlar / video — to'g'ridan-to'g'ri diskdan
+	handle_path /media/* {
+		root * /srv/media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	handle {
+		reverse_proxy web:8000 {
+			# Mijoz yuborgan soxta X-Forwarded-For o'rniga — haqiqiy IP (login bloklash, rate limit shunga tayanadi)
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

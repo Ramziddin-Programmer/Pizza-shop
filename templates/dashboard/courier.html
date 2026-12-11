@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{# Kuryer paneli (mobil, dark): majburiy GPS → Ishni boshlash, navigator (OSRM marshrut), 📦 Oldim → 🛵 Yo'ldaman → 📍 Keldim → ✅ Yetkazib berildi, #}
+{# kassaga topshiriladigan naqd pul va yetkazmalar tarixi #}
+{% block title %}{% translate "My deliveries" %} — {{ site.name }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block main_class %}mx-auto max-w-xl px-4 pb-24{% endblock %}
+
+{% block content %}
+{{ courier_data|json_script:"courier-data" }}
+<div x-data="courierPanel({ feed: '{% url 'dashboard:courier_feed' %}', action: '{% url 'dashboard:courier_action' %}', location: '{% url 'dashboard:courier_location' %}' }, JSON.parse(document.getElementById('courier-data').textContent))">
+  <h1 class="sr-only">{% blocktranslate with role=user.get_role_display %}Welcome, {{ role }}!{% endblocktranslate %}</h1>
+  {# Yopishqoq yuqori panel: GPS / Ishni boshlash / Online #}
+  <header class="sticky top-0 z-30 -mx-4 border-b border-white/10 bg-coffee-900/95 px-4 py-3 backdrop-blur">
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="truncate text-sm text-brand-muted">🛵 {% translate "Courier" %}{% if staff_branch %} · 📍 {{ staff_branch.name }}{% endif %}</p>
+        <p class="truncate font-semibold">{{ user.display_name }}</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+      {% include "partials/theme_toggle.html" %}
+      <button type="button" class="online-toggle" :class="d.online && !blocked ? 'is-on' : ''" @click="toggleOnline()" :disabled="busy === 'online'"
+              role="switch" :aria-checked="d.online">
+        <span class="online-dot"></span>
+        <span x-text="d.online && !blocked ? gettext('Online') : gettext('Offline')"></span>
+      </button>
+      </div>
+    </div>
+    {# Majburiy GPS tugmasi #}
+    <button type="button" x-show="blocked" @click="startGps(true)" :disabled="gpsState === 'asking'"
+            class="btn-grad mt-3 h-14 w-full gap-2 text-base font-extrabold">
+      <span x-show="gpsState !== 'asking'">📍 {% translate "Turn on location (GPS) / Start work" %}</span>
+      <span x-show="gpsState === 'asking'">⏳ {% translate "Getting your location…" %}</span>
+    </button>
+    <div x-show="!blocked" class="mt-2 flex items-center justify-between gap-2 text-xs">
+      <span class="text-emerald-300">🛰 {% translate "GPS on" %}<span x-show="pos" x-text="' · ±' + (pos ? pos.accuracy : 0) + ' m'"></span></span>
+      <button type="button" class="text-brand-muted underline" @click="stopWork()">{% translate "Finish work" %}</button>
+    </div>
+    <p x-show="gpsState === 'denied'" class="mt-2 rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-100">
+      ⛔ {% translate "Location access is blocked. Allow location for this site in the browser settings (🔒 next to the address), then press the button again." %}
+    </p>
+    <p x-show="gpsState === 'unsupported'" class="mt-2 rounded-xl bg-red-500/15 px-3 py-2 text-xs text-red-100">⛔ {% translate "This browser cannot share location. Open the panel in Chrome or Safari on your phone." %}</p>
+    <p x-show="gpsState === 'weak'" class="mt-2 rounded-xl bg-amber-500/15 px-3 py-2 text-xs text-amber-100">📡 {% translate "Weak GPS signal. Turn on high-accuracy location and go outside." %}</p>
+    <p x-show="lastError" class="mt-2 text-xs text-red-300" x-text="lastError"></p>
+  </header>
+
+  {# GPS yoqilmaguncha panel bloklangan: buyurtmalar ko'rinmaydi va yangi buyurtma tushmaydi #}
+  <section x-show="blocked" class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-6 text-center">
+    <p class="text-5xl">📍</p>
+    <p class="mt-3 text-lg font-bold">{% translate "The panel is locked until GPS is on" %}</p>
+    <p class="mt-2 text-sm text-brand-muted">{% translate "Orders are assigned to the courier nearest to the branch, so the system needs your location. Without GPS no orders will come to you." %}</p>
+  </section>
+
+  <div x-show="!blocked" x-cloak>
+    {# Kunlik hisobot + kassaga topshiriladigan naqd #}
+    <section class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div class="popup p-3 text-center"><p class="text-[11px] text-brand-muted">{% translate "Delivered today" %}</p><p class="text-2xl font-extrabold" x-text="d.report.count"></p></div>
+      <div class="popup p-3 text-center"><p class="text-[11px] text-brand-muted">💵 {% translate "Cash today" %}</p><p class="text-lg font-bold" x-text="money(d.report.cash)"></p></div>
+      <div class="popup p-3 text-center"><p class="text-[11px] text-brand-muted">💳 {% translate "Card today" %}</p><p class="text-lg font-bold" x-text="money(d.report.card)"></p></div>
+      <div class="popup p-3 text-center"><p class="text-[11px] text-brand-muted">{% translate "Tips" %}</p><p class="text-lg font-bold text-emerald-300" x-text="money(d.report.tips)"></p></div>
+    </section>
+    <section class="popup mt-2 flex items-center justify-between gap-3 border border-amber-400/30 p-4">
+      <div>
+        <p class="text-xs text-brand-muted">💼 {% translate "Collected order money (to hand over to the cash desk)" %}</p>
+        <p class="text-2xl font-extrabold text-amber-300"><span x-text="money(d.report.cashDue)"></span> <span class="text-sm font-normal">{% translate "so'm" %}</span></p>
+      </div>
+      <p class="text-right text-xs text-brand-muted" x-text="interpolate(gettext('%s orders'), [d.report.cashDueCount])"></p>
+    </section>
+
+    <div class="mt-5 flex gap-2 text-sm">
+      <button type="button" class="category-tab !h-9 !px-4" :class="tab === 'orders' && 'is-active'" @click="tab = 'orders'; $nextTick(() => navMap && navMap.invalidateSize())">{% translate "Orders" %} <span x-show="d.orders.length" x-text="'(' + d.orders.length + ')'"></span></button>
+      <button type="button" class="category-tab !h-9 !px-4" :class="tab === 'history' && 'is-active'" @click="tab = 'history'">{% translate "History" %}</button>
+      <span class="ml-auto"><span class="inline-flex items-center gap-1 text-xs" :class="live ? 'text-emerald-300' : 'text-brand-muted'" :title="live ? gettext('Real-time updates are on') : gettext('Updating every few seconds')"><span class="h-2 w-2 rounded-full" :class="live ? 'bg-emerald-400 animate-pulse' : 'bg-white/30'"></span><span x-text="live ? 'Live' : '…'"></span></span></span>
+      <button type="button" class="text-sm font-normal text-brand-muted" @click="sound = !sound" x-text="sound ? '🔔' : '🔕'" aria-label="{% translate 'Sound' %}"></button>
+    </div>
+
+    <div x-show="tab === 'orders'">
+      {# Navigator: jonli marshrut (filialgacha yoki mijozgacha) #}
+      <section x-show="target" class="popup mt-3 overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-4 py-3">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-semibold" x-text="target ? target.label : ''"></p>
+            <p class="text-xs text-brand-muted" x-show="route" x-text="route ? (route.km.toFixed(1) + ' km · ~' + route.min + ' ' + gettext('min')) : ''"></p>
+            <p class="text-xs text-brand-muted" x-show="!route && target" x-text="pos ? gettext('Building the route…') : gettext('Waiting for GPS…')"></p>
+          </div>
+          <button type="button" class="btn-outline h-9 !px-3 text-xs" @click="recenter()">🎯</button>
+        </div>
+        <div x-ref="navmap" class="h-72 w-full bg-white/5"></div>
+      </section>
+
+      <div class="mt-3 flex flex-col gap-4">
+        <template x-for="o in d.orders" :key="o.id">
+          <article class="popup p-4" :class="o.step === 'pickup' && 'ring-2 ring-emerald-400/70'">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-2xl font-black"><span x-text="'#' + o.id"></span> <a class="align-middle text-base opacity-70 hover:opacity-100" :href="'/dashboard/orders/' + o.id + '/receipt/?print=1'" target="_blank" rel="noopener" title="{% translate 'Print receipt' %}" aria-label="{% translate 'Print receipt' %}">🖨</a></p>
+                <p class="text-xs font-semibold" :class="{ 'text-amber-300': o.kitchen, 'text-emerald-300': !o.kitchen && (o.step === 'pickup' || o.step === 'go'), 'text-sky-300': o.step === 'arrive' || o.step === 'deliver' }"
+                   x-text="stepHint(o)"></p>
+                <p x-show="o.scheduledAt" class="text-xs text-sky-300" x-text="'⏰ ' + hm(o.scheduledAt)"></p>
+              </div>
+              <div class="text-right">
+                <p class="text-lg font-bold" x-text="money(o.total) + ' ' + gettext('so\'m')"></p>
+                <p class="text-xs" :class="o.cashDue ? 'text-amber-300' : 'text-emerald-300'" x-text="o.cashDue ? gettext('💵 Collect cash') : gettext('✅ Paid')"></p>
+              </div>
+            </div>
+
+            <p x-show="o.branch && o.step === 'pickup'" class="mt-3 text-sm" x-text="'🍕 ' + (o.branch ? o.branch.name + ' — ' + o.branch.address : '')"></p>
+            <p class="mt-3 font-semibold" x-text="'👤 ' + o.customer"></p>
+            <p class="text-sm text-brand-muted" x-text="'📍 ' + (o.address || '—') + (o.details ? ', ' + o.details : '')"></p>
+            <p x-show="o.comment" class="mt-1 text-sm" x-text="'💬 ' + o.comment"></p>
+            <ul class="mt-2 text-sm text-brand-muted">
+              <template x-for="(it, i) in o.items" :key="i"><li x-text="'• ' + it.name + ' ' + it.size + ' × ' + it.qty"></li></template>
+            </ul>
+
+            {# Mijoz buyurtmada kiritgan telefon — bosilganda darhol qo'ng'iroq #}
+            <a :href="'tel:' + o.phone" class="courier-link mt-4 !h-12 w-full text-base font-bold">📞 <span x-text="o.phone"></span></a>
+            <div class="mt-2 grid grid-cols-2 gap-2 text-sm">
+              <a :href="o.maps ? o.maps.yandex_route : '#'" target="_blank" rel="noopener" class="courier-link" :class="!o.maps && 'pointer-events-none opacity-40'">🧭 Yandex Maps</a>
+              <a :href="o.maps ? o.maps.google_route : '#'" target="_blank" rel="noopener" class="courier-link" :class="!o.maps && 'pointer-events-none opacity-40'">🧭 Google Maps</a>
+            </div>
+
+            {# 4 qadam: 📦 Oldim → 🛵 Yo'ldaman → 📍 Keldim → ✅ Yetkazib berildi #}
+            <ol class="mt-4 grid grid-cols-4 gap-1 text-center text-[10px] leading-tight">
+              <template x-for="(s, i) in steps" :key="s.key">
+                <li class="rounded-lg px-1 py-1.5"
+                    :class="i < stepIndex(o) ? 'bg-emerald-500/20 text-emerald-300' : (i === stepIndex(o) ? 'bg-white/15 font-bold text-white' : 'bg-white/5 text-white/40')"
+                    x-text="s.label"></li>
+              </template>
+            </ol>
+
+            {# Qabul qilish: COURIER_ACCEPT_TIMEOUT_MINUTES ichida javob bo'lmasa — keyingi kuryerga o'tadi #}
+            <div x-show="o.awaitingAccept" class="mt-4 rounded-2xl border border-amber-400/40 bg-amber-500/10 p-3">
+              <p class="text-sm font-semibold text-amber-200">⏳ {% translate "New order — do you accept it?" %}
+                <span x-show="o.acceptDeadline" class="tabular-nums" x-text="'(' + acceptLeft(o) + ')'"></span></p>
+              <p class="mt-1 text-xs text-amber-100/80">{% translate "If you do not answer in time, the order goes to another courier." %}</p>
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" class="btn-grad h-11 text-sm" :disabled="busy === o.id" @click="act({ action: 'accept', order: o.id }, o.id)">✅ {% translate "Accept" %}</button>
+                <button type="button" class="btn-outline h-11 text-sm" :disabled="busy === o.id" @click="decline(o)">❌ {% translate "Can't take it" %}</button>
+              </div>
+            </div>
+
+            <label x-show="o.step === 'deliver' && o.needsCode" class="mt-3 flex items-center gap-2 text-sm text-brand-muted">
+              <span>🔑 {% translate "Customer's code" %}</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" class="auth-input !h-10 flex-1 tracking-[0.4em]" x-model="codes[o.id]" placeholder="0000">
+            </label>
+            <label x-show="o.step === 'deliver'" class="mt-3 flex items-center gap-2 text-sm text-brand-muted">
+              <span>{% translate "Tip (optional)" %}</span>
+              <input type="number" min="0" step="1000" inputmode="numeric" class="auth-input !h-10 flex-1" x-model="tips[o.id]" placeholder="0">
+            </label>
+
+            <button type="button" x-show="!o.awaitingAccept" class="courier-step mt-3" :class="'is-' + o.step" @click="step(o)" :disabled="busy === o.id" x-text="buttonLabel(o)"></button>
+          </article>
+        </template>
+        <p x-show="!d.orders.length" class="py-16 text-center text-brand-muted" x-text="d.online ? gettext('No orders yet. We will beep when a new one arrives 🔔') : gettext('Turn on Online to receive orders.')"></p>
+      </div>
+    </div>
+
+    {# Tarix: faqat shu kuryer yetkazgan buyurtmalar #}
+    <div x-show="tab === 'history'" class="mt-3 flex flex-col gap-2">
+      <template x-for="h in d.history" :key="h.id">
+        <div class="popup flex items-center justify-between gap-3 px-4 py-3 text-sm">
+          <div class="min-w-0">
+            <p class="font-semibold"><span x-text="'#' + h.id"></span> <span class="text-xs font-normal text-brand-muted" x-text="hm(h.at) + ' · ' + new Date(h.at).toLocaleDateString('ru-RU')"></span></p>
+            <p class="truncate text-xs text-brand-muted" x-text="h.address"></p>
+          </div>
+          <div class="text-right">
+            <p class="font-bold" x-text="money(h.total)"></p>
+            <p class="text-[11px]" :class="h.cash ? (h.handedOver ? 'text-emerald-300' : 'text-amber-300') : 'text-sky-300'"
+               x-text="h.cash ? (h.handedOver ? gettext('💵 handed over') : gettext('💵 to hand over')) : '💳 ' + h.paymentLabel"></p>
+          </div>
+        </div>
+      </template>
+      <p x-show="!d.history.length" class="py-10 text-center text-brand-muted">{% translate "No deliveries yet." %}</p>
+    </div>
+  </div>
+
+  <div class="mt-10 flex justify-center gap-3 text-sm">
+    <a href="{% url 'accounts:password_change' %}" class="btn-outline h-10 !px-5">🔑 {% translate "Password" %}</a>
+    <form method="post" action="{% url 'accounts:staff_logout' %}">{% csrf_token %}<button class="btn-outline h-10 !px-5">{% translate "Log out" %}</button></form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/staff.js' %}?v={{ asset_v }}"></script>{% endblock %}

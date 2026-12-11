@@ -1,0 +1,82 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.name }} — {% translate "The Fastest Pizza Delivery" %}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{% translate 'Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is free!' %}{% endblock %}">
+  <meta name="theme-color" content="#1E0C00">
+  {# Light / Dark Mode: tanlangan rejim CSS yuklanishidan oldin qo'yiladi — sahifa "miltillamaydi" #}
+  <script nonce="{{ request.csp_nonce }}">try{if(localStorage.getItem("pizzashop_theme")==="light"){document.documentElement.classList.add("theme-light");document.querySelector('meta[name="theme-color"]').content="#FFF8F1";}}catch(e){}</script>
+  {% block robots %}{% if user.is_employee %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+  {# Kanonik havola va Open Graph / Twitter: Telegram, Instagram, Facebook'da ulashganda chiroyli kartochka #}
+  {% block canonical %}<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">{% endblock %}
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'ru' %}ru_RU{% elif LANGUAGE_CODE == 'en' %}en_US{% else %}uz_UZ{% endif %}">
+  {% block og %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.name }} — {% translate 'The Fastest Pizza Delivery' %}">
+  <meta property="og:description" content="{% translate 'Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is free!' %}">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/about-pizza.webp' %}">
+  {% endblock %}
+  <meta name="twitter:card" content="summary_large_image">
+  {# PWA: telefon ekraniga o'rnatish #}
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="{% static 'img/icons/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  {% if vapid_public_key %}<meta name="vapid-key" content="{{ vapid_public_key }}">{% endif %}
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  {% for lang in languages %}<link rel="alternate" hreflang="{{ lang.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ lang.url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ languages.0.url }}">
+  <link rel="icon" href="{% static 'img/icons/favicon-32.png' %}" type="image/png" sizes="32x32">
+  <link rel="preload" href="{% static 'fonts/Montserrat-VariableFont_wght.ttf' %}" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ asset_v }}">
+  {# JS matnlari tarjimasi (gettext) — app.js dan oldin #}
+  <script src="{% url 'javascript-catalog' %}" defer></script>
+  <script src="{% static 'js/app.js' %}?v={{ asset_v }}" defer></script>
+  <script src="{% static 'js/vendor/alpine.min.js' %}" defer></script>
+  {% if is_webapp %}<script src="https://telegram.org/js/telegram-web-app.js"></script>{% endif %}
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {# Xodimlarga mijozlar menyusi, savatcha va buyurtma oynasi umuman ko'rsatilmaydi (qat'iy rollar ajratish) #}
+  {% block navbar %}{% if not user.is_employee %}{% include "partials/navbar.html" %}{% endif %}{% endblock %}
+  <main class="{% block main_class %}container{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  {% block site_footer %}
+  {% if not user.is_employee %}
+  {% include "partials/footer.html" %}
+  {% include "partials/cart_drawer.html" %}
+  {% include "partials/auth_modal.html" %}
+  {% endif %}
+
+  {# Sahifa pastga skroll bo'lganda — yumaloq "Yuqoriga" tugmasi #}
+  <button type="button" x-data="{ show: false }" @scroll.window.throttle.150ms="show = window.scrollY > 600" x-cloak x-show="show"
+          x-transition.opacity.scale.80 @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="scroll-top" aria-label="{% translate 'Scroll to top' %}">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  {% endblock %}
+
+  {# Toast xabarlari #}
+  <div x-data x-cloak x-show="$store.toast.visible" x-transition.opacity.duration.300ms
+       class="fixed bottom-6 left-1/2 z-[99] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-brand-grad px-6 py-3 text-center text-sm font-medium shadow-glow"
+       role="status" aria-live="polite" x-text="$store.toast.message"></div>
+
+  {{ auth_state|json_script:"auth-state" }}
+  {{ checkout_config|json_script:"checkout-config" }}
+  {% block jsonld %}{% endblock %}
+  {% block scripts %}{% endblock %}
+  {% if not user.is_employee %}
+  <script nonce="{{ request.csp_nonce }}">
+    // PWA: oflayn sahifa, statik fayllar keshi va push-bildirishnomalar (templates/pwa/sw.js)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
+    }
+  </script>
+  {% endif %}
+</body>
+</html>

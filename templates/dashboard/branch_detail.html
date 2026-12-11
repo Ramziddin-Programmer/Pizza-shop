@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{# Super Admin: tanlangan filial — xodimlar, tushum (naqd / karta), kuryerlar xaritasi, oxirgi buyurtmalar #}
+{% block title %}{{ branch.name }} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <a href="{% url 'dashboard:branches' %}" class="text-sm text-brand-muted hover:text-white">← {% translate "All branches" %}</a>
+      <h1 class="mt-2 text-[32px] font-extrabold">🏪 {{ branch.name }} {% if not branch.is_active %}<span class="text-base text-brand-muted">({% translate "inactive" %})</span>{% endif %}</h1>
+      <p class="text-sm text-brand-muted">📍 {{ branch.address }} · 🕙 {{ branch.working_hours_display }}{% if branch.phone %} · 📞 {{ branch.phone }}{% endif %} · 💳 {{ branch.card_masked|default:"—" }}</p>
+    </div>
+    <div class="flex flex-wrap gap-2 text-sm">
+      <a href="{% url 'dashboard:branches' %}?edit={{ branch.pk }}#branch-form" class="btn-outline h-10 !px-4">✏️ {% translate "Edit" %}</a>
+      <a href="{% url 'dashboard:staff' %}?branch={{ branch.pk }}" class="btn-outline h-10 !px-4">👥 {% translate "Manage staff" %}</a>
+      <a href="{% url 'dashboard:orders' %}?branch={{ branch.pk }}" class="btn-outline h-10 !px-4">🧾 {% translate "Orders board" %}</a>
+      <a href="{% url 'dashboard:live_map' %}?branch={{ branch.pk }}" class="btn-grad h-10 !px-4">🛵 {% translate "Manager panel" %}</a>
+    </div>
+  </div>
+
+  {% if branch.photos.all %}
+    <div class="mt-5 flex gap-3 overflow-x-auto pb-2">
+      {% for p in branch.photos.all %}<img src="{{ p.image.url }}" alt="" class="h-28 w-44 shrink-0 rounded-2xl object-cover" loading="lazy">{% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="mt-6 flex flex-wrap gap-2 text-sm">
+    {% for key in periods %}<a href="?period={{ key }}" class="category-tab !h-9 !px-4 leading-9 {% if period == key %}is-active{% endif %}">{% if key == "today" %}{% translate "Today" %}{% elif key == "week" %}{% translate "7 days" %}{% elif key == "month" %}{% translate "30 days" %}{% else %}{% translate "All time" %}{% endif %}</a>{% endfor %}
+  </div>
+  <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Delivered orders" %}</p><p class="text-2xl font-extrabold">{{ finance.orders }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">💵 {% translate "Cash" %}</p><p class="text-xl font-bold">{{ finance.cash|floatformat:"0g" }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">💳 {% translate "Card / Click" %}</p><p class="text-xl font-bold">{{ finance.card|floatformat:"0g" }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Total revenue" %}</p><p class="text-xl font-bold text-brand-light">{{ finance.total|floatformat:"0g" }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Active orders now" %}</p><p class="text-2xl font-extrabold">{{ active_orders }}</p></div>
+  </div>
+
+  <div class="mt-6 grid gap-4 lg:grid-cols-[1fr_380px]">
+    {# Kuryerlar xaritasi — faqat shu filial #}
+    <section class="popup p-4" x-data="courierMap({ feed: '{% url 'dashboard:manager_feed' %}?branch={{ branch.pk }}'{% if user.is_super_admin %}, location: '{% url 'dashboard:branch_location' branch.pk %}'{% endif %} })">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="font-semibold">🗺 {% translate "Couriers of this branch on the map" %}</p>
+        <div class="flex items-center gap-2">
+          <p class="text-xs text-brand-muted" x-show="!editing" x-text="summary"></p>
+          {% if user.is_super_admin %}
+            <button type="button" x-show="!editing" @click="startEditLocation()" class="btn-outline h-8 !px-3 text-xs">📍 {% translate "Change location" %}</button>
+            <template x-if="editing">
+              <div class="flex items-center gap-2">
+                <button type="button" @click="cancelEditLocation()" class="btn-outline h-8 !px-3 text-xs">{% translate "Cancel" %}</button>
+                <button type="button" @click="saveLocation()" :disabled="savingLocation" class="btn-grad h-8 !px-4 text-xs">💾 {% translate "Save" %}</button>
+              </div>
+            </template>
+          {% endif %}
+        </div>
+      </div>
+      {% if user.is_super_admin %}
+        <p x-cloak x-show="editing" class="mt-2 rounded-xl bg-amber-500/15 px-3 py-2 text-xs text-amber-100">
+          {% translate "Drag the 📍 marker or click on the map to set the new branch location, then press Save." %}
+          <span class="text-white/70" x-text="newPos ? ` (${newPos.lat}, ${newPos.lng})` : ''"></span>
+        </p>
+      {% endif %}
+      <div x-ref="map" class="mt-3 h-[420px] w-full overflow-hidden rounded-2xl bg-white/5"></div>
+    </section>
+
+    {# Kassaga topshirilmagan naqd #}
+    <section class="popup h-fit p-4">
+      <p class="font-semibold">💵 {% translate "Cash held by couriers" %}</p>
+      <p class="text-xs text-brand-muted">{% translate "Collected from customers, not yet handed over to the cash desk." %}</p>
+      <ul class="mt-3 flex flex-col gap-2 text-sm">
+        {% for row in couriers_cash %}
+          <li class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
+            <span>🛵 {{ row.courier.display_name }}</span>
+            <span class="{% if row.due %}font-bold text-amber-300{% else %}text-brand-muted{% endif %}">{{ row.due|floatformat:"0g" }}</span>
+          </li>
+        {% empty %}<li class="text-brand-muted">{% translate "No couriers yet." %}</li>{% endfor %}
+      </ul>
+      <a href="{% url 'dashboard:finance' %}?branch={{ branch.pk }}" class="btn-outline mt-3 h-9 w-full text-xs">{% translate "Open finance" %}</a>
+    </section>
+  </div>
+
+  {# Xodimlar — to'liq ro'yxat #}
+  <section class="popup mt-6 p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="font-semibold">👥 {% translate "All staff of the branch" %} ({{ staff|length }})</p>
+      <p class="text-xs text-brand-muted">{% for label, n in staff_by_role %}{% if n %}{{ label }}: {{ n }}{% if not forloop.last %} · {% endif %}{% endif %}{% endfor %}</p>
+    </div>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead class="text-xs text-brand-muted"><tr><th class="py-2">{% translate "Name" %}</th><th>{% translate "Position" %}</th><th>{% translate "Login" %}</th><th>{% translate "Phone" %}</th><th>{% translate "Status" %}</th><th>{% translate "Last login" %}</th></tr></thead>
+        <tbody>
+          {% for u in staff %}
+            <tr class="border-t border-white/5 {% if not u.is_active %}opacity-50{% endif %}">
+              <td class="py-2 font-semibold">{{ u.display_name }}</td>
+              <td>{{ u.position_display }}</td>
+              <td class="font-mono text-xs">{{ u.username }}</td>
+              <td>{{ u.phone|default:"—" }}</td>
+              <td class="text-xs">{% if not u.is_active %}<span class="text-red-300">{% translate "Blocked" %}</span>{% elif u.role == "courier" %}{% if u.is_online %}<span class="text-emerald-300">{% translate "Online" %}</span>{% else %}{% translate "Offline" %}{% endif %}{% else %}{% translate "Active" %}{% endif %}{% if u.must_change_password %} · <span class="text-amber-300">{% translate "temporary password" %}</span>{% endif %}</td>
+              <td class="text-xs text-brand-muted">{{ u.last_login|date:"d.m.Y H:i"|default:"—" }}</td>
+            </tr>
+          {% empty %}<tr><td colspan="6" class="py-3 text-brand-muted">{% translate "No staff yet." %}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="popup mt-6 p-5">
+    <p class="font-semibold">🧾 {% translate "Recent orders" %}</p>
+    <ul class="mt-3 flex flex-col gap-1.5 text-sm">
+      {% for o in recent %}
+        <li class="flex flex-wrap justify-between gap-2 rounded-xl bg-white/5 px-3 py-2">
+          <span>#{{ o.pk }} · {{ o.created_at|date:"d.m H:i" }} · {{ o.get_delivery_type_display }} · {{ o.get_status_display }}{% if o.courier_id and o.courier %} · 🛵 {{ o.courier.display_name }}{% endif %}</span>
+          <span>{{ o.total|floatformat:"0g" }} · {{ o.get_payment_method_display }}</span>
+        </li>
+      {% empty %}<li class="text-brand-muted">{% translate "No orders yet." %}</li>{% endfor %}
+    </ul>
+  </section>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/staff.js' %}?v={{ asset_v }}"></script>{% endblock %}

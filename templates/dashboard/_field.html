@@ -1,0 +1,7 @@
+{# Bitta forma maydoni: yorliq, input, xato #}
+<label class="block">
+  <span class="mb-1.5 block text-xs text-brand-muted">{{ field.label }}</span>
+  {{ field }}
+  {% if field.help_text %}<span class="mt-1 block text-[11px] text-white/40">{{ field.help_text }}</span>{% endif %}
+  {% for e in field.errors %}<span class="auth-error block">{{ e }}</span>{% endfor %}
+</label>

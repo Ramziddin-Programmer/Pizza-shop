@@ -1,0 +1,137 @@
+# PizzaShop — bitta VPS uchun to'liq stek:
+#   caddy (HTTPS, Let's Encrypt) → web (daphne: HTTP + WebSocket) ; bot ; courierbot ; scheduler (fon vazifalari) ; postgres ; redis ; backup
+#
+#   cp .env.example .env   # DOMAIN, POSTGRES_PASSWORD, DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS ... to'ldiring
+#   docker compose up -d --build
+#   docker compose run --rm web python manage.py create_superadmin --username boss --email boss@pizzashop.uz
+#
+# Batafsil: docs/DEPLOY.md
+
+x-app: &app
+  build: .
+  image: pizzashop:latest
+  env_file: .env
+  environment: &app-env
+    DJANGO_DEBUG: "False"
+    DATABASE_URL: postgres://pizzashop:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env da kerak}@db:5432/pizzashop
+    REDIS_URL: redis://redis:6379/0
+  volumes:
+    - media:/app/media
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pizzashop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: pizzashop
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pizzashop -d pizzashop"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Migratsiyalar: har deployda bir marta, web undan keyin ishga tushadi
+  migrate:
+    <<: *app
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    restart: "no"
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    <<: *app
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      # Host sarlavhasi — ALLOWED_HOSTS dagi birinchi domen (aks holda Django 127.0.0.1 ni 400 bilan rad etadi)
+      test: ["CMD", "python", "-c", "import os,sys,urllib.request as u; h=(os.getenv('DJANGO_ALLOWED_HOSTS') or 'localhost').split(',')[0].strip(); sys.exit(0 if u.urlopen(u.Request('http://127.0.0.1:8000/healthz/', headers={'Host': h}), timeout=5).status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  bot:
+    <<: *app
+    command: ["python", "-m", "bot"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  # Kuryer boti (TELEGRAM_COURIER_BOT_TOKEN): buyurtmalar, Online/GPS, yetkazish bosqichlari.
+  # .env da TELEGRAM_COURIER_BOT_TOKEN shart (asosiy bot tokenidan farqli). Token bo'lmasa xato bilan to'xtaydi.
+  courierbot:
+    <<: *app
+    command: ["python", "manage.py", "runcourierbot"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  scheduler:
+    <<: *app
+    command: ["python", "manage.py", "run_scheduler"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import time,tempfile,pathlib,sys; p=pathlib.Path(tempfile.gettempdir())/'scheduler-heartbeat'; sys.exit(0 if p.exists() and time.time()-int(p.read_text())<300 else 1)"]
+      interval: 60s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - media:/srv/media:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+
+  # Har kuni bazaning zaxira nusxasi ./backups ga (14 kundan eskilari o'chiriladi)
+  backup:
+    image: postgres:16-alpine
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./backups:/backups
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          ts=$$(date +%Y%m%d-%H%M)
+          for db in pizzashop; do
+            pg_dump -h db -U pizzashop -Fc "$$db" > "/backups/$$db-$$ts.dump" && echo "backup ok: $$db-$$ts"
+          done
+          find /backups -name '*.dump' -mtime +14 -delete
+          sleep 86400
+        done
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  media:
+  caddy_data:
+  caddy_config:

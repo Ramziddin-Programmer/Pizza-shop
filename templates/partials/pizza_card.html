@@ -1,0 +1,95 @@
+{% load i18n pizza_tags %}
+{# Parametrlar: p — Product, in_menu — filtrlanadigan "Menu" ro'yxatidami, hidden_initially — "Show more" ortida #}
+<article x-data="pizzaCard({{ p.id }})" class="pizza-card group" :class="extrasOpen && 'z-30'"
+         {% if in_menu %}x-show="isVisible({{ p.id }})" x-transition.opacity.duration.300ms{% if hidden_initially %} x-cloak{% endif %}{% endif %}>
+  <div class="relative">
+    <button type="button" class="fav-btn" :class="p.favorite && 'is-active'" @click="toggleFavorite()"
+            :aria-pressed="p.favorite" aria-label="{% translate 'Favorites' %}">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2.1 4.5 5.9 4.5c2.2 0 3.5 1.2 4.1 2.2.3.5.9.5 1.2 0 .6-1 1.9-2.2 4.1-2.2 3.8 0 5.6 3.9 3.9 7.2C19.5 16.4 12 21 12 21z"/></svg>
+    </button>
+    <a href="{% url 'catalog:product' p.slug %}" class="block" tabindex="-1" aria-hidden="true">
+    <img src="{{ p.image.url }}" alt="{{ p.name }}" width="170" height="170" loading="lazy" decoding="async"
+         class="h-[150px] w-[150px] object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.5)] transition duration-700 group-hover:rotate-[30deg] md:h-[170px] md:w-[170px] {% if not p.is_available %}opacity-50 grayscale{% endif %}">
+    </a>
+    {% if not p.is_available %}
+      <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/80 px-3 py-1 text-xs font-medium text-brand-light">
+        {% translate "Not available" %}
+      </span>
+    {% endif %}
+  </div>
+
+  <h3 class="mt-5 text-xl font-medium"><a href="{% url 'catalog:product' p.slug %}" class="transition hover:text-brand-light">{{ p.name }}</a></h3>
+  <button type="button" x-show="p.reviewsCount" x-cloak class="mt-1 text-xs text-amber-300 hover:underline" @click="reviewsOpen = true"
+          x-text="'★ ' + p.rating + ' · ' + interpolate(gettext('reviews: %s'), [p.reviewsCount])"></button>
+  <p class="mt-2 line-clamp-2 min-h-[2.5em] text-[11px] leading-snug text-brand-muted">{{ p.description }}</p>
+  <p x-show="p.combo.length" x-cloak class="mt-1 line-clamp-2 text-[11px] leading-snug text-brand-light" x-text="'🎁 ' + p.combo.join(' + ')"></p>
+
+  {# O'lchamlar: 22 / 28 / 33 #}
+  <div class="mt-5 flex gap-4" role="group" aria-label="{% translate 'Size' %}">
+    <template x-for="s in p.sizes" :key="s.id">
+      <button type="button" class="size-dot min-w-9 px-1" :class="s.id === sizeId && 'is-active'"
+              @click="sizeId = s.id" :aria-pressed="s.id === sizeId" x-text="s.label"></button>
+    </template>
+  </div>
+
+  {% include "partials/_card_options.html" %}
+
+  {# Qo'shimcha masalliqlar (yarim-yarimda — yo'q) #}
+  <div class="relative mt-5" @click.outside="extrasOpen = false">
+    <button type="button" class="btn-outline h-8 w-[150px] text-xs" @click="extrasOpen = !extrasOpen" :disabled="!!halfId"
+            :aria-expanded="extrasOpen" {% if not p.allowed_ingredients.all %}disabled style="visibility:hidden"{% endif %}>
+      + {% translate "Ingredients" %}<span x-show="extras.length" x-text="` (${extras.length})`"></span>
+    </button>
+    <div x-cloak x-show="extrasOpen" x-transition
+         class="popup absolute bottom-11 left-1/2 z-30 w-56 -translate-x-1/2 p-3 text-left">
+      <template x-for="ing in p.ingredients" :key="ing.id">
+        <label class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[13px] hover:bg-white/5">
+          <span class="flex items-center gap-2">
+            <input type="checkbox" class="accent-brand" :checked="extras.includes(ing.id)" @change="toggleExtra(ing.id)">
+            <span x-text="ing.name"></span>
+          </span>
+          <span class="text-brand-light" x-text="'+' + formatSum(ing.price)"></span>
+        </label>
+      </template>
+    </div>
+  </div>
+
+  {# Narx (real vaqtda) va son #}
+  <div class="mt-6 flex w-full items-center justify-between">
+    <p class="text-[22px] font-bold leading-none">
+      <span x-text="formatSum(total)">{{ p.default_size.price|num }}</span><sup class="ml-1 text-[11px] font-medium text-brand-light">{% translate "so'm" %}</sup>
+    </p>
+    <div class="flex items-center gap-3">
+      <button type="button" class="qty-minus" @click="dec()" aria-label="{% translate 'Decrease' %}">−</button>
+      <span class="w-4 text-center text-sm" x-text="qty">1</span>
+      <button type="button" class="qty-plus" @click="inc()" aria-label="{% translate 'Increase' %}">+</button>
+    </div>
+  </div>
+
+  <button type="button" class="btn-grad mt-6 h-10 w-[165px] text-sm" @click="order()" {% if not p.is_available %}disabled{% endif %}>
+    <span x-show="!justAdded">{% if p.is_available %}{% translate "Order now" %}{% else %}{% translate "Sold out" %}{% endif %}</span>
+    <span x-cloak x-show="justAdded">{% translate "Added" %} ✓</span>
+  </button>
+
+  {# Tasdiqlangan sharhlar #}
+  <template x-teleport="body">
+    <div x-cloak x-show="reviewsOpen" class="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6" @keydown.escape.window="reviewsOpen = false">
+      <div class="absolute inset-0 bg-black/80" @click="reviewsOpen = false"></div>
+      <div class="popup relative max-h-[85vh] w-full max-w-md overflow-y-auto p-6 text-left">
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-lg font-bold" x-text="p.name"></p>
+          <button type="button" class="text-2xl text-brand-muted" @click="reviewsOpen = false" aria-label="{% translate 'Close' %}">×</button>
+        </div>
+        <p class="mt-1 text-sm text-amber-300" x-text="'★ ' + p.rating"></p>
+        <template x-for="(r, idx) in p.reviews" :key="idx">
+          <div class="mt-4 border-t border-white/10 pt-4">
+            <div class="flex justify-between text-sm"><b x-text="r.name"></b><span class="text-xs text-brand-muted" x-text="r.date"></span></div>
+            <p class="text-amber-400" x-text="'★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)"></p>
+            <p x-show="r.text" class="mt-1 text-sm text-white/80" x-text="r.text"></p>
+            <img x-show="r.photo" :src="r.photo" alt="" loading="lazy" class="mt-2 max-h-48 rounded-2xl object-cover">
+          </div>
+        </template>
+      </div>
+    </div>
+  </template>
+</article>

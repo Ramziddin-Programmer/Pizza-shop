@@ -1,0 +1,34 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'uz' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ site.name }} — offline</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1E0C00; color: #fff;
+           font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+    img { width: 120px; height: 120px; border-radius: 28px; }
+    h1 { font-size: 22px; margin: 20px 0 8px; }
+    p { color: #c9b6a6; font-size: 14px; line-height: 1.5; max-width: 320px; margin: 0 auto; }
+    button { margin-top: 24px; height: 44px; padding: 0 28px; border: 0; border-radius: 999px; color: #fff; font-weight: 700;
+             background: linear-gradient(90deg, #FF5D29, #FE9C1C); font-size: 15px; cursor: pointer; }
+    a { color: #FE9C1C; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="{% static 'img/icons/icon-192.png' %}" alt="">
+    <h1>Internet yo'q · Нет интернета · You are offline</h1>
+    <p>Aloqa tiklangach sahifani yangilang. Buyurtma uchun qo'ng'iroq qiling: <a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></p>
+    <button type="button" data-action="reload">↻</button>
+  </main>
+  <script nonce="{{ request.csp_nonce }}">
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-action]");
+      const fn = el && ({ reload: () => location.reload() })[el.dataset.action];
+      if (fn) fn();
+    });
+  </script>
+</body>
+</html>

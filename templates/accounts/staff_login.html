@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{# Xodimlar uchun alohida kirish: Super Admin, Menejer, Kuryer, Oshpaz va boshqalar. Mijoz hisobi bu yerdan kirmaydi. #}
+{% block title %}{% translate "Staff login" %} — {{ site.name }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-[420px] py-16 md:py-24">
+  <div class="flex items-center gap-3">
+    <img src="{% static 'img/logo.svg' %}" alt="" class="h-10 w-auto">
+    <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-muted">{% translate "Staff" %}</span>
+    <span class="ml-auto">{% include "partials/theme_toggle.html" %}</span>
+  </div>
+  <div class="popup mt-6 px-6 py-9 sm:px-9">
+    <h1 class="text-[28px] font-extrabold leading-tight">{% translate "Control panel login" %}</h1>
+    <p class="mt-1.5 text-sm text-brand-muted">{% translate "For Super Admin, managers, couriers and kitchen staff. Customers order from the main site." %}</p>
+    {% if user.is_authenticated %}
+      {# Qurilmada boshqa hisob ochiq — shu forma orqali kirilsa, u yopiladi #}
+      <p class="mt-5 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+        {% blocktranslate with name=user.display_name %}You are currently signed in as {{ name }}. Signing in below will switch the account.{% endblocktranslate %}
+      </p>
+    {% endif %}
+    <form method="post" class="mt-7 flex flex-col gap-4" x-data="{ showPassword: false }" novalidate>
+      {% csrf_token %}
+      <div>
+        <label for="staff-identifier" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Login, email or phone" %}</label>
+        <input id="staff-identifier" name="identifier" value="{{ identifier }}" autocomplete="username" autocapitalize="none"
+               class="auth-input {% if error %}is-invalid{% endif %}" required autofocus>
+      </div>
+      <div>
+        <label for="staff-password" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Password" %}</label>
+        <input id="staff-password" name="password" :type="showPassword ? 'text' : 'password'" type="password"
+               autocomplete="current-password" class="auth-input {% if error %}is-invalid{% endif %}" required>
+      </div>
+      <div class="flex items-center justify-between text-sm text-brand-muted">
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" x-model="showPassword" class="h-4 w-4 accent-brand"> {% translate "Show password" %}</label>
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" name="remember" checked class="h-4 w-4 accent-brand"> {% translate "Remember me" %}</label>
+      </div>
+      {% if error %}<p class="auth-error" role="alert">{{ error }}</p>{% endif %}
+      <button type="submit" class="btn-grad mt-1 h-12 w-full">{% translate "Log in" %}</button>
+    </form>
+    <p class="mt-6 text-xs leading-relaxed text-brand-muted">
+      🔒 {% translate "After 5 wrong passwords the login is blocked for 15 minutes. Forgot your password? Ask your manager or Super Admin to reset it — you will get a one-time temporary password." %}
+    </p>
+    {% if email_reset %}
+      {# Email orqali tiklash: Super Admin (va emaili kiritilgan xodimlar) uchun. Javob email bor-yo'qligini oshkor qilmaydi. #}
+      <div class="mt-4 text-sm" x-data="{ open: false, email: '', sent: false, error: '', loading: false }">
+        <button type="button" class="font-medium text-brand underline-offset-2 hover:underline" @click="open = !open" :aria-expanded="open">
+          {% translate "Super Admin? Get a password reset link by email" %}
+        </button>
+        <form x-show="open" x-cloak class="mt-3 flex flex-col gap-3" novalidate
+              @submit.prevent="loading = true; error = ''; const r = await window.postJSON('{% url 'accounts:password_reset' %}', { email }); loading = false; if (r.ok) { sent = true } else { error = (r.data.errors && (r.data.errors.email || r.data.errors.form)) || '{% translate "Something went wrong. Please try again." as err %}{{ err|escapejs }}' }">
+          <template x-if="!sent">
+            <div class="flex flex-col gap-3">
+              <label for="reset-email" class="sr-only">{% translate "Email" %}</label>
+              <input id="reset-email" type="email" autocomplete="email" x-model.trim="email" class="auth-input" placeholder="you@mail.com" required>
+              <p x-show="error" x-text="error" class="auth-error" role="alert"></p>
+              <button type="submit" class="btn-grad h-11 w-full" :disabled="loading || !email">
+                <span x-show="!loading">{% translate "Send reset link" %}</span>
+                <span x-show="loading">{% translate "Sending…" %}</span>
+              </button>
+            </div>
+          </template>
+          <p x-show="sent" class="rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-emerald-100" role="status">
+            {% translate "If this email belongs to an account, we have sent a reset link to it. The link is valid for 1 hour." %}
+          </p>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

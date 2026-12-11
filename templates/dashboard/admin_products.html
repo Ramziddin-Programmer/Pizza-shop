@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Menu & prices" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Menu & prices" %}</h1>
+  <p class="mt-1 text-sm text-brand-muted">{% translate "Prices, photos and availability. Names and descriptions are edited in the Django admin." %}</p>
+
+  {% for cat in categories %}
+    <h2 class="mt-8 text-xl font-bold">{{ cat.emoji }} {{ cat.name }}</h2>
+    <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      {% for p in cat.products.all %}
+        <form method="post" enctype="multipart/form-data" id="p{{ p.pk }}" class="popup flex flex-col gap-3 p-4 {% if not p.is_active %}opacity-60{% endif %}"
+              x-data="{ preview: '' }">
+          {% csrf_token %}
+          <input type="hidden" name="id" value="{{ p.pk }}">
+          <div class="flex items-center gap-3">
+            <label class="relative shrink-0 cursor-pointer" title="{% translate 'Change photo' %}">
+              <img :src="preview || '{{ p.image.url }}'" alt="{{ p.name }}" class="h-20 w-20 rounded-xl bg-black/20 object-contain">
+              <span class="absolute -bottom-1 -right-1 rounded-full bg-brand-grad px-1.5 text-xs">📷</span>
+              <input type="file" name="image" accept="image/*" class="hidden" @change="preview = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : ''">
+            </label>
+            <div class="min-w-0">
+              <p class="truncate font-semibold">{{ p.name }}</p>
+              <label class="mt-1 flex items-center gap-2 text-xs"><input type="checkbox" name="is_available" class="accent-brand" {% if p.is_available %}checked{% endif %}> {% translate "In stock" %}</label>
+              <label class="flex items-center gap-2 text-xs"><input type="checkbox" name="is_active" class="accent-brand" {% if p.is_active %}checked{% endif %}> {% translate "Shown on the site" %}</label>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            {% for s in p.sizes.all %}
+              <label class="block text-[11px] text-brand-muted">
+                <span class="mb-1 block">{{ s.display_name }}</span>
+                <input type="number" name="size-{{ s.pk }}" value="{{ s.price|floatformat:0 }}" min="0" step="500" required class="auth-input !h-9 !px-2 text-sm">
+              </label>
+            {% endfor %}
+          </div>
+          <button class="btn-grad h-9 text-xs">{% translate "Save" %}</button>
+        </form>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</section>
+{% endblock %}

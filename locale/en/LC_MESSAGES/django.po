@@ -1,0 +1,3828 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PizzaShop\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/google_auth.py
+msgid "Google authorization failed. Please try again."
+msgstr "Google authorization failed. Please try again."
+
+#: apps/accounts/google_auth.py
+msgid "Google sign-in is not configured yet."
+msgstr "Google sign-in is not configured yet."
+
+#: apps/accounts/google_auth.py apps/accounts/views.py
+msgid "Staff accounts sign in with login and password only."
+msgstr "Staff accounts sign in with login and password only."
+
+#: apps/accounts/google_auth.py
+msgid "This email is already linked to another Google account."
+msgstr "This email is already linked to another Google account."
+
+#: apps/accounts/google_auth.py
+msgid "This email is already registered. Log in with your password first, then sign in with Google to link it."
+msgstr "This email is already registered. Log in with your password first, then sign in with Google to link it."
+
+#: apps/accounts/google_auth.py
+msgid "Your Google account email is not verified."
+msgstr "Your Google account email is not verified."
+
+#: apps/accounts/merge.py
+msgid "An email is already linked to your profile."
+msgstr "An email is already linked to your profile."
+
+#: apps/accounts/merge.py apps/accounts/views.py
+msgid "Enter a valid email, e.g. you@mail.com"
+msgstr "Enter a valid email, e.g. you@mail.com"
+
+#: apps/accounts/merge.py apps/accounts/views.py
+msgid "Enter your password"
+msgstr "Enter your password"
+
+#: apps/accounts/merge.py apps/accounts/views.py
+msgid "Passwords do not match."
+msgstr "Passwords do not match."
+
+#: apps/accounts/merge.py
+msgid "That account is already linked to another Telegram."
+msgstr "That account is already linked to another Telegram."
+
+#: apps/accounts/merge.py
+msgid "This email is registered. Enter the password of that account to merge them."
+msgstr "This email is registered. Enter the password of that account to merge them."
+
+#: apps/accounts/merge.py
+msgid "Too many attempts. Please try again in 15 minutes."
+msgstr "Too many attempts. Please try again in 15 minutes."
+
+#: apps/accounts/middleware.py
+msgid "Set a new personal password first."
+msgstr "Set a new personal password first."
+
+#: apps/accounts/models.py
+msgid "Cook"
+msgstr "Cook"
+
+#: apps/accounts/models.py
+msgid "Cook assistant"
+msgstr "Cook assistant"
+
+#: apps/accounts/models.py apps/dashboard/staff_views.py templates/dashboard/courier.html templates/dashboard/orders.html templates/partials/_order_tracker.html
+msgid "Courier"
+msgstr "Courier"
+
+#: apps/accounts/models.py templates/admin/index.html templates/dashboard/admin_customers.html templates/dashboard/manager_home.html
+msgid "Customer"
+msgstr "Customer"
+
+#: apps/accounts/models.py templates/partials/auth_modal.html
+msgid "Female"
+msgstr "Female"
+
+#: apps/accounts/models.py templates/partials/auth_modal.html
+msgid "Male"
+msgstr "Male"
+
+#: apps/accounts/models.py
+msgid "Manager"
+msgstr "Manager"
+
+#: apps/accounts/models.py
+msgid "Other position"
+msgstr "Other position"
+
+#: apps/accounts/models.py
+msgid "Super Admin"
+msgstr "Super Admin"
+
+#: apps/accounts/models.py
+msgid "Waiter"
+msgstr "Waiter"
+
+#: apps/accounts/otp.py
+msgid "%(name)s: your confirmation code is %(code)s"
+msgstr "%(name)s: your confirmation code is %(code)s"
+
+#: apps/accounts/otp.py
+msgid "Could not send the SMS. Please try again later."
+msgstr "Could not send the SMS. Please try again later."
+
+#: apps/accounts/otp.py
+msgid "Please wait before requesting a new code."
+msgstr "Please wait before requesting a new code."
+
+#: apps/accounts/otp.py
+msgid "Request limit reached (%(n)s/%(n)s per hour). Please try again later."
+msgstr "Request limit reached (%(n)s/%(n)s per hour). Please try again later."
+
+#: apps/accounts/otp.py
+msgid "The code has expired. Request a new one."
+msgstr "The code has expired. Request a new one."
+
+#: apps/accounts/otp.py
+msgid "Too many wrong attempts. Request a new code."
+msgstr "Too many wrong attempts. Request a new code."
+
+#: apps/accounts/otp.py
+msgid "Wrong code. Attempts left: %(n)s"
+msgstr "Wrong code. Attempts left: %(n)s"
+
+#: apps/accounts/otp_views.py
+msgid "We sent a code to %(phone)s"
+msgstr "We sent a code to %(phone)s"
+
+#: apps/accounts/phone_views.py
+msgid "Choose your gender"
+msgstr "Choose your gender"
+
+#: apps/accounts/phone_views.py
+msgid "Enter your date of birth"
+msgstr "Enter your date of birth"
+
+#: apps/accounts/phone_views.py apps/accounts/views.py apps/core/events.py apps/orders/services.py
+msgid "Enter your name"
+msgstr "Enter your name"
+
+#: apps/accounts/phone_views.py apps/catalog/views.py
+msgid "Log in first."
+msgstr "Log in first."
+
+#: apps/accounts/phone_views.py
+msgid "Request a new code."
+msgstr "Request a new code."
+
+#: apps/accounts/phone_views.py
+msgid "This is already your phone number."
+msgstr "This is already your phone number."
+
+#: apps/accounts/phone_views.py apps/accounts/views.py apps/dashboard/branch_views.py
+msgid "This phone number is already registered."
+msgstr "This phone number is already registered."
+
+#: apps/accounts/phone_views.py apps/accounts/views.py
+msgid "Your account is disabled."
+msgstr "Your account is disabled."
+
+#: apps/accounts/views.py
+msgid "Accounts merged: your Telegram is now linked to %(email)s."
+msgstr "Accounts merged: your Telegram is now linked to %(email)s."
+
+#: apps/accounts/views.py
+msgid "Email linked. You can now log in on the website with %(email)s."
+msgstr "Email linked. You can now log in on the website with %(email)s."
+
+#: apps/accounts/views.py
+msgid "Enter a new password"
+msgstr "Enter a new password"
+
+#: apps/accounts/views.py
+msgid "Enter your email or username"
+msgstr "Enter your email or username"
+
+#: apps/accounts/views.py
+msgid "Enter your login"
+msgstr "Enter your login"
+
+#: apps/accounts/views.py
+msgid "Enter your phone number"
+msgstr "Enter your phone number"
+
+#: apps/accounts/views.py
+msgid "Incorrect login or password."
+msgstr "Incorrect login or password."
+
+#: apps/accounts/views.py
+msgid "Only Uzbekistan numbers (+998) are supported. Enter your phone in the order form."
+msgstr "Only Uzbekistan numbers (+998) are supported. Enter your phone in the order form."
+
+#: apps/accounts/views.py
+msgid "Open the app from the Telegram bot."
+msgstr "Open the app from the Telegram bot."
+
+#: apps/accounts/views.py
+msgid "Password reset by email is not available. Ask the Super Admin to reset your password."
+msgstr "Password reset by email is not available. Ask the Super Admin to reset your password."
+
+#: apps/accounts/views.py
+msgid "Please share your own phone number."
+msgstr "Please share your own phone number."
+
+#: apps/accounts/views.py
+msgid "Telegram authorization failed. Please try again."
+msgstr "Telegram authorization failed. Please try again."
+
+#: apps/accounts/views.py
+msgid "Telegram authorization failed. Reopen the app from the bot."
+msgstr "Telegram authorization failed. Reopen the app from the bot."
+
+#: apps/accounts/views.py
+msgid "The current password is incorrect."
+msgstr "The current password is incorrect."
+
+#: apps/accounts/views.py
+msgid "The new password must differ from the temporary one."
+msgstr "The new password must differ from the temporary one."
+
+#: apps/accounts/views.py
+msgid "This email is already registered. Log in instead."
+msgstr "This email is already registered. Log in instead."
+
+#: apps/accounts/views.py
+msgid "Too many failed attempts. Please try again in 15 minutes or reset your password."
+msgstr "Too many failed attempts. Please try again in 15 minutes or reset your password."
+
+#: apps/accounts/views.py apps/core/ratelimit.py
+msgid "Too many requests. Please wait a minute and try again."
+msgstr "Too many requests. Please wait a minute and try again."
+
+#: apps/accounts/views.py apps/core/events.py apps/dashboard/branch_views.py apps/orders/services.py
+msgid "Use the format +998 90 123 45 67"
+msgstr "Use the format +998 90 123 45 67"
+
+#: apps/accounts/views.py
+msgid "Your new password is saved."
+msgstr "Your new password is saved."
+
+#: apps/branches/services.py
+msgid "%(name)s has declined this order."
+msgstr "%(name)s has declined this order."
+
+#: apps/branches/services.py
+msgid "%(name)s is busy with another order."
+msgstr "%(name)s is busy with another order."
+
+#: apps/branches/services.py
+msgid "%(name)s is offline — orders can be assigned only to online couriers."
+msgstr "%(name)s is offline — orders can be assigned only to online couriers."
+
+#: apps/branches/services.py
+msgid "%(name)s works at another branch."
+msgstr "%(name)s works at another branch."
+
+#: apps/branches/services.py
+msgid "Order #%(id)s already has a courier."
+msgstr "Order #%(id)s already has a courier."
+
+#: apps/branches/services.py apps/dashboard/views.py
+msgid "Order #%(id)s is already closed."
+msgstr "Order #%(id)s is already closed."
+
+#: apps/branches/services.py
+msgid "Order #%(id)s is no longer assigned to you."
+msgstr "Order #%(id)s is no longer assigned to you."
+
+#: apps/branches/services.py
+msgid "You have already picked up order #%(id)s — it cannot be declined."
+msgstr "You have already picked up order #%(id)s — it cannot be declined."
+
+#: apps/catalog/inventory.py
+msgid "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s” (ingredients ran out)."
+msgstr "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s” (ingredients ran out)."
+
+#: apps/catalog/inventory.py
+msgid "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s”."
+msgstr "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s”."
+
+#: apps/catalog/inventory.py
+msgid "Sorry, branch “%(branch)s” does not have enough ingredients for %(dishes)s right now. "
+msgstr "Sorry, branch “%(branch)s” does not have enough ingredients for %(dishes)s right now. "
+
+#: apps/catalog/recommend.py
+msgid "Based on your taste, we picked “%(pick)s” for you!"
+msgstr "Based on your taste, we picked “%(pick)s” for you!"
+
+#: apps/catalog/recommend.py
+msgid "Market hit 🔥 “%(pick)s” is our customers' favourite this month. Try it — you will love it!"
+msgstr "Market hit 🔥 “%(pick)s” is our customers' favourite this month. Try it — you will love it!"
+
+#: apps/catalog/recommend.py
+msgid "You love “%(fav)s” and %(tags)s flavours — according to our analysis, our “%(pick)s” pizza will definitely suit you too!"
+msgstr "You love “%(fav)s” and %(tags)s flavours — according to our analysis, our “%(pick)s” pizza will definitely suit you too!"
+
+#: apps/catalog/recommend.py
+msgid "You often order “%(fav)s” — we think “%(pick)s” will be your next favourite!"
+msgstr "You often order “%(fav)s” — we think “%(pick)s” will be your next favourite!"
+
+#: apps/catalog/recommend.py apps/orders/customer.py
+msgid "cm"
+msgstr "cm"
+
+#: apps/catalog/views.py apps/orders/customer.py
+msgid "Choose from 1 to 5 stars."
+msgstr "Choose from 1 to 5 stars."
+
+#: apps/catalog/views.py apps/dashboard/manager_views.py
+msgid "Dish not found."
+msgstr "Dish not found."
+
+#: apps/catalog/views.py
+msgid "Thank you! Your review will appear after moderation."
+msgstr "Thank you! Your review will appear after moderation."
+
+#: apps/catalog/views.py apps/dashboard/admin_views.py
+msgid "The photo is too large (max 8 MB)."
+msgstr "The photo is too large (max 8 MB)."
+
+#: apps/catalog/views.py
+msgid "This dish was not in the order."
+msgstr "This dish was not in the order."
+
+#: apps/catalog/views.py apps/dashboard/admin_views.py
+msgid "This file is not an image."
+msgstr "This file is not an image."
+
+#: apps/catalog/views.py
+msgid "You can review only delivered orders."
+msgstr "You can review only delivered orders."
+
+#: apps/catalog/views.py
+msgid "You have already reviewed this dish."
+msgstr "You have already reviewed this dish."
+
+#: apps/core/admin_i18n.py
+msgid " By %(filter_title)s "
+msgstr " By %(filter_title)s "
+
+#: apps/core/admin_i18n.py
+msgid "%(full_result_count)s total"
+msgstr "%(full_result_count)s total"
+
+#: apps/core/admin_i18n.py
+msgid "0 of %(cnt)s selected"
+msgstr "0 of %(cnt)s selected"
+
+#: apps/core/admin_i18n.py templates/dashboard/audit.html
+msgid "Action"
+msgstr "Action"
+
+#: apps/core/admin_i18n.py
+msgid "Add %(name)s"
+msgstr "Add %(name)s"
+
+#: apps/core/admin_i18n.py
+msgid "Add %s"
+msgstr "Add %s"
+
+#: apps/core/admin_i18n.py
+msgid "Add another %(model)s"
+msgstr "Add another %(model)s"
+
+#: apps/core/admin_i18n.py
+msgid "Added {name} “{object}”."
+msgstr "Added {name} “{object}”."
+
+#: apps/core/admin_i18n.py
+msgid "Added."
+msgstr "Added."
+
+#: apps/core/admin_i18n.py
+msgid "Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? All of the following related items will be deleted:"
+msgstr "Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? All of the following related items will be deleted:"
+
+#: apps/core/admin_i18n.py
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+
+#: apps/core/admin_i18n.py templates/catalog/product_detail.html
+msgid "Breadcrumbs"
+msgstr "Breadcrumbs"
+
+#: apps/core/admin_i18n.py
+msgid "Change history: %s"
+msgstr "Change history: %s"
+
+#: apps/core/admin_i18n.py
+msgid "Change my password"
+msgstr "Change my password"
+
+#: apps/core/admin_i18n.py
+msgid "Change selected %(model)s"
+msgstr "Change selected %(model)s"
+
+#: apps/core/admin_i18n.py
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "Changed {fields} for {name} “{object}”."
+
+#: apps/core/admin_i18n.py
+msgid "Changed {fields}."
+msgstr "Changed {fields}."
+
+#: apps/core/admin_i18n.py
+msgid "Clear all filters"
+msgstr "Clear all filters"
+
+#: apps/core/admin_i18n.py
+msgid "Clear selection"
+msgstr "Clear selection"
+
+#: apps/core/admin_i18n.py
+msgid "Click here to select the objects across all pages"
+msgstr "Click here to select the objects across all pages"
+
+#: apps/core/admin_i18n.py
+msgid "Date/time"
+msgstr "Date/time"
+
+#: apps/core/admin_i18n.py
+msgid "Delete multiple objects"
+msgstr "Delete multiple objects"
+
+#: apps/core/admin_i18n.py
+msgid "Delete selected %(model)s"
+msgstr "Delete selected %(model)s"
+
+#: apps/core/admin_i18n.py
+msgid "Deleted {name} “{object}”."
+msgstr "Deleted {name} “{object}”."
+
+#: apps/core/admin_i18n.py
+msgid "Django administration"
+msgstr "Django administration"
+
+#: apps/core/admin_i18n.py templates/admin/base_site.html
+msgid "Django site admin"
+msgstr "Django site admin"
+
+#: apps/core/admin_i18n.py
+msgid "Forgotten your password or username?"
+msgstr "Forgotten your password or username?"
+
+#: apps/core/admin_i18n.py
+msgid "Go"
+msgstr "Go"
+
+#: apps/core/admin_i18n.py
+msgid "Hide counts"
+msgstr "Hide counts"
+
+#: apps/core/admin_i18n.py
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "Hold down “Control”, or “Command” on a Mac, to select more than one."
+
+#: apps/core/admin_i18n.py
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "Items must be selected in order to perform actions on them. No items have been changed."
+
+#: apps/core/admin_i18n.py
+msgid "Log in again"
+msgstr "Log in again"
+
+#: apps/core/admin_i18n.py
+msgid "Models in the %(name)s application"
+msgstr "Models in the %(name)s application"
+
+#: apps/core/admin_i18n.py
+msgid "No action selected."
+msgstr "No action selected."
+
+#: apps/core/admin_i18n.py
+msgid "No fields changed."
+msgstr "No fields changed."
+
+#: apps/core/admin_i18n.py
+msgid "No, take me back"
+msgstr "No, take me back"
+
+#: apps/core/admin_i18n.py templates/admin/index.html
+msgid "None available"
+msgstr "None available"
+
+#: apps/core/admin_i18n.py
+msgid "Objects"
+msgstr "Objects"
+
+#: apps/core/admin_i18n.py
+msgid "Page not found"
+msgstr "Page not found"
+
+#: apps/core/admin_i18n.py
+msgid "Password change"
+msgstr "Password change"
+
+#: apps/core/admin_i18n.py
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+
+#: apps/core/admin_i18n.py
+msgid "Save and add another"
+msgstr "Save and add another"
+
+#: apps/core/admin_i18n.py
+msgid "Save and continue editing"
+msgstr "Save and continue editing"
+
+#: apps/core/admin_i18n.py
+msgid "Save and view"
+msgstr "Save and view"
+
+#: apps/core/admin_i18n.py
+msgid "Save as new"
+msgstr "Save as new"
+
+#: apps/core/admin_i18n.py
+msgid "Select %s to change"
+msgstr "Select %s to change"
+
+#: apps/core/admin_i18n.py
+msgid "Select %s to view"
+msgstr "Select %s to view"
+
+#: apps/core/admin_i18n.py
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "Select all %(total_count)s %(module_name)s"
+
+#: apps/core/admin_i18n.py
+msgid "Select all objects on this page for an action"
+msgstr "Select all objects on this page for an action"
+
+#: apps/core/admin_i18n.py
+msgid "Select this object for an action - {}"
+msgstr "Select this object for an action - {}"
+
+#: apps/core/admin_i18n.py templates/core/home.html templates/partials/footer.html
+msgid "Show all"
+msgstr "Show all"
+
+#: apps/core/admin_i18n.py
+msgid "Show counts"
+msgstr "Show counts"
+
+#: apps/core/admin_i18n.py
+msgid "Site administration"
+msgstr "Site administration"
+
+#: apps/core/admin_i18n.py
+msgid "Skip to main content"
+msgstr "Skip to main content"
+
+#: apps/core/admin_i18n.py
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Sorting priority: %(priority_number)s"
+
+#: apps/core/admin_i18n.py
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Thanks for spending some quality time with the web site today."
+
+#: apps/core/admin_i18n.py
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "The %(name)s “%(obj)s” was deleted successfully."
+
+#: apps/core/admin_i18n.py
+msgid "The {name} “{obj}” was added successfully."
+msgstr "The {name} “{obj}” was added successfully."
+
+#: apps/core/admin_i18n.py
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "The {name} “{obj}” was added successfully. You may add another {name} below."
+
+#: apps/core/admin_i18n.py
+msgid "The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr "The {name} “{obj}” was added successfully. You may edit it again below."
+
+#: apps/core/admin_i18n.py
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "The {name} “{obj}” was changed successfully. You may add another {name} below."
+
+#: apps/core/admin_i18n.py
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "The {name} “{obj}” was changed successfully. You may edit it again below."
+
+#: apps/core/admin_i18n.py
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+
+#: apps/core/admin_i18n.py
+msgid "Toggle sorting"
+msgstr "Toggle sorting"
+
+#: apps/core/admin_i18n.py
+msgid "Unknown content"
+msgstr "Unknown content"
+
+#: apps/core/admin_i18n.py
+msgid "View %s"
+msgstr "View %s"
+
+#: apps/core/admin_i18n.py
+msgid "View selected %(model)s"
+msgstr "View selected %(model)s"
+
+#: apps/core/admin_i18n.py
+msgid "Yes, I’m sure"
+msgstr "Yes, I’m sure"
+
+#: apps/core/admin_i18n.py templates/admin/index.html
+msgid "You don’t have permission to view or edit anything."
+msgstr "You don’t have permission to view or edit anything."
+
+#: apps/core/admin_i18n.py
+msgid "You may edit it again below."
+msgstr "You may edit it again below."
+
+#: apps/core/admin_i18n.py
+msgid "Your password was changed."
+msgstr "Your password was changed."
+
+#: apps/core/events.py
+msgid "This event is not available."
+msgstr "This event is not available."
+
+#: apps/core/events.py
+msgid "Too many requests. Please try again later."
+msgstr "Too many requests. Please try again later."
+
+#: apps/core/templatetags/admin_theme.py templates/admin/base_site.html templates/dashboard/_nav.html templates/dashboard/admin_panel.html
+msgid "Analytics"
+msgstr "Analytics"
+
+#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/audit.html
+msgid "Audit Log"
+msgstr "Audit Log"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "Axes"
+msgstr "Axes"
+
+#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/branches.html
+msgid "Branches"
+msgstr "Branches"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/branches.html templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+msgid "Couriers"
+msgstr "Couriers"
+
+#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/admin_zones.html
+msgid "Delivery zones"
+msgstr "Delivery zones"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/finance.html
+msgid "Finance"
+msgstr "Finance"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/inventory.html
+msgid "Inventory"
+msgstr "Inventory"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/manager_panel.html
+msgid "Kitchen screen"
+msgstr "Kitchen screen"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+msgid "Live map"
+msgstr "Live map"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "Management"
+msgstr "Management"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/admin_products.html templates/dashboard/branch_menu.html
+msgid "Menu & prices"
+msgstr "Menu & prices"
+
+#: apps/core/templatetags/admin_theme.py templates/dashboard/branches.html
+msgid "New branch"
+msgstr "New branch"
+
+#: apps/core/templatetags/admin_theme.py templates/admin/index.html
+msgid "New dish"
+msgstr "New dish"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "New event"
+msgstr "New event"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "New promo code"
+msgstr "New promo code"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py apps/dashboard/views.py templates/dashboard/_nav.html templates/dashboard/branch_detail.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/orders.html
+msgid "Orders board"
+msgstr "Orders board"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/promotions.html
+msgid "Promotions"
+msgstr "Promotions"
+
+#: apps/core/templatetags/admin_theme.py templates/catalog/product_detail.html templates/dashboard/_nav.html templates/dashboard/admin_reviews.html
+msgid "Reviews"
+msgstr "Reviews"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "Site settings"
+msgstr "Site settings"
+
+#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/accounts/staff_login.html templates/dashboard/_nav.html templates/dashboard/couriers.html templates/dashboard/staff.html
+msgid "Staff"
+msgstr "Staff"
+
+#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/admin_customers.html
+msgid "Top-100 customers"
+msgstr "Top-100 customers"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "Work panels"
+msgstr "Work panels"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "access attempt"
+msgstr "access attempt"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "access attempts"
+msgstr "access attempts"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "access failure"
+msgstr "access failure"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "access failures"
+msgstr "access failures"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "access log"
+msgstr "access log"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "access logs"
+msgstr "access logs"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "group"
+msgstr "group"
+
+#: apps/core/templatetags/admin_theme.py
+msgid "groups"
+msgstr "groups"
+
+#: apps/dashboard/admin_views.py templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
+msgid "Active"
+msgstr "Active"
+
+#: apps/dashboard/admin_views.py
+msgid "Color"
+msgstr "Color"
+
+#: apps/dashboard/admin_views.py
+msgid "Delivery price"
+msgstr "Delivery price"
+
+#: apps/dashboard/admin_views.py
+msgid "Delivery time (min)"
+msgstr "Delivery time (min)"
+
+#: apps/dashboard/admin_views.py
+msgid "Draw at least 3 points on the map."
+msgstr "Draw at least 3 points on the map."
+
+#: apps/dashboard/admin_views.py
+msgid "Draw the zone on the map."
+msgstr "Draw the zone on the map."
+
+#: apps/dashboard/admin_views.py apps/dashboard/staff_views.py
+msgid "Enter a valid amount."
+msgstr "Enter a valid amount."
+
+#: apps/dashboard/admin_views.py
+msgid "Free delivery from (empty — general setting)"
+msgstr "Free delivery from (empty — general setting)"
+
+#: apps/dashboard/admin_views.py
+msgid "Free delivery threshold saved."
+msgstr "Free delivery threshold saved."
+
+#: apps/dashboard/admin_views.py
+msgid "Invalid price for %(name)s."
+msgstr "Invalid price for %(name)s."
+
+#: apps/dashboard/admin_views.py
+msgid "Review approved."
+msgstr "Review approved."
+
+#: apps/dashboard/admin_views.py
+msgid "Review deleted."
+msgstr "Review deleted."
+
+#: apps/dashboard/admin_views.py
+msgid "Review hidden."
+msgstr "Review hidden."
+
+#: apps/dashboard/admin_views.py apps/dashboard/views.py
+msgid "Sending to %(n)s customers has started. Refresh the page to see the result."
+msgstr "Sending to %(n)s customers has started. Refresh the page to see the result."
+
+#: apps/dashboard/admin_views.py apps/dashboard/views.py templates/dashboard/admin_customers.html templates/dashboard/promotions.html
+msgid "Telegram bot is not configured (TELEGRAM_BOT_TOKEN)."
+msgstr "Telegram bot is not configured (TELEGRAM_BOT_TOKEN)."
+
+#: apps/dashboard/admin_views.py
+msgid "The message is too long (max 3500 characters)."
+msgstr "The message is too long (max 3500 characters)."
+
+#: apps/dashboard/admin_views.py
+msgid "The zone must be inside Uzbekistan."
+msgstr "The zone must be inside Uzbekistan."
+
+#: apps/dashboard/admin_views.py
+msgid "Write the message text."
+msgstr "Write the message text."
+
+#: apps/dashboard/admin_views.py
+msgid "Zone deleted."
+msgstr "Zone deleted."
+
+#: apps/dashboard/admin_views.py
+msgid "Zone name"
+msgstr "Zone name"
+
+#: apps/dashboard/admin_views.py
+msgid "Zone “%(name)s” saved."
+msgstr "Zone “%(name)s” saved."
+
+#: apps/dashboard/admin_views.py
+msgid "“%(name)s” saved."
+msgstr "“%(name)s” saved."
+
+#: apps/dashboard/branch_views.py
+msgid "%(name)s has no cash to hand over."
+msgstr "%(name)s has no cash to hand over."
+
+#: apps/dashboard/branch_views.py
+msgid "3–32 Latin letters, digits, _ or ."
+msgstr "3–32 Latin letters, digits, _ or ."
+
+#: apps/dashboard/branch_views.py
+msgid "Account “%(login)s” deleted."
+msgstr "Account “%(login)s” deleted."
+
+#: apps/dashboard/branch_views.py
+msgid "Active (accepts orders)"
+msgstr "Active (accepts orders)"
+
+#: apps/dashboard/branch_views.py
+msgid "Address"
+msgstr "Address"
+
+#: apps/dashboard/branch_views.py apps/dashboard/forms.py templates/admin/index.html templates/dashboard/_branch_switch.html templates/dashboard/finance.html templates/dashboard/staff.html templates/partials/cart_drawer.html
+msgid "Branch"
+msgstr "Branch"
+
+#: apps/dashboard/branch_views.py
+msgid "Branch deleted."
+msgstr "Branch deleted."
+
+#: apps/dashboard/branch_views.py
+msgid "Branch location saved."
+msgstr "Branch location saved."
+
+#: apps/dashboard/branch_views.py
+msgid "Branch name"
+msgstr "Branch name"
+
+#: apps/dashboard/branch_views.py
+msgid "Branch “%(name)s” saved."
+msgstr "Branch “%(name)s” saved."
+
+#: apps/dashboard/branch_views.py
+msgid "Card holder"
+msgstr "Card holder"
+
+#: apps/dashboard/branch_views.py
+msgid "Card number for card / Click payments"
+msgstr "Card number for card / Click payments"
+
+#: apps/dashboard/branch_views.py apps/dashboard/staff_views.py
+msgid "Cash accepted from %(name)s: %(sum)s so'm (%(n)s orders)."
+msgstr "Cash accepted from %(name)s: %(sum)s so'm (%(n)s orders)."
+
+#: apps/dashboard/branch_views.py
+msgid "Choose a branch and a position."
+msgstr "Choose a branch and a position."
+
+#: apps/dashboard/branch_views.py
+msgid "Choose a point on the map."
+msgstr "Choose a point on the map."
+
+#: apps/dashboard/branch_views.py
+msgid "Click payment link (optional)"
+msgstr "Click payment link (optional)"
+
+#: apps/dashboard/branch_views.py
+msgid "Closes at"
+msgstr "Closes at"
+
+#: apps/dashboard/branch_views.py
+msgid "First name"
+msgstr "First name"
+
+#: apps/dashboard/branch_views.py
+msgid "Last name"
+msgstr "Last name"
+
+#: apps/dashboard/branch_views.py
+msgid "Latitude"
+msgstr "Latitude"
+
+#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html templates/dashboard/staff.html templates/partials/auth_modal.html
+msgid "Login"
+msgstr "Login"
+
+#: apps/dashboard/branch_views.py
+msgid "Longitude"
+msgstr "Longitude"
+
+#: apps/dashboard/branch_views.py
+msgid "Mark the branch on the map (inside Uzbekistan)."
+msgstr "Mark the branch on the map (inside Uzbekistan)."
+
+#: apps/dashboard/branch_views.py
+msgid "Opens at"
+msgstr "Opens at"
+
+#: apps/dashboard/branch_views.py
+msgid "Order"
+msgstr "Order"
+
+#: apps/dashboard/branch_views.py templates/dashboard/admin_customers.html templates/dashboard/branch_detail.html
+msgid "Phone"
+msgstr "Phone"
+
+#: apps/dashboard/branch_views.py
+msgid "Phone (optional)"
+msgstr "Phone (optional)"
+
+#: apps/dashboard/branch_views.py
+msgid "Photo deleted."
+msgstr "Photo deleted."
+
+#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html templates/dashboard/staff.html
+msgid "Position"
+msgstr "Position"
+
+#: apps/dashboard/branch_views.py
+msgid "Position name (for “Other”) or clarification"
+msgstr "Position name (for “Other”) or clarification"
+
+#: apps/dashboard/branch_views.py
+msgid "The branch has orders — deactivate it instead of deleting."
+msgstr "The branch has orders — deactivate it instead of deleting."
+
+#: apps/dashboard/branch_views.py
+msgid "The point must be in Uzbekistan."
+msgstr "The point must be in Uzbekistan."
+
+#: apps/dashboard/branch_views.py
+msgid "This login is taken."
+msgstr "This login is taken."
+
+#: apps/dashboard/branch_views.py
+msgid "Write the position name."
+msgstr "Write the position name."
+
+#: apps/dashboard/branch_views.py apps/dashboard/manager_views.py apps/dashboard/staff_views.py templates/dashboard/_branch_switch.html templates/dashboard/manager_home.html
+msgid "You are not assigned to a branch yet — ask the Super Admin."
+msgstr "You are not assigned to a branch yet — ask the Super Admin."
+
+#: apps/dashboard/branch_views.py
+msgid "e.g. Cashier, Cleaner"
+msgstr "e.g. Cashier, Cleaner"
+
+#: apps/dashboard/branch_views.py
+msgid "“%(login)s” blocked."
+msgstr "“%(login)s” blocked."
+
+#: apps/dashboard/branch_views.py
+msgid "“%(login)s” unblocked."
+msgstr "“%(login)s” unblocked."
+
+#: apps/dashboard/branch_views.py
+msgid "“%(login)s” updated."
+msgstr "“%(login)s” updated."
+
+#: apps/dashboard/forms.py
+msgid "Abandoned cart: untouched for at least N hours"
+msgstr "Abandoned cart: untouched for at least N hours"
+
+#: apps/dashboard/forms.py apps/dashboard/manager_views.py templates/dashboard/_branch_switch.html templates/dashboard/branch_detail.html templates/dashboard/promotions.html
+msgid "All branches"
+msgstr "All branches"
+
+#: apps/dashboard/forms.py
+msgid "Days of the week"
+msgstr "Days of the week"
+
+#: apps/dashboard/forms.py
+msgid "Discount (%)"
+msgstr "Discount (%)"
+
+#: apps/dashboard/forms.py
+msgid "End date is before start date"
+msgstr "End date is before start date"
+
+#: apps/dashboard/forms.py
+msgid "End time must differ from start time"
+msgstr "End time must differ from start time"
+
+#: apps/dashboard/forms.py
+msgid "From"
+msgstr "From"
+
+#: apps/dashboard/forms.py
+msgid "Leave empty — all order types"
+msgstr "Leave empty — all order types"
+
+#: apps/dashboard/forms.py
+msgid "Leave empty — every day"
+msgstr "Leave empty — every day"
+
+#: apps/dashboard/forms.py
+msgid "Message"
+msgstr "Message"
+
+#: apps/dashboard/forms.py
+msgid "Order types"
+msgstr "Order types"
+
+#: apps/dashboard/forms.py
+msgid "Regular customer: at least N delivered orders"
+msgstr "Regular customer: at least N delivered orders"
+
+#: apps/dashboard/forms.py
+msgid "Title"
+msgstr "Title"
+
+#: apps/dashboard/forms.py
+msgid "Until"
+msgstr "Until"
+
+#: apps/dashboard/forms.py
+msgid "Valid from (date)"
+msgstr "Valid from (date)"
+
+#: apps/dashboard/forms.py
+msgid "Valid until (date)"
+msgstr "Valid until (date)"
+
+#: apps/dashboard/forms.py
+msgid "Who receives it"
+msgstr "Who receives it"
+
+#: apps/dashboard/manager_views.py templates/admin/nav_sidebar.html templates/dashboard/manager_home.html
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: apps/dashboard/manager_views.py
+msgid "“%(name)s” is back on the menu in this branch."
+msgstr "“%(name)s” is back on the menu in this branch."
+
+#: apps/dashboard/manager_views.py
+msgid "“%(name)s” is on the stop-list in this branch."
+msgstr "“%(name)s” is on the stop-list in this branch."
+
+#: apps/dashboard/manager_views.py
+msgid "“%(name)s” is stopped because ingredients ran out — restock them in Inventory."
+msgstr "“%(name)s” is stopped because ingredients ran out — restock them in Inventory."
+
+#: apps/dashboard/staff_views.py
+msgid "%(name)s turned off"
+msgstr "%(name)s turned off"
+
+#: apps/dashboard/staff_views.py
+msgid "%(name)s turned on"
+msgstr "%(name)s turned on"
+
+#: apps/dashboard/staff_views.py
+msgid "Ask the customer for the 4-digit delivery code and enter it."
+msgstr "Ask the customer for the 4-digit delivery code and enter it."
+
+#: apps/dashboard/staff_views.py
+msgid "Back on the menu: %(dishes)s"
+msgstr "Back on the menu: %(dishes)s"
+
+#: apps/dashboard/staff_views.py
+msgid "Courier not found."
+msgstr "Courier not found."
+
+#: apps/dashboard/staff_views.py
+msgid "Courier picked up"
+msgstr "Courier picked up"
+
+#: apps/dashboard/staff_views.py apps/dashboard/views.py
+msgid "Courier updated for order #%(id)s"
+msgstr "Courier updated for order #%(id)s"
+
+#: apps/dashboard/staff_views.py
+msgid "GPS signal is too weak. Go outside or turn on high-accuracy location."
+msgstr "GPS signal is too weak. Go outside or turn on high-accuracy location."
+
+#: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html templates/dashboard/promotions.html
+msgid "Happy hours"
+msgstr "Happy hours"
+
+#: apps/dashboard/staff_views.py
+msgid "Invalid coordinates."
+msgstr "Invalid coordinates."
+
+#: apps/dashboard/staff_views.py templates/dashboard/kitchen.html
+msgid "Kitchen"
+msgstr "Kitchen"
+
+#: apps/dashboard/staff_views.py
+msgid "Only the Super Admin can change promotions for all branches."
+msgstr "Only the Super Admin can change promotions for all branches."
+
+#: apps/dashboard/staff_views.py
+msgid "Only the Super Admin can edit recipes."
+msgstr "Only the Super Admin can edit recipes."
+
+#: apps/dashboard/staff_views.py
+msgid "Order #%(id)s is not waiting for payment."
+msgstr "Order #%(id)s is not waiting for payment."
+
+#: apps/dashboard/staff_views.py
+msgid "Order #%(id)s was passed to another courier."
+msgstr "Order #%(id)s was passed to another courier."
+
+#: apps/dashboard/staff_views.py apps/dashboard/views.py
+msgid "Order #%(id)s: %(status)s"
+msgstr "Order #%(id)s: %(status)s"
+
+#: apps/dashboard/staff_views.py
+msgid "Order #%(id)s: this action is no longer available."
+msgstr "Order #%(id)s: this action is no longer available."
+
+#: apps/dashboard/staff_views.py apps/orders/push_views.py
+msgid "Order not found."
+msgstr "Order not found."
+
+#: apps/dashboard/staff_views.py
+msgid "Payment confirmed"
+msgstr "Payment confirmed"
+
+#: apps/dashboard/staff_views.py apps/dashboard/views.py
+msgid "Payment for order #%(id)s confirmed."
+msgstr "Payment for order #%(id)s confirmed."
+
+#: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html
+msgid "Promotion 2+1"
+msgstr "Promotion 2+1"
+
+#: apps/dashboard/staff_views.py
+msgid "Recipe line deleted."
+msgstr "Recipe line deleted."
+
+#: apps/dashboard/staff_views.py
+msgid "Recipe saved: %(row)s"
+msgstr "Recipe saved: %(row)s"
+
+#: apps/dashboard/staff_views.py
+msgid "Too many wrong codes. Ask the manager to close order #%(id)s."
+msgstr "Too many wrong codes. Ask the manager to close order #%(id)s."
+
+#: apps/dashboard/staff_views.py
+msgid "Turn on location (GPS) first — without it you cannot start work."
+msgstr "Turn on location (GPS) first — without it you cannot start work."
+
+#: apps/dashboard/staff_views.py
+msgid "Unknown action."
+msgstr "Unknown action."
+
+#: apps/dashboard/staff_views.py
+msgid "Wrong code. Attempts left: %(n)s."
+msgstr "Wrong code. Attempts left: %(n)s."
+
+#: apps/dashboard/staff_views.py
+msgid "You are not assigned to a branch. Ask your manager."
+msgstr "You are not assigned to a branch. Ask your manager."
+
+#: apps/dashboard/staff_views.py
+msgid "You are offline — no new orders will be assigned."
+msgstr "You are offline — no new orders will be assigned."
+
+#: apps/dashboard/staff_views.py
+msgid "You are online — new orders will come to you."
+msgstr "You are online — new orders will come to you."
+
+#: apps/dashboard/staff_views.py
+msgid "“%(name)s”: %(stock)s %(unit)s in stock."
+msgstr "“%(name)s”: %(stock)s %(unit)s in stock."
+
+#: apps/dashboard/views.py
+msgid "Assign a courier to order #%(id)s first."
+msgstr "Assign a courier to order #%(id)s first."
+
+#: apps/dashboard/views.py
+msgid "Happy hours “%(title)s” created"
+msgstr "Happy hours “%(title)s” created"
+
+#: apps/dashboard/views.py
+msgid "Only the courier can close a delivery order (“✅ Delivered” in the courier panel)."
+msgstr "Only the courier can close a delivery order (“✅ Delivered” in the courier panel)."
+
+#: apps/dashboard/views.py
+msgid "Unknown status."
+msgstr "Unknown status."
+
+#: apps/dashboard/views.py templates/dashboard/promotions.html
+msgid "You are not assigned to a branch. Ask the Super Admin."
+msgstr "You are not assigned to a branch. Ask the Super Admin."
+
+#: apps/dashboard/views.py
+msgid "You can change only your own branch's happy hours."
+msgstr "You can change only your own branch's happy hours."
+
+#: apps/notifications/push.py
+msgid "Enjoy your meal!"
+msgstr "Enjoy your meal!"
+
+#: apps/notifications/push.py templates/orders/track.html
+msgid "Order #%(id)s"
+msgstr "Order #%(id)s"
+
+#: apps/notifications/push.py templates/partials/_order_tracker.html
+msgid "Our chefs are cooking your pizza"
+msgstr "Our chefs are cooking your pizza"
+
+#: apps/notifications/push.py templates/partials/_order_tracker.html
+msgid "Packed and waiting for the courier"
+msgstr "Packed and waiting for the courier"
+
+#: apps/notifications/push.py templates/partials/_order_tracker.html
+msgid "Ready — you can pick it up"
+msgstr "Ready — you can pick it up"
+
+#: apps/notifications/push.py
+msgid "The courier is on the way"
+msgstr "The courier is on the way"
+
+#: apps/notifications/push.py apps/orders/customer.py templates/orders/pay.html
+msgid "The order was cancelled."
+msgstr "The order was cancelled."
+
+#: apps/notifications/push.py templates/partials/_order_tracker.html
+msgid "The restaurant has your order"
+msgstr "The restaurant has your order"
+
+#: apps/orders/customer.py
+msgid "Enter a valid birth date."
+msgstr "Enter a valid birth date."
+
+#: apps/orders/customer.py
+msgid "Log in to repeat an order."
+msgstr "Log in to repeat an order."
+
+#: apps/orders/customer.py
+msgid "Only the customer who placed the order can cancel it."
+msgstr "Only the customer who placed the order can cancel it."
+
+#: apps/orders/customer.py
+msgid "Only the customer who placed the order can confirm the payment."
+msgstr "Only the customer who placed the order can confirm the payment."
+
+#: apps/orders/customer.py
+msgid "Only the customer who placed the order can rate it."
+msgstr "Only the customer who placed the order can rate it."
+
+#: apps/orders/customer.py
+msgid "Only the customer who placed the order can see the map."
+msgstr "Only the customer who placed the order can see the map."
+
+#: apps/orders/customer.py
+msgid "Ready for pickup"
+msgstr "Ready for pickup"
+
+#: apps/orders/customer.py
+msgid "Saved! We will send you a birthday discount."
+msgstr "Saved! We will send you a birthday discount."
+
+#: apps/orders/customer.py
+msgid "Thank you for your feedback!"
+msgstr "Thank you for your feedback!"
+
+#: apps/orders/customer.py
+msgid "The account could not be deleted. Please contact us."
+msgstr "The account could not be deleted. Please contact us."
+
+#: apps/orders/customer.py
+msgid "The kitchen has already started cooking or the order is paid — please call us to cancel it."
+msgstr "The kitchen has already started cooking or the order is paid — please call us to cancel it."
+
+#: apps/orders/customer.py
+msgid "These dishes are no longer available."
+msgstr "These dishes are no longer available."
+
+#: apps/orders/customer.py
+msgid "Tick the box to confirm that you want to delete your account."
+msgstr "Tick the box to confirm that you want to delete your account."
+
+#: apps/orders/customer.py
+msgid "You can rate the order after it is delivered."
+msgstr "You can rate the order after it is delivered."
+
+#: apps/orders/customer.py
+msgid "You have already rated this order."
+msgstr "You have already rated this order."
+
+#: apps/orders/customer.py templates/accounts/profile.html
+msgid "You have an active order. You can delete your account after it is delivered or cancelled."
+msgstr "You have an active order. You can delete your account after it is delivered or cancelled."
+
+#: apps/orders/customer.py
+msgid "Your account and personal data have been deleted."
+msgstr "Your account and personal data have been deleted."
+
+#: apps/orders/customer.py
+msgid "Your birth date is already set. Contact us to change it."
+msgstr "Your birth date is already set. Contact us to change it."
+
+#: apps/orders/customer.py
+msgid "thin dough"
+msgstr "thin dough"
+
+#: apps/orders/push_views.py
+msgid "Invalid subscription."
+msgstr "Invalid subscription."
+
+#: apps/orders/push_views.py
+msgid "Log in or open your order."
+msgstr "Log in or open your order."
+
+#: apps/orders/push_views.py
+msgid "Notifications are not available."
+msgstr "Notifications are not available."
+
+#: apps/orders/push_views.py
+msgid "We will notify you when the order status changes."
+msgstr "We will notify you when the order status changes."
+
+#: apps/orders/services.py
+msgid "Branch “%(name)s” is closed at that time (working hours: %(hours)s)."
+msgstr "Branch “%(name)s” is closed at that time (working hours: %(hours)s)."
+
+#: apps/orders/services.py
+msgid "Branch “%(name)s” is closed at that time. Working hours: %(hours)s"
+msgstr "Branch “%(name)s” is closed at that time. Working hours: %(hours)s"
+
+#: apps/orders/services.py
+msgid "Cart data is invalid. Please refresh the page."
+msgstr "Cart data is invalid. Please refresh the page."
+
+#: apps/orders/services.py
+msgid "Choose a payment method"
+msgstr "Choose a payment method"
+
+#: apps/orders/services.py
+msgid "Choose a table"
+msgstr "Choose a table"
+
+#: apps/orders/services.py
+msgid "Choose a time from %(min)s minutes to %(days)s days ahead"
+msgstr "Choose a time from %(min)s minutes to %(days)s days ahead"
+
+#: apps/orders/services.py
+msgid "Choose the delivery location on the map"
+msgstr "Choose the delivery location on the map"
+
+#: apps/orders/services.py
+msgid "Choose your arrival time"
+msgstr "Choose your arrival time"
+
+#: apps/orders/services.py
+msgid "Happy birthday! −%(p)s%%"
+msgstr "Happy birthday! −%(p)s%%"
+
+#: apps/orders/services.py
+msgid "Happy hours: %(title)s −%(p)s%%"
+msgstr "Happy hours: %(title)s −%(p)s%%"
+
+#: apps/orders/services.py
+msgid "Minimum order amount is %(amount)s so'm"
+msgstr "Minimum order amount is %(amount)s so'm"
+
+#: apps/orders/services.py
+msgid "Promo code not found"
+msgstr "Promo code not found"
+
+#: apps/orders/services.py
+msgid "Promotion 2+1: every 3rd pizza is free"
+msgstr "Promotion 2+1: every 3rd pizza is free"
+
+#: apps/orders/services.py
+msgid "Quantity must be between 1 and 50"
+msgstr "Quantity must be between 1 and 50"
+
+#: apps/orders/services.py
+msgid "Some dishes in your cart are no longer available. Please update your cart."
+msgstr "Some dishes in your cart are no longer available. Please update your cart."
+
+#: apps/orders/services.py
+msgid "Sorry, this address is outside our delivery zones. Choose another address or takeaway."
+msgstr "Sorry, this address is outside our delivery zones. Choose another address or takeaway."
+
+#: apps/orders/services.py
+msgid "Sorry, we do not deliver this far (%(km)s km). Choose a closer address or takeaway."
+msgstr "Sorry, we do not deliver this far (%(km)s km). Choose a closer address or takeaway."
+
+#: apps/orders/services.py
+msgid "Takeaway discount −%(p)s%%"
+msgstr "Takeaway discount −%(p)s%%"
+
+#: apps/orders/services.py
+msgid "The branch “%(name)s” (%(address)s) is open — choose it."
+msgstr "The branch “%(name)s” (%(address)s) is open — choose it."
+
+#: apps/orders/services.py
+msgid "The free pizza is not available yet."
+msgstr "The free pizza is not available yet."
+
+#: apps/orders/services.py
+msgid "The nearest branch “%(closed)s” is closed at that time (working hours: %(hours)s). "
+msgstr "The nearest branch “%(closed)s” is closed at that time (working hours: %(hours)s). "
+
+#: apps/orders/services.py
+msgid "The selected branch is not available. Please choose another branch."
+msgstr "The selected branch is not available. Please choose another branch."
+
+#: apps/orders/services.py
+msgid "This half-and-half pizza cannot be made. Please update your cart."
+msgstr "This half-and-half pizza cannot be made. Please update your cart."
+
+#: apps/orders/services.py
+msgid "This pizza cannot be chosen as a gift."
+msgstr "This pizza cannot be chosen as a gift."
+
+#: apps/orders/services.py
+msgid "This table is already booked by another guest for that time. Please choose another table or time."
+msgstr "This table is already booked by another guest for that time. Please choose another table or time."
+
+#: apps/orders/services.py
+msgid "Too many items in the cart"
+msgstr "Too many items in the cart"
+
+#: apps/orders/services.py
+msgid "We are closed at that time. Working hours: %(hours)s"
+msgstr "We are closed at that time. Working hours: %(hours)s"
+
+#: apps/orders/services.py
+msgid "We are closed now. Choose a time for a pre-order. Working hours: %(hours)s"
+msgstr "We are closed now. Choose a time for a pre-order. Working hours: %(hours)s"
+
+#: apps/orders/services.py templates/partials/cart_drawer.html
+msgid "Your cart is empty"
+msgstr "Your cart is empty"
+
+#: apps/orders/services.py
+msgid "Your cashback balance has changed. Please try again."
+msgstr "Your cashback balance has changed. Please try again."
+
+#: apps/orders/views.py
+msgid "Confirm your phone number with the SMS code."
+msgstr "Confirm your phone number with the SMS code."
+
+#: apps/orders/views.py
+msgid "Log in or sign up to place an order."
+msgstr "Log in or sign up to place an order."
+
+#: apps/orders/views.py
+msgid "Order #%(id)s accepted! We will call you shortly."
+msgstr "Order #%(id)s accepted! We will call you shortly."
+
+#: apps/orders/views.py
+msgid "Order #%(id)s created. Pay by card / Click — the order goes to the kitchen after the payment is confirmed."
+msgstr "Order #%(id)s created. Pay by card / Click — the order goes to the kitchen after the payment is confirmed."
+
+#: apps/orders/views.py
+msgid "Pre-order #%(id)s accepted for %(time)s."
+msgstr "Pre-order #%(id)s accepted for %(time)s."
+
+#: apps/orders/views.py
+msgid "Staff accounts cannot place orders. Log in with a customer account."
+msgstr "Staff accounts cannot place orders. Log in with a customer account."
+
+#: templates/403.html templates/core/legal.html templates/orders/track.html
+msgid "Back to the site"
+msgstr "Back to the site"
+
+#: templates/403.html
+msgid "No access"
+msgstr "No access"
+
+#: templates/403.html
+msgid "This page is not available for your role. If you think this is a mistake, contact the administrator."
+msgstr "This page is not available for your role. If you think this is a mistake, contact the administrator."
+
+#: templates/accounts/emails/password_reset_email.txt
+msgid "Hi, %(name)s!"
+msgstr "Hi, %(name)s!"
+
+#: templates/accounts/emails/password_reset_email.txt
+msgid "The link is valid for 1 hour. If you did not request this, just ignore this email: your password will not change."
+msgstr "The link is valid for 1 hour. If you did not request this, just ignore this email: your password will not change."
+
+#: templates/accounts/emails/password_reset_email.txt
+msgid "We received a request to reset the password for your PizzaShop account. Open the link below to set a new password:"
+msgstr "We received a request to reset the password for your PizzaShop account. Open the link below to set a new password:"
+
+#: templates/accounts/emails/password_reset_subject.txt
+msgid "%(site_name)s: reset your password"
+msgstr "%(site_name)s: reset your password"
+
+#: templates/accounts/password_change.html
+msgid "Current password"
+msgstr "Current password"
+
+#: templates/accounts/password_change.html templates/accounts/profile.html templates/admin/base_site.html templates/dashboard/_nav.html templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/partials/navbar.html
+msgid "Log out"
+msgstr "Log out"
+
+#: templates/accounts/password_change.html
+msgid "New password"
+msgstr "New password"
+
+#: templates/accounts/password_change.html
+msgid "Repeat the new password"
+msgstr "Repeat the new password"
+
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html
+msgid "Save new password"
+msgstr "Save new password"
+
+#: templates/accounts/password_change.html
+msgid "Set a new personal password"
+msgstr "Set a new personal password"
+
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html templates/accounts/staff_login.html templates/partials/_eye_toggle.html
+msgid "Show password"
+msgstr "Show password"
+
+#: templates/accounts/password_change.html
+msgid "Temporary password"
+msgstr "Temporary password"
+
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html
+msgid "Use at least 8 characters. Avoid common words and only numbers."
+msgstr "Use at least 8 characters. Avoid common words and only numbers."
+
+#: templates/accounts/password_change.html
+msgid "You logged in with a one-time temporary password. Set your own password to continue — nobody else (not even the Super Admin) will be able to see it."
+msgstr "You logged in with a one-time temporary password. Set your own password to continue — nobody else (not even the Super Admin) will be able to see it."
+
+#: templates/accounts/password_reset_complete.html templates/accounts/staff_login.html templates/partials/auth_modal.html templates/partials/navbar.html
+msgid "Log in"
+msgstr "Log in"
+
+#: templates/accounts/password_reset_complete.html
+msgid "Password changed"
+msgstr "Password changed"
+
+#: templates/accounts/password_reset_complete.html
+msgid "You can now log in with your new password."
+msgstr "You can now log in with your new password."
+
+#: templates/accounts/password_reset_confirm.html
+msgid "Back to log in"
+msgstr "Back to log in"
+
+#: templates/accounts/password_reset_confirm.html
+msgid "Set a new password"
+msgstr "Set a new password"
+
+#: templates/accounts/password_reset_confirm.html
+msgid "The reset link was already used or is more than 1 hour old. Request a new one from the login window."
+msgstr "The reset link was already used or is more than 1 hour old. Request a new one from the login window."
+
+#: templates/accounts/password_reset_confirm.html
+msgid "This link has expired"
+msgstr "This link has expired"
+
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/partials/ai_recommendation.html
+msgid "Add to cart"
+msgstr "Add to cart"
+
+#: templates/accounts/profile.html
+msgid "Add your birth date and get −%(p)s%% on your birthday."
+msgstr "Add your birth date and get −%(p)s%% on your birthday."
+
+#: templates/accounts/profile.html
+msgid "Birth date"
+msgstr "Birth date"
+
+#: templates/accounts/profile.html
+msgid "Birthday discount"
+msgstr "Birthday discount"
+
+#: templates/accounts/profile.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
+msgid "Cancel"
+msgstr "Cancel"
+
+#: templates/accounts/profile.html
+msgid "Cashback balance"
+msgstr "Cashback balance"
+
+#: templates/accounts/profile.html
+msgid "Change phone number"
+msgstr "Change phone number"
+
+#: templates/accounts/profile.html templates/partials/auth_modal.html
+msgid "Code from SMS"
+msgstr "Code from SMS"
+
+#: templates/accounts/profile.html
+msgid "Current orders"
+msgstr "Current orders"
+
+#: templates/accounts/profile.html
+msgid "Delete my account"
+msgstr "Delete my account"
+
+#: templates/accounts/profile.html
+msgid "Delivered orders left to a free pizza: %(n)s"
+msgstr "Delivered orders left to a free pizza: %(n)s"
+
+#: templates/accounts/profile.html templates/dashboard/finance.html
+msgid "Details"
+msgstr "Details"
+
+#: templates/accounts/profile.html
+msgid "Every %(n)sth pizza is free"
+msgstr "Every %(n)sth pizza is free"
+
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/partials/pizza_card.html
+msgid "Favorites"
+msgstr "Favorites"
+
+#: templates/accounts/profile.html
+msgid "Free pizzas available: %(n)s. Choose one in the cart."
+msgstr "Free pizzas available: %(n)s. Choose one in the cart."
+
+#: templates/accounts/profile.html
+msgid "Get order status notifications on this device"
+msgstr "Get order status notifications on this device"
+
+#: templates/accounts/profile.html
+msgid "Go to the menu"
+msgstr "Go to the menu"
+
+#: templates/accounts/profile.html
+msgid "Happy birthday! −%(p)s%% is applied to your orders now."
+msgstr "Happy birthday! −%(p)s%% is applied to your orders now."
+
+#: templates/accounts/profile.html
+msgid "I understand that my account will be deleted permanently."
+msgstr "I understand that my account will be deleted permanently."
+
+#: templates/accounts/profile.html
+msgid "Invite a friend — you both get %(sum)s so'm"
+msgstr "Invite a friend — you both get %(sum)s so'm"
+
+#: templates/accounts/profile.html
+msgid "Invited: %(n)s · bonus received for: %(m)s"
+msgstr "Invited: %(n)s · bonus received for: %(m)s"
+
+#: templates/accounts/profile.html
+msgid "It can be set only once."
+msgstr "It can be set only once."
+
+#: templates/accounts/profile.html
+msgid "Link an email to log in on the website"
+msgstr "Link an email to log in on the website"
+
+#: templates/accounts/profile.html
+msgid "Link email"
+msgstr "Link email"
+
+#: templates/accounts/profile.html
+msgid "My account"
+msgstr "My account"
+
+#: templates/accounts/profile.html
+msgid "New phone number"
+msgstr "New phone number"
+
+#: templates/accounts/profile.html templates/partials/pizza_card.html
+msgid "Not available"
+msgstr "Not available"
+
+#: templates/accounts/profile.html
+msgid "Open the cart"
+msgstr "Open the cart"
+
+#: templates/accounts/profile.html
+msgid "Open tracking"
+msgstr "Open tracking"
+
+#: templates/accounts/profile.html
+msgid "Optional. If you already have a website account with this email, enter its password — your Telegram and website accounts (orders, cashback) will be merged."
+msgstr "Optional. If you already have a website account with this email, enter its password — your Telegram and website accounts (orders, cashback) will be merged."
+
+#: templates/accounts/profile.html
+msgid "Order history"
+msgstr "Order history"
+
+#: templates/accounts/profile.html templates/accounts/staff_login.html templates/dashboard/_nav.html templates/dashboard/courier.html templates/partials/auth_modal.html
+msgid "Password"
+msgstr "Password"
+
+#: templates/accounts/profile.html templates/partials/auth_modal.html templates/partials/cart_drawer.html
+msgid "Phone number"
+msgstr "Phone number"
+
+#: templates/accounts/profile.html
+msgid "Rate %(name)s"
+msgstr "Rate %(name)s"
+
+#: templates/accounts/profile.html
+msgid "Rating"
+msgstr "Rating"
+
+#: templates/accounts/profile.html
+msgid "Repeat password"
+msgstr "Repeat password"
+
+#: templates/accounts/profile.html
+msgid "Same as last time"
+msgstr "Same as last time"
+
+#: templates/accounts/profile.html templates/dashboard/admin_products.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/inventory.html templates/dashboard/staff.html
+msgid "Save"
+msgstr "Save"
+
+#: templates/accounts/profile.html
+msgid "Send review"
+msgstr "Send review"
+
+#: templates/accounts/profile.html
+msgid "Share"
+msgstr "Share"
+
+#: templates/accounts/profile.html
+msgid "Tap ♥ on a pizza card to save it here."
+msgstr "Tap ♥ on a pizza card to save it here."
+
+#: templates/accounts/profile.html
+msgid "What did you like? (optional)"
+msgstr "What did you like? (optional)"
+
+#: templates/accounts/profile.html
+msgid "You have no orders yet."
+msgstr "You have no orders yet."
+
+#: templates/accounts/profile.html templates/partials/auth_modal.html
+msgid "Your SMS code:"
+msgstr "Your SMS code:"
+
+#: templates/accounts/profile.html
+msgid "Your cashback balance of %(sum)s so'm will be lost."
+msgstr "Your cashback balance of %(sum)s so'm will be lost."
+
+#: templates/accounts/profile.html
+msgid "Your friend orders via your link — after their first order is delivered, cashback is credited to both of you."
+msgstr "Your friend orders via your link — after their first order is delivered, cashback is credited to both of you."
+
+#: templates/accounts/profile.html
+msgid "Your name, phone, saved addresses, favorites, reviews and cashback balance will be deleted permanently. Your past orders remain in our accounting without your name, phone or address. This cannot be undone."
+msgstr "Your name, phone, saved addresses, favorites, reviews and cashback balance will be deleted permanently. Your past orders remain in our accounting without your name, phone or address. This cannot be undone."
+
+#: templates/accounts/profile.html
+msgid "Your orders, cashback and Telegram bot stay linked to your profile — only the number changes."
+msgstr "Your orders, cashback and Telegram bot stay linked to your profile — only the number changes."
+
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/dashboard/admin_panel.html templates/dashboard/admin_zones.html templates/dashboard/courier.html templates/dashboard/finance.html templates/dashboard/manager_home.html templates/dashboard/orders.html templates/dashboard/receipt.html templates/orders/pay.html templates/orders/track.html templates/partials/pizza_card.html
+msgid "so'm"
+msgstr "UZS"
+
+#: templates/accounts/profile.html
+msgid "−%(p)s%% on orders within ±%(d)s days of your birthday."
+msgstr "−%(p)s%% on orders within ±%(d)s days of your birthday."
+
+#: templates/accounts/staff_login.html
+msgid "After 5 wrong passwords the login is blocked for 15 minutes. Forgot your password? Ask your manager or Super Admin to reset it — you will get a one-time temporary password."
+msgstr "After 5 wrong passwords the login is blocked for 15 minutes. Forgot your password? Ask your manager or Super Admin to reset it — you will get a one-time temporary password."
+
+#: templates/accounts/staff_login.html
+msgid "Control panel login"
+msgstr "Control panel login"
+
+#: templates/accounts/staff_login.html
+msgid "Email"
+msgstr "Email"
+
+#: templates/accounts/staff_login.html
+msgid "For Super Admin, managers, couriers and kitchen staff. Customers order from the main site."
+msgstr "For Super Admin, managers, couriers and kitchen staff. Customers order from the main site."
+
+#: templates/accounts/staff_login.html
+msgid "If this email belongs to an account, we have sent a reset link to it. The link is valid for 1 hour."
+msgstr "If this email belongs to an account, we have sent a reset link to it. The link is valid for 1 hour."
+
+#: templates/accounts/staff_login.html
+msgid "Login, email or phone"
+msgstr "Login, email or phone"
+
+#: templates/accounts/staff_login.html
+msgid "Remember me"
+msgstr "Remember me"
+
+#: templates/accounts/staff_login.html
+msgid "Send reset link"
+msgstr "Send reset link"
+
+#: templates/accounts/staff_login.html templates/partials/auth_modal.html
+msgid "Sending…"
+msgstr "Sending…"
+
+#: templates/accounts/staff_login.html
+msgid "Something went wrong. Please try again."
+msgstr "Something went wrong. Please try again."
+
+#: templates/accounts/staff_login.html templates/partials/auth_modal.html
+msgid "Staff login"
+msgstr "Staff login"
+
+#: templates/accounts/staff_login.html
+msgid "Super Admin? Get a password reset link by email"
+msgstr "Super Admin? Get a password reset link by email"
+
+#: templates/accounts/staff_login.html
+msgid "You are currently signed in as %(name)s. Signing in below will switch the account."
+msgstr "You are currently signed in as %(name)s. Signing in below will switch the account."
+
+#: templates/admin/base_site.html
+msgid "Change password"
+msgstr "Change password"
+
+#: templates/admin/base_site.html templates/catalog/product_detail.html templates/core/home.html templates/dashboard/manager_home.html templates/partials/footer.html templates/partials/navbar.html
+msgid "Menu"
+msgstr "Menu"
+
+#: templates/admin/base_site.html
+msgid "Toggle theme"
+msgstr "Toggle theme"
+
+#: templates/admin/base_site.html
+msgid "View site"
+msgstr "View site"
+
+#: templates/admin/index.html
+msgid "%(n)s customers in total"
+msgstr "%(n)s customers in total"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "Active orders"
+msgstr "Active orders"
+
+#: templates/admin/index.html templates/dashboard/inventory.html
+msgid "Add"
+msgstr "Add"
+
+#: templates/admin/index.html
+msgid "All orders"
+msgstr "All orders"
+
+#: templates/admin/index.html
+msgid "All sections"
+msgstr "All sections"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "Amount"
+msgstr "Amount"
+
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
+msgid "Average check"
+msgstr "Average check"
+
+#: templates/admin/index.html
+msgid "Here is what is happening at your pizzeria today."
+msgstr "Here is what is happening at your pizzeria today."
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "Last 30 days, pcs"
+msgstr "Last 30 days, pcs"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "Latest orders"
+msgstr "Latest orders"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "No orders yet"
+msgstr "No orders yet"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "No sales yet"
+msgstr "No sales yet"
+
+#: templates/admin/index.html templates/dashboard/admin_customers.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/finance.html templates/dashboard/manager_home.html
+msgid "Orders"
+msgstr "Orders"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "Orders excluding cancelled, so'm"
+msgstr "Orders excluding cancelled, so'm"
+
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
+msgid "Orders today"
+msgstr "Orders today"
+
+#: templates/admin/index.html
+msgid "Quick actions"
+msgstr "Quick actions"
+
+#: templates/admin/index.html
+msgid "Recent actions"
+msgstr "Recent actions"
+
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
+msgid "Revenue"
+msgstr "Revenue"
+
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
+msgid "Revenue for 14 days"
+msgstr "Revenue for 14 days"
+
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
+msgid "Revenue today"
+msgstr "Revenue today"
+
+#: templates/admin/index.html templates/dashboard/branch_detail.html templates/dashboard/manager_home.html
+msgid "Status"
+msgstr "Status"
+
+#: templates/admin/index.html templates/dashboard/audit.html templates/dashboard/manager_home.html
+msgid "Time"
+msgstr "Time"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "Top dishes"
+msgstr "Top dishes"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "View all"
+msgstr "View all"
+
+#: templates/admin/index.html
+msgid "Welcome, %(name)s"
+msgstr "Welcome, %(name)s"
+
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
+msgid "Yesterday"
+msgstr "Yesterday"
+
+#: templates/admin/index.html
+msgid "ago"
+msgstr "ago"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "excluding cancelled"
+msgstr "excluding cancelled"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "today"
+msgstr "today"
+
+#: templates/admin/index.html templates/dashboard/manager_home.html
+msgid "vs yesterday"
+msgstr "vs yesterday"
+
+#: templates/admin/nav_sidebar.html templates/core/home.html templates/dashboard/manager_home.html templates/partials/_card_options.html templates/partials/auth_modal.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
+msgid "Close"
+msgstr "Close"
+
+#: templates/admin/nav_sidebar.html
+msgid "Data"
+msgstr "Data"
+
+#: templates/admin/nav_sidebar.html
+msgid "Nothing found"
+msgstr "Nothing found"
+
+#: templates/admin/nav_sidebar.html
+msgid "Open the website"
+msgstr "Open the website"
+
+#: templates/admin/nav_sidebar.html
+msgid "Search sections…"
+msgstr "Search sections…"
+
+#: templates/admin/nav_sidebar.html templates/dashboard/manager_home.html
+msgid "Sidebar"
+msgstr "Sidebar"
+
+#: templates/base.html
+msgid "Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is free!"
+msgstr "Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is free!"
+
+#: templates/base.html
+msgid "Scroll to top"
+msgstr "Scroll to top"
+
+#: templates/base.html
+msgid "The Fastest Pizza Delivery"
+msgstr "The Fastest Pizza Delivery"
+
+#: templates/catalog/product_detail.html templates/partials/ai_recommendation.html templates/partials/pizza_card.html
+msgid "Added"
+msgstr "Added"
+
+#: templates/catalog/product_detail.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
+msgid "Decrease"
+msgstr "Decrease"
+
+#: templates/catalog/product_detail.html
+msgid "Delivery in 30 minutes"
+msgstr "Delivery in 30 minutes"
+
+#: templates/catalog/product_detail.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
+msgid "Increase"
+msgstr "Increase"
+
+#: templates/catalog/product_detail.html templates/partials/pizza_card.html
+msgid "Ingredients"
+msgstr "Ingredients"
+
+#: templates/catalog/product_detail.html templates/dashboard/inventory.html templates/partials/pizza_card.html
+msgid "Size"
+msgstr "Size"
+
+#: templates/catalog/product_detail.html templates/partials/pizza_card.html
+msgid "Sold out"
+msgstr "Sold out"
+
+#: templates/catalog/product_detail.html
+msgid "The set includes"
+msgstr "The set includes"
+
+#: templates/catalog/product_detail.html
+msgid "You may also like"
+msgstr "You may also like"
+
+#: templates/catalog/product_detail.html templates/dashboard/branch_menu.html
+msgid "from"
+msgstr "from"
+
+#: templates/catalog/product_detail.html
+msgid "order with delivery in 30 minutes"
+msgstr "order with delivery in 30 minutes"
+
+#: templates/catalog/product_detail.html
+msgid "reviews: %(n)s"
+msgstr "reviews: %(n)s"
+
+#: templates/core/home.html templates/partials/footer.html templates/partials/navbar.html
+msgid "About us"
+msgstr "About us"
+
+#: templates/core/home.html
+msgid "Back 10 seconds"
+msgstr "Back 10 seconds"
+
+#: templates/core/home.html
+msgid "Categories"
+msgstr "Categories"
+
+#: templates/core/home.html
+msgid "Close video"
+msgstr "Close video"
+
+#: templates/core/home.html templates/partials/_order_tracker.html
+msgid "Comment (optional)"
+msgstr "Comment (optional)"
+
+#: templates/core/home.html
+msgid "Cooking process video"
+msgstr "Cooking process video"
+
+#: templates/core/home.html
+msgid "Cooking process:"
+msgstr "Cooking process:"
+
+#: templates/core/home.html
+msgctxt "hero word 3"
+msgid "Delivery"
+msgstr "Delivery"
+
+#: templates/core/home.html templates/partials/footer.html templates/partials/navbar.html
+msgid "Events"
+msgstr "Events"
+
+#: templates/core/home.html
+msgid "Forward 10 seconds"
+msgstr "Forward 10 seconds"
+
+#: templates/core/home.html templates/dashboard/kitchen.html
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+#: templates/core/home.html
+msgid "Go to menu"
+msgstr "Go to menu"
+
+#: templates/core/home.html
+msgid "In just a couple of years, we have opened 6 outlets in different cities: Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the future we plan to develop the network in other major cities of Russia."
+msgstr "In just a couple of years, we have opened 6 outlets in different cities: Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the future we plan to develop the network in other major cities of Russia."
+
+#: templates/core/home.html
+msgid "Leave a request — we will call you back"
+msgstr "Leave a request — we will call you back"
+
+#: templates/core/home.html
+msgid "Most popular pizza"
+msgstr "Most popular pizza"
+
+#: templates/core/home.html
+msgid "Mute"
+msgstr "Mute"
+
+#: templates/core/home.html
+msgid "Our signature pizza"
+msgstr "Our signature pizza"
+
+#: templates/core/home.html
+msgid "Pause"
+msgstr "Pause"
+
+#: templates/core/home.html
+msgid "People"
+msgstr "People"
+
+#: templates/core/home.html
+msgid "Pepperoni pizza with sauces"
+msgstr "Pepperoni pizza with sauces"
+
+#: templates/core/home.html
+msgid "Picture in picture"
+msgstr "Picture in picture"
+
+#: templates/core/home.html
+msgctxt "hero word 2"
+msgid "Pizza"
+msgstr "Pizza"
+
+#: templates/core/home.html
+msgid "Pizza menu"
+msgstr "Pizza menu"
+
+#: templates/core/home.html
+msgid "Play"
+msgstr "Play"
+
+#: templates/core/home.html
+msgid "Playback speed"
+msgstr "Playback speed"
+
+#: templates/core/home.html
+msgid "Search the menu"
+msgstr "Search the menu"
+
+#: templates/core/home.html
+msgid "Search: pepperoni, cheese, mushrooms…"
+msgstr "Search: pepperoni, cheese, mushrooms…"
+
+#: templates/core/home.html
+msgid "Seek"
+msgstr "Seek"
+
+#: templates/core/home.html
+msgid "Send request"
+msgstr "Send request"
+
+#: templates/core/home.html
+msgid "Show less"
+msgstr "Show less"
+
+#: templates/core/home.html
+msgid "Show more"
+msgstr "Show more"
+
+#: templates/core/home.html
+msgid "Thank you! We received your request and will contact you soon."
+msgstr "Thank you! We received your request and will contact you soon."
+
+#: templates/core/home.html
+msgctxt "hero line 1"
+msgid "The Fastest"
+msgstr "The Fastest"
+
+#: templates/core/home.html
+msgid "The kitchen of each outlet is at least 400–500 square meters, with hundreds of employees working smoothly to receive, prepare, pack and deliver customer orders on time."
+msgstr "The kitchen of each outlet is at least 400–500 square meters, with hundreds of employees working smoothly to receive, prepare, pack and deliver customer orders on time."
+
+#: templates/core/home.html
+msgid "There are regular events in our pizzeria that let you eat delicious food for a lower price!"
+msgstr "There are regular events in our pizzeria that let you eat delicious food for a lower price!"
+
+#: templates/core/home.html templates/partials/footer.html
+msgid "To order"
+msgstr "To order"
+
+#: templates/core/home.html
+msgid "Unmute"
+msgstr "Unmute"
+
+#: templates/core/home.html
+msgid "Volume"
+msgstr "Volume"
+
+#: templates/core/home.html
+msgid "Watch cooking process video"
+msgstr "Watch cooking process video"
+
+#: templates/core/home.html
+msgid "We will deliver juicy pizza for your family in 30 minutes. If the courier is late,"
+msgstr "We will deliver juicy pizza for your family in 30 minutes. If the courier is late,"
+
+#: templates/core/home.html templates/partials/auth_modal.html templates/partials/cart_drawer.html
+msgid "Your name"
+msgstr "Your name"
+
+#: templates/core/home.html
+msgid "the pizza is free!"
+msgstr "the pizza is free!"
+
+#: templates/core/legal.html templates/partials/footer.html
+msgid "Privacy Policy"
+msgstr "Privacy Policy"
+
+#: templates/core/legal.html templates/partials/footer.html
+msgid "Public offer"
+msgstr "Public offer"
+
+#: templates/core/legal.html
+msgid "Version %(v)s · updated %(d)s"
+msgstr "Version %(v)s · updated %(d)s"
+
+#: templates/dashboard/_admin_topbar.html templates/dashboard/kitchen.html
+msgid "Back to dashboard"
+msgstr "Back to dashboard"
+
+#: templates/dashboard/_branch_switch.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
+msgid "inactive"
+msgstr "inactive"
+
+#: templates/dashboard/_nav.html templates/partials/footer.html templates/partials/navbar.html
+msgid "Home"
+msgstr "Home"
+
+#: templates/dashboard/_order_location.html
+msgid "Table #%(n)s, guests: %(g)s"
+msgstr "Table #%(n)s, guests: %(g)s"
+
+#: templates/dashboard/_order_location.html templates/partials/cart_drawer.html
+msgid "Takeaway"
+msgstr "Takeaway"
+
+#: templates/dashboard/_review_card.html
+msgid "Approve"
+msgstr "Approve"
+
+#: templates/dashboard/_review_card.html templates/dashboard/admin_zones.html templates/dashboard/branches.html templates/dashboard/inventory.html templates/dashboard/promotions.html templates/dashboard/staff.html
+msgid "Delete"
+msgstr "Delete"
+
+#: templates/dashboard/_review_card.html
+msgid "Delete the review?"
+msgstr "Delete the review?"
+
+#: templates/dashboard/_review_card.html
+msgid "Hide"
+msgstr "Hide"
+
+#: templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/manager_home.html templates/dashboard/staff_home.html
+msgid "Welcome, %(role)s!"
+msgstr "Welcome, %(role)s!"
+
+#: templates/dashboard/admin_customers.html
+msgid "By the number of delivered orders, then by amount spent."
+msgstr "By the number of delivered orders, then by amount spent."
+
+#: templates/dashboard/admin_customers.html
+msgid "Dear {name}, thank you for being with us! Today −20% for you with code TOP20 🍕"
+msgstr "Dear {name}, thank you for being with us! Today −20% for you with code TOP20 🍕"
+
+#: templates/dashboard/admin_customers.html
+msgid "Last order"
+msgstr "Last order"
+
+#: templates/dashboard/admin_customers.html
+msgid "Message to the top customers in Telegram (%(n)s connected)"
+msgstr "Message to the top customers in Telegram (%(n)s connected)"
+
+#: templates/dashboard/admin_customers.html
+msgid "No delivered orders yet."
+msgstr "No delivered orders yet."
+
+#: templates/dashboard/admin_customers.html
+msgid "Send to all"
+msgstr "Send to all"
+
+#: templates/dashboard/admin_customers.html
+msgid "Spent"
+msgstr "Spent"
+
+#: templates/dashboard/admin_customers.html
+msgid "{name} is replaced with the customer's name."
+msgstr "{name} is replaced with the customer's name."
+
+#: templates/dashboard/admin_panel.html
+msgid "%(n)s reviews to approve"
+msgstr "%(n)s reviews to approve"
+
+#: templates/dashboard/admin_panel.html
+msgid "Active now"
+msgstr "Active now"
+
+#: templates/dashboard/admin_panel.html
+msgid "Customers"
+msgstr "Customers"
+
+#: templates/dashboard/admin_panel.html
+msgid "Fastest couriers (30 days)"
+msgstr "Fastest couriers (30 days)"
+
+#: templates/dashboard/admin_panel.html
+msgid "From “On the way” to “Delivered”"
+msgstr "From “On the way” to “Delivered”"
+
+#: templates/dashboard/admin_panel.html
+msgid "No data yet."
+msgstr "No data yet."
+
+#: templates/dashboard/admin_panel.html
+msgid "Orders today by hour"
+msgstr "Orders today by hour"
+
+#: templates/dashboard/admin_panel.html
+msgid "Top dishes (30 days)"
+msgstr "Top dishes (30 days)"
+
+#: templates/dashboard/admin_panel.html templates/dashboard/admin_zones.html
+msgid "min"
+msgstr "min"
+
+#: templates/dashboard/admin_panel.html
+msgid "pcs"
+msgstr "pcs"
+
+#: templates/dashboard/admin_panel.html
+msgid "registered"
+msgstr "registered"
+
+#: templates/dashboard/admin_products.html
+msgid "Change photo"
+msgstr "Change photo"
+
+#: templates/dashboard/admin_products.html templates/dashboard/inventory.html
+msgid "In stock"
+msgstr "In stock"
+
+#: templates/dashboard/admin_products.html
+msgid "Prices, photos and availability. Names and descriptions are edited in the Django admin."
+msgstr "Prices, photos and availability. Names and descriptions are edited in the Django admin."
+
+#: templates/dashboard/admin_products.html
+msgid "Shown on the site"
+msgstr "Shown on the site"
+
+#: templates/dashboard/admin_reviews.html
+msgid "Approved"
+msgstr "Approved"
+
+#: templates/dashboard/admin_reviews.html
+msgid "Approved reviews are shown on the pizza cards."
+msgstr "Approved reviews are shown on the pizza cards."
+
+#: templates/dashboard/admin_reviews.html
+msgid "No approved reviews yet."
+msgstr "No approved reviews yet."
+
+#: templates/dashboard/admin_reviews.html
+msgid "No new reviews."
+msgstr "No new reviews."
+
+#: templates/dashboard/admin_reviews.html
+msgid "Waiting for approval"
+msgstr "Waiting for approval"
+
+#: templates/dashboard/admin_zones.html
+msgid "Clear"
+msgstr "Clear"
+
+#: templates/dashboard/admin_zones.html
+msgid "Delete the zone?"
+msgstr "Delete the zone?"
+
+#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html templates/dashboard/manager_panel.html templates/dashboard/staff.html
+msgid "Edit"
+msgstr "Edit"
+
+#: templates/dashboard/admin_zones.html
+msgid "Editing “%(name)s”"
+msgstr "Editing “%(name)s”"
+
+#: templates/dashboard/admin_zones.html
+msgid "Free delivery from"
+msgstr "Free delivery from"
+
+#: templates/dashboard/admin_zones.html
+msgid "Free from %(s)s so'm"
+msgstr "Free from %(s)s so'm"
+
+#: templates/dashboard/admin_zones.html
+msgid "General threshold, 0 — off. A zone can have its own."
+msgstr "General threshold, 0 — off. A zone can have its own."
+
+#: templates/dashboard/admin_zones.html
+msgid "If at least one active zone exists, we deliver only inside zones, at the zone price. Without zones the distance tariffs are used."
+msgstr "If at least one active zone exists, we deliver only inside zones, at the zone price. Without zones the distance tariffs are used."
+
+#: templates/dashboard/admin_zones.html
+msgid "New zone"
+msgstr "New zone"
+
+#: templates/dashboard/admin_zones.html
+msgid "No zones yet — distance tariffs are used."
+msgstr "No zones yet — distance tariffs are used."
+
+#: templates/dashboard/admin_zones.html
+msgid "Off"
+msgstr "Off"
+
+#: templates/dashboard/admin_zones.html
+msgid "Save zone"
+msgstr "Save zone"
+
+#: templates/dashboard/admin_zones.html
+msgid "Undo"
+msgstr "Undo"
+
+#: templates/dashboard/audit.html
+msgid "All actions"
+msgstr "All actions"
+
+#: templates/dashboard/audit.html
+msgid "Changes"
+msgstr "Changes"
+
+#: templates/dashboard/audit.html
+msgid "Filter"
+msgstr "Filter"
+
+#: templates/dashboard/audit.html
+msgid "No records."
+msgstr "No records."
+
+#: templates/dashboard/audit.html
+msgid "Object"
+msgstr "Object"
+
+#: templates/dashboard/audit.html
+msgid "Who"
+msgstr "Who"
+
+#: templates/dashboard/audit.html
+msgid "Who logged in, who created staff, who reset a password, who changed a price or an order — with IP and time. Records cannot be edited or deleted."
+msgstr "Who logged in, who created staff, who reset a password, who changed a price or an order — with IP and time. Records cannot be edited or deleted."
+
+#: templates/dashboard/audit.html
+msgid "Who, object, IP…"
+msgstr "Who, object, IP…"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
+msgid "30 days"
+msgstr "30 days"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
+msgid "7 days"
+msgstr "7 days"
+
+#: templates/dashboard/branch_detail.html
+msgid "Active orders now"
+msgstr "Active orders now"
+
+#: templates/dashboard/branch_detail.html
+msgid "All staff of the branch"
+msgstr "All staff of the branch"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
+msgid "All time"
+msgstr "All time"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/couriers.html templates/dashboard/staff.html
+msgid "Blocked"
+msgstr "Blocked"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html
+msgid "Card / Click"
+msgstr "Card / Click"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html templates/partials/cart_drawer.html
+msgid "Cash"
+msgstr "Cash"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
+msgid "Cash held by couriers"
+msgstr "Cash held by couriers"
+
+#: templates/dashboard/branch_detail.html
+msgid "Change location"
+msgstr "Change location"
+
+#: templates/dashboard/branch_detail.html
+msgid "Collected from customers, not yet handed over to the cash desk."
+msgstr "Collected from customers, not yet handed over to the cash desk."
+
+#: templates/dashboard/branch_detail.html
+msgid "Couriers of this branch on the map"
+msgstr "Couriers of this branch on the map"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html
+msgid "Delivered orders"
+msgstr "Delivered orders"
+
+#: templates/dashboard/branch_detail.html
+msgid "Drag the 📍 marker or click on the map to set the new branch location, then press Save."
+msgstr "Drag the 📍 marker or click on the map to set the new branch location, then press Save."
+
+#: templates/dashboard/branch_detail.html
+msgid "Last login"
+msgstr "Last login"
+
+#: templates/dashboard/branch_detail.html
+msgid "Manage staff"
+msgstr "Manage staff"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/manager_home.html
+msgid "Manager panel"
+msgstr "Manager panel"
+
+#: templates/dashboard/branch_detail.html
+msgid "Name"
+msgstr "Name"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html templates/dashboard/manager_panel.html
+msgid "No couriers yet."
+msgstr "No couriers yet."
+
+#: templates/dashboard/branch_detail.html
+msgid "No orders yet."
+msgstr "No orders yet."
+
+#: templates/dashboard/branch_detail.html templates/dashboard/staff.html
+msgid "No staff yet."
+msgstr "No staff yet."
+
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/couriers.html templates/dashboard/staff.html
+msgid "Offline"
+msgstr "Offline"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/staff.html
+msgid "Online"
+msgstr "Online"
+
+#: templates/dashboard/branch_detail.html
+msgid "Open finance"
+msgstr "Open finance"
+
+#: templates/dashboard/branch_detail.html
+msgid "Recent orders"
+msgstr "Recent orders"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
+msgid "Today"
+msgstr "Today"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
+msgid "Total revenue"
+msgstr "Total revenue"
+
+#: templates/dashboard/branch_detail.html templates/dashboard/staff.html
+msgid "temporary password"
+msgstr "temporary password"
+
+#: templates/dashboard/branch_menu.html templates/dashboard/receipt.html templates/partials/cart_drawer.html
+msgid "Dishes"
+msgstr "Dishes"
+
+#: templates/dashboard/branch_menu.html
+msgid "Ingredients ran out — restock in Inventory"
+msgstr "Ingredients ran out — restock in Inventory"
+
+#: templates/dashboard/branch_menu.html
+msgid "On the stop-list"
+msgstr "On the stop-list"
+
+#: templates/dashboard/branch_menu.html
+msgid "On the stop-list in this branch"
+msgstr "On the stop-list in this branch"
+
+#: templates/dashboard/branch_menu.html
+msgid "Only stopped"
+msgstr "Only stopped"
+
+#: templates/dashboard/branch_menu.html
+msgid "Prices are the same for the whole network and are set by the Super Admin. Here you can temporarily take a dish off the menu in your branch (stop-list) and bring it back."
+msgstr "Prices are the same for the whole network and are set by the Super Admin. Here you can temporarily take a dish off the menu in your branch (stop-list) and bring it back."
+
+#: templates/dashboard/branch_menu.html
+msgid "Put on the stop-list"
+msgstr "Put on the stop-list"
+
+#: templates/dashboard/branch_menu.html
+msgid "Return"
+msgstr "Return"
+
+#: templates/dashboard/branch_menu.html
+msgid "Search dishes…"
+msgstr "Search dishes…"
+
+#: templates/dashboard/branch_menu.html
+msgid "Stop"
+msgstr "Stop"
+
+#: templates/dashboard/branch_menu.html
+msgid "Stopped for the whole network (Super Admin)"
+msgstr "Stopped for the whole network (Super Admin)"
+
+#: templates/dashboard/branch_menu.html
+msgid "The menu is empty."
+msgstr "The menu is empty."
+
+#: templates/dashboard/branches.html
+msgid "Branch photos (you can choose several)"
+msgstr "Branch photos (you can choose several)"
+
+#: templates/dashboard/branches.html
+msgid "Card / Click payments go to"
+msgstr "Card / Click payments go to"
+
+#: templates/dashboard/branches.html
+msgid "Delete branch"
+msgstr "Delete branch"
+
+#: templates/dashboard/branches.html
+msgid "Delete the branch?"
+msgstr "Delete the branch?"
+
+#: templates/dashboard/branches.html
+msgid "Delivery orders automatically go to the branch nearest to the customer, and to the nearest free courier of that branch."
+msgstr "Delivery orders automatically go to the branch nearest to the customer, and to the nearest free courier of that branch."
+
+#: templates/dashboard/branches.html
+msgid "Location on the map — click to place the branch"
+msgstr "Location on the map — click to place the branch"
+
+#: templates/dashboard/branches.html
+msgid "No branches yet. Add the first one with the form."
+msgstr "No branches yet. Add the first one with the form."
+
+#: templates/dashboard/branches.html
+msgid "Open"
+msgstr "Open"
+
+#: templates/dashboard/branches.html
+msgid "Save branch"
+msgstr "Save branch"
+
+#: templates/dashboard/branches.html
+msgid "no card yet"
+msgstr "no card yet"
+
+#: templates/dashboard/branches.html
+msgid "orders today"
+msgstr "orders today"
+
+#: templates/dashboard/branches.html
+msgid "staff"
+msgstr "staff"
+
+#: templates/dashboard/courier.html templates/dashboard/manager_panel.html
+msgid "Accept"
+msgstr "Accept"
+
+#: templates/dashboard/courier.html
+msgid "Can't take it"
+msgstr "Can't take it"
+
+#: templates/dashboard/courier.html
+msgid "Card today"
+msgstr "Card today"
+
+#: templates/dashboard/courier.html
+msgid "Cash today"
+msgstr "Cash today"
+
+#: templates/dashboard/courier.html
+msgid "Collected order money (to hand over to the cash desk)"
+msgstr "Collected order money (to hand over to the cash desk)"
+
+#: templates/dashboard/courier.html
+msgid "Customer's code"
+msgstr "Customer's code"
+
+#: templates/dashboard/courier.html templates/dashboard/couriers.html
+msgid "Delivered today"
+msgstr "Delivered today"
+
+#: templates/dashboard/courier.html
+msgid "Finish work"
+msgstr "Finish work"
+
+#: templates/dashboard/courier.html
+msgid "GPS on"
+msgstr "GPS on"
+
+#: templates/dashboard/courier.html
+msgid "Getting your location…"
+msgstr "Getting your location…"
+
+#: templates/dashboard/courier.html templates/dashboard/promotions.html
+msgid "History"
+msgstr "History"
+
+#: templates/dashboard/courier.html
+msgid "If you do not answer in time, the order goes to another courier."
+msgstr "If you do not answer in time, the order goes to another courier."
+
+#: templates/dashboard/courier.html
+msgid "Location access is blocked. Allow location for this site in the browser settings (🔒 next to the address), then press the button again."
+msgstr "Location access is blocked. Allow location for this site in the browser settings (🔒 next to the address), then press the button again."
+
+#: templates/dashboard/courier.html
+msgid "My deliveries"
+msgstr "My deliveries"
+
+#: templates/dashboard/courier.html
+msgid "New order — do you accept it?"
+msgstr "New order — do you accept it?"
+
+#: templates/dashboard/courier.html
+msgid "No deliveries yet."
+msgstr "No deliveries yet."
+
+#: templates/dashboard/courier.html
+msgid "Orders are assigned to the courier nearest to the branch, so the system needs your location. Without GPS no orders will come to you."
+msgstr "Orders are assigned to the courier nearest to the branch, so the system needs your location. Without GPS no orders will come to you."
+
+#: templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_panel.html
+msgid "Print receipt"
+msgstr "Print receipt"
+
+#: templates/dashboard/courier.html
+msgid "Sound"
+msgstr "Sound"
+
+#: templates/dashboard/courier.html
+msgid "The panel is locked until GPS is on"
+msgstr "The panel is locked until GPS is on"
+
+#: templates/dashboard/courier.html
+msgid "This browser cannot share location. Open the panel in Chrome or Safari on your phone."
+msgstr "This browser cannot share location. Open the panel in Chrome or Safari on your phone."
+
+#: templates/dashboard/courier.html
+msgid "Tip (optional)"
+msgstr "Tip (optional)"
+
+#: templates/dashboard/courier.html templates/dashboard/finance.html
+msgid "Tips"
+msgstr "Tips"
+
+#: templates/dashboard/courier.html
+msgid "Turn on location (GPS) / Start work"
+msgstr "Turn on location (GPS) / Start work"
+
+#: templates/dashboard/courier.html
+msgid "Weak GPS signal. Turn on high-accuracy location and go outside."
+msgstr "Weak GPS signal. Turn on high-accuracy location and go outside."
+
+#: templates/dashboard/courier_detail.html
+msgid "%(h)s h %(m)s min"
+msgstr "%(h)s h %(m)s min"
+
+#: templates/dashboard/courier_detail.html
+msgid "All couriers"
+msgstr "All couriers"
+
+#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
+msgid "At work"
+msgstr "At work"
+
+#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
+msgid "Courier earned"
+msgstr "Courier earned"
+
+#: templates/dashboard/courier_detail.html
+msgid "Courier earned = delivery fees + tips from delivered orders."
+msgstr "Courier earned = delivery fees + tips from delivered orders."
+
+#: templates/dashboard/courier_detail.html
+msgid "Current shift"
+msgstr "Current shift"
+
+#: templates/dashboard/courier_detail.html
+msgid "Date"
+msgstr "Date"
+
+#: templates/dashboard/courier_detail.html
+msgid "Delivered"
+msgstr "Delivered"
+
+#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
+msgid "Hired %(d)s"
+msgstr "Hired %(d)s"
+
+#: templates/dashboard/courier_detail.html
+msgid "No shifts yet. A shift is recorded when the courier presses “Start work” and ends with “Finish work”."
+msgstr "No shifts yet. A shift is recorded when the courier presses “Start work” and ends with “Finish work”."
+
+#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
+msgid "Order total"
+msgstr "Order total"
+
+#: templates/dashboard/courier_detail.html
+msgid "Shifts"
+msgstr "Shifts"
+
+#: templates/dashboard/courier_detail.html
+msgid "Started %(t)s · working %(h)s h %(m)s min"
+msgstr "Started %(t)s · working %(h)s h %(m)s min"
+
+#: templates/dashboard/courier_detail.html
+msgid "Time worked"
+msgstr "Time worked"
+
+#: templates/dashboard/courier_detail.html
+msgid "Work days (last %(n)s days)"
+msgstr "Work days (last %(n)s days)"
+
+#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
+msgid "Work history"
+msgstr "Work history"
+
+#: templates/dashboard/courier_detail.html
+msgid "Work history by day"
+msgstr "Work history by day"
+
+#: templates/dashboard/courier_detail.html
+msgid "now"
+msgstr "now"
+
+#: templates/dashboard/courier_detail.html
+msgid "stopped by manager"
+msgstr "stopped by manager"
+
+#: templates/dashboard/couriers.html
+msgid "%(n)s at work now"
+msgstr "%(n)s at work now"
+
+#: templates/dashboard/couriers.html
+msgid "%(s)s shifts, %(n)s delivered"
+msgstr "%(s)s shifts, %(n)s delivered"
+
+#: templates/dashboard/couriers.html
+msgid "Couriers: %(n)s"
+msgstr "Couriers: %(n)s"
+
+#: templates/dashboard/couriers.html
+msgid "Hire a courier in the Staff section — they will appear here right away."
+msgstr "Hire a courier in the Staff section — they will appear here right away."
+
+#: templates/dashboard/couriers.html
+msgid "No couriers yet"
+msgstr "No couriers yet"
+
+#: templates/dashboard/couriers.html
+msgid "Started at %(t)s · working %(h)s h %(m)s min"
+msgstr "Started at %(t)s · working %(h)s h %(m)s min"
+
+#: templates/dashboard/finance.html
+msgid "All branches (summary)"
+msgstr "All branches (summary)"
+
+#: templates/dashboard/finance.html
+msgid "By branch"
+msgstr "By branch"
+
+#: templates/dashboard/finance.html
+msgid "Cash received"
+msgstr "Cash received"
+
+#: templates/dashboard/finance.html
+msgid "Confirm that you received the cash?"
+msgstr "Confirm that you received the cash?"
+
+#: templates/dashboard/finance.html
+msgid "Couriers: cash to hand over to the cash desk"
+msgstr "Couriers: cash to hand over to the cash desk"
+
+#: templates/dashboard/finance.html
+msgid "Download Excel"
+msgstr "Download Excel"
+
+#: templates/dashboard/finance.html
+msgid "No branches yet."
+msgstr "No branches yet."
+
+#: templates/dashboard/finance.html
+msgid "Revenue of delivered orders: cash and card / Click separately."
+msgstr "Revenue of delivered orders: cash and card / Click separately."
+
+#: templates/dashboard/finance.html templates/orders/track.html templates/partials/cart_drawer.html
+msgid "Total"
+msgstr "Total"
+
+#: templates/dashboard/finance.html
+msgid "When a courier delivers a cash order, the amount is added to their balance. Accept the money and press the button."
+msgstr "When a courier delivers a cash order, the amount is added to their balance. Accept the money and press the button."
+
+#: templates/dashboard/finance.html
+msgid "cash orders not handed over"
+msgstr "cash orders not handed over"
+
+#: templates/dashboard/inventory.html
+msgid "All sizes"
+msgstr "All sizes"
+
+#: templates/dashboard/inventory.html
+msgid "Automatically on the stop-list in “%(name)s”"
+msgstr "Automatically on the stop-list in “%(name)s”"
+
+#: templates/dashboard/inventory.html templates/dashboard/promotions.html
+msgid "Delete?"
+msgstr "Delete?"
+
+#: templates/dashboard/inventory.html
+msgid "Dish"
+msgstr "Dish"
+
+#: templates/dashboard/inventory.html
+msgid "Each branch has its own stock. When the cook starts an order, the ingredients of its recipe are written off from that branch (for example, a pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient runs out, the dishes that use it go to this branch's stop-list automatically and come back after restocking."
+msgstr "Each branch has its own stock. When the cook starts an order, the ingredients of its recipe are written off from that branch (for example, a pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient runs out, the dishes that use it go to this branch's stop-list automatically and come back after restocking."
+
+#: templates/dashboard/inventory.html
+msgid "Enough"
+msgstr "Enough"
+
+#: templates/dashboard/inventory.html
+msgid "How much of each ingredient one portion of a dish takes. Leave the size empty — the line applies to all sizes; a line for a specific size takes priority. Extra toppings are written off by their “extra portion”."
+msgstr "How much of each ingredient one portion of a dish takes. Leave the size empty — the line applies to all sizes; a line for a specific size takes priority. Extra toppings are written off by their “extra portion”."
+
+#: templates/dashboard/inventory.html
+msgid "Ingredient"
+msgstr "Ingredient"
+
+#: templates/dashboard/inventory.html
+msgid "Low-stock alert at"
+msgstr "Low-stock alert at"
+
+#: templates/dashboard/inventory.html
+msgid "No ingredients yet."
+msgstr "No ingredients yet."
+
+#: templates/dashboard/inventory.html
+msgid "No recipe yet — this dish does not change the stock."
+msgstr "No recipe yet — this dish does not change the stock."
+
+#: templates/dashboard/inventory.html
+msgid "Not tracked"
+msgstr "Not tracked"
+
+#: templates/dashboard/inventory.html
+msgid "Out of stock"
+msgstr "Out of stock"
+
+#: templates/dashboard/inventory.html
+msgid "Quantity"
+msgstr "Quantity"
+
+#: templates/dashboard/inventory.html
+msgid "Recipes"
+msgstr "Recipes"
+
+#: templates/dashboard/inventory.html
+msgid "Restock"
+msgstr "Restock"
+
+#: templates/dashboard/inventory.html
+msgid "Running low"
+msgstr "Running low"
+
+#: templates/dashboard/inventory.html
+msgid "Set"
+msgstr "Set"
+
+#: templates/dashboard/inventory.html
+msgid "Stocktaking"
+msgstr "Stocktaking"
+
+#: templates/dashboard/inventory.html
+msgid "Used in"
+msgstr "Used in"
+
+#: templates/dashboard/inventory.html
+msgid "all sizes"
+msgstr "all sizes"
+
+#: templates/dashboard/kitchen.html
+msgid "No orders in the queue"
+msgstr "No orders in the queue"
+
+#: templates/dashboard/kitchen.html
+msgid "Pre-orders later"
+msgstr "Pre-orders later"
+
+#: templates/dashboard/kitchen.html
+msgid "Ready"
+msgstr "Ready"
+
+#: templates/dashboard/kitchen.html
+msgid "Ready — waiting for pickup"
+msgstr "Ready — waiting for pickup"
+
+#: templates/dashboard/kitchen.html
+msgid "Running low:"
+msgstr "Running low:"
+
+#: templates/dashboard/kitchen.html
+msgid "Start"
+msgstr "Start"
+
+#: templates/dashboard/manager_home.html
+msgid "%(n)s awaiting payment"
+msgstr "%(n)s awaiting payment"
+
+#: templates/dashboard/manager_home.html
+msgid "Payment"
+msgstr "Payment"
+
+#: templates/dashboard/manager_home.html
+msgid "Today's figures for your branch."
+msgstr "Today's figures for your branch."
+
+#: templates/dashboard/manager_home.html
+msgid "accepted, cooking, ready, on the way"
+msgstr "accepted, cooking, ready, on the way"
+
+#: templates/dashboard/manager_panel.html
+msgid "Check the branch card. When the money arrives, confirm — the order goes to the kitchen and the nearest courier."
+msgstr "Check the branch card. When the money arrives, confirm — the order goes to the kitchen and the nearest courier."
+
+#: templates/dashboard/manager_panel.html
+msgid "Choose a courier"
+msgstr "Choose a courier"
+
+#: templates/dashboard/manager_panel.html
+msgid "Couriers on the map"
+msgstr "Couriers on the map"
+
+#: templates/dashboard/manager_panel.html templates/dashboard/orders.html
+msgid "Customer says: paid"
+msgstr "Customer says: paid"
+
+#: templates/dashboard/manager_panel.html
+msgid "Every 3rd pizza in the cart is free (the cheapest one)."
+msgstr "Every 3rd pizza in the cart is free (the cheapest one)."
+
+#: templates/dashboard/manager_panel.html
+msgid "GPS off"
+msgstr "GPS off"
+
+#: templates/dashboard/manager_panel.html templates/dashboard/staff_home.html
+msgid "No active orders."
+msgstr "No active orders."
+
+#: templates/dashboard/manager_panel.html
+msgid "No online couriers"
+msgstr "No online couriers"
+
+#: templates/dashboard/manager_panel.html
+msgid "Not connected to the Telegram bot"
+msgstr "Not connected to the Telegram bot"
+
+#: templates/dashboard/manager_panel.html
+msgid "Offline / GPS off"
+msgstr "Offline / GPS off"
+
+#: templates/dashboard/manager_panel.html
+msgid "On the way"
+msgstr "On the way"
+
+#: templates/dashboard/manager_panel.html templates/dashboard/orders.html
+msgid "Payment received"
+msgstr "Payment received"
+
+#: templates/dashboard/manager_panel.html
+msgid "Updates automatically every few seconds."
+msgstr "Updates automatically every few seconds."
+
+#: templates/dashboard/manager_panel.html
+msgid "Waiting for card / Click payment"
+msgstr "Waiting for card / Click payment"
+
+#: templates/dashboard/manager_panel.html
+msgid "customer"
+msgstr "customer"
+
+#: templates/dashboard/manager_panel.html
+msgid "free"
+msgstr "free"
+
+#: templates/dashboard/manager_panel.html templates/dashboard/promotions.html
+msgid "running now"
+msgstr "running now"
+
+#: templates/dashboard/orders.html
+msgid "Active orders. When the status changes, the customer gets a Telegram message from the bot."
+msgstr "Active orders. When the status changes, the customer gets a Telegram message from the bot."
+
+#: templates/dashboard/orders.html
+msgid "Assign"
+msgstr "Assign"
+
+#: templates/dashboard/orders.html
+msgid "Cancel this order?"
+msgstr "Cancel this order?"
+
+#: templates/dashboard/orders.html
+msgid "No active orders yet."
+msgstr "No active orders yet."
+
+#: templates/dashboard/orders.html
+msgid "No courier"
+msgstr "No courier"
+
+#: templates/dashboard/orders.html
+msgid "Recently closed"
+msgstr "Recently closed"
+
+#: templates/dashboard/orders.html
+msgid "Waiting for card / Click payment."
+msgstr "Waiting for card / Click payment."
+
+#: templates/dashboard/promotions.html
+msgid "Counted with default settings, only customers with Telegram. Saved carts in total: %(a)s, customers with 3+ orders: %(r)s."
+msgstr "Counted with default settings, only customers with Telegram. Saved carts in total: %(a)s, customers with 3+ orders: %(r)s."
+
+#: templates/dashboard/promotions.html
+msgid "Create happy hours"
+msgstr "Create happy hours"
+
+#: templates/dashboard/promotions.html
+msgid "Discounts that switch on automatically on the chosen days and hours (Tashkent time). If several apply, the biggest one wins; takeaway discount and happy hours do not add up."
+msgstr "Discounts that switch on automatically on the chosen days and hours (Tashkent time). If several apply, the biggest one wins; takeaway discount and happy hours do not add up."
+
+#: templates/dashboard/promotions.html
+msgid "No happy hours yet."
+msgstr "No happy hours yet."
+
+#: templates/dashboard/promotions.html
+msgid "Nothing sent yet."
+msgstr "Nothing sent yet."
+
+#: templates/dashboard/promotions.html
+msgid "Only managers and the super admin can change these. Customers see the result in the cart."
+msgstr "Only managers and the super admin can change these. Customers see the result in the cart."
+
+#: templates/dashboard/promotions.html
+msgid "Send the message now?"
+msgstr "Send the message now?"
+
+#: templates/dashboard/promotions.html
+msgid "Send via Telegram"
+msgstr "Send via Telegram"
+
+#: templates/dashboard/promotions.html
+msgid "Sent by the bot to customers who connected Telegram. Use {name} for the customer's name and {cart} for the dishes left in their cart."
+msgstr "Sent by the bot to customers who connected Telegram. Use {name} for the customer's name and {cart} for the dishes left in their cart."
+
+#: templates/dashboard/promotions.html
+msgid "Set by the Super Admin"
+msgstr "Set by the Super Admin"
+
+#: templates/dashboard/promotions.html
+msgid "Telegram promo message"
+msgstr "Telegram promo message"
+
+#: templates/dashboard/promotions.html
+msgid "Turn off"
+msgstr "Turn off"
+
+#: templates/dashboard/promotions.html
+msgid "Turn on"
+msgstr "Turn on"
+
+#: templates/dashboard/promotions.html
+msgid "You manage promotions of branch “%(name)s” only."
+msgstr "You manage promotions of branch “%(name)s” only."
+
+#: templates/dashboard/promotions.html
+msgid "abandoned carts"
+msgstr "abandoned carts"
+
+#: templates/dashboard/promotions.html
+msgid "all with Telegram"
+msgstr "all with Telegram"
+
+#: templates/dashboard/promotions.html
+msgid "regular customers"
+msgstr "regular customers"
+
+#: templates/dashboard/promotions.html
+msgid "sending…"
+msgstr "sending…"
+
+#: templates/dashboard/receipt.html templates/partials/cart_drawer.html
+msgid "Cashback"
+msgstr "Cashback"
+
+#: templates/dashboard/receipt.html
+msgid "Collect cash"
+msgstr "Collect cash"
+
+#: templates/dashboard/receipt.html templates/partials/cart_drawer.html
+msgid "Delivery"
+msgstr "Delivery"
+
+#: templates/dashboard/receipt.html
+msgid "Discount"
+msgstr "Discount"
+
+#: templates/dashboard/receipt.html
+msgid "Print"
+msgstr "Print"
+
+#: templates/dashboard/receipt.html templates/partials/cart_drawer.html
+msgid "Promo code"
+msgstr "Promo code"
+
+#: templates/dashboard/receipt.html
+msgid "Receipt"
+msgstr "Receipt"
+
+#: templates/dashboard/receipt.html
+msgid "Route for the courier"
+msgstr "Route for the courier"
+
+#: templates/dashboard/receipt.html
+msgid "Scheduled for"
+msgstr "Scheduled for"
+
+#: templates/dashboard/receipt.html
+msgid "TOTAL"
+msgstr "TOTAL"
+
+#: templates/dashboard/receipt.html templates/dashboard/staff_home.html
+msgid "Table"
+msgstr "Table"
+
+#: templates/dashboard/receipt.html
+msgid "Thank you! Enjoy your meal!"
+msgstr "Thank you! Enjoy your meal!"
+
+#: templates/dashboard/receipt.html templates/orders/pay.html templates/partials/cart_drawer.html
+msgid "Track the order"
+msgstr "Track the order"
+
+#: templates/dashboard/staff.html
+msgid "Account created"
+msgstr "Account created"
+
+#: templates/dashboard/staff.html
+msgid "Block"
+msgstr "Block"
+
+#: templates/dashboard/staff.html
+msgid "Copy"
+msgstr "Copy"
+
+#: templates/dashboard/staff.html
+msgid "Couriers, cooks, waiters and other staff of your branch."
+msgstr "Couriers, cooks, waiters and other staff of your branch."
+
+#: templates/dashboard/staff.html
+msgid "Create"
+msgstr "Create"
+
+#: templates/dashboard/staff.html
+msgid "Create managers and staff for any branch. Choose a branch to see its full staff list."
+msgstr "Create managers and staff for any branch. Choose a branch to see its full staff list."
+
+#: templates/dashboard/staff.html
+msgid "Delete the account?"
+msgstr "Delete the account?"
+
+#: templates/dashboard/staff.html
+msgid "New employee"
+msgstr "New employee"
+
+#: templates/dashboard/staff.html
+msgid "One-time temporary password"
+msgstr "One-time temporary password"
+
+#: templates/dashboard/staff.html
+msgid "Password reset"
+msgstr "Password reset"
+
+#: templates/dashboard/staff.html
+msgid "Position name"
+msgstr "Position name"
+
+#: templates/dashboard/staff.html
+msgid "Reset password"
+msgstr "Reset password"
+
+#: templates/dashboard/staff.html
+msgid "Reset the password? The employee will get a new one-time password and old sessions will be closed."
+msgstr "Reset the password? The employee will get a new one-time password and old sessions will be closed."
+
+#: templates/dashboard/staff.html
+msgid "Staff login page"
+msgstr "Staff login page"
+
+#: templates/dashboard/staff.html
+msgid "Super Admins"
+msgstr "Super Admins"
+
+#: templates/dashboard/staff.html
+msgid "The system generates a one-time temporary password. The employee sets a personal password on first login."
+msgstr "The system generates a one-time temporary password. The employee sets a personal password on first login."
+
+#: templates/dashboard/staff.html
+msgid "This password is shown only once and is not stored anywhere — hand it to the employee now. On first login they must set their own password."
+msgstr "This password is shown only once and is not stored anywhere — hand it to the employee now. On first login they must set their own password."
+
+#: templates/dashboard/staff.html
+msgid "Unblock"
+msgstr "Unblock"
+
+#: templates/dashboard/staff.html
+msgid "created with: python manage.py create_superadmin"
+msgstr "created with: python manage.py create_superadmin"
+
+#: templates/dashboard/staff.html
+msgid "last login"
+msgstr "last login"
+
+#: templates/dashboard/staff.html
+msgid "no branch"
+msgstr "no branch"
+
+#: templates/dashboard/staff_home.html
+msgid "Table and takeaway orders"
+msgstr "Table and takeaway orders"
+
+#: templates/dashboard/staff_home.html
+msgid "Your account is active. Your manager will tell you about your tasks."
+msgstr "Your account is active. Your manager will tell you about your tasks."
+
+#: templates/orders/pay.html
+msgid "Amount to pay"
+msgstr "Amount to pay"
+
+#: templates/orders/pay.html
+msgid "Card details for this branch are not set yet. Our operator will call you to arrange the payment."
+msgstr "Card details for this branch are not set yet. Our operator will call you to arrange the payment."
+
+#: templates/orders/pay.html
+msgid "I have paid"
+msgstr "I have paid"
+
+#: templates/orders/pay.html
+msgid "In the transfer comment write the order number: #%(id)s"
+msgstr "In the transfer comment write the order number: #%(id)s"
+
+#: templates/orders/pay.html templates/orders/track.html
+msgid "Order tracking"
+msgstr "Order tracking"
+
+#: templates/orders/pay.html
+msgid "Pay via Click"
+msgstr "Pay via Click"
+
+#: templates/orders/pay.html
+msgid "Payment confirmed — the order is being prepared!"
+msgstr "Payment confirmed — the order is being prepared!"
+
+#: templates/orders/pay.html
+msgid "Payment for order #%(id)s"
+msgstr "Payment for order #%(id)s"
+
+#: templates/orders/pay.html
+msgid "Press after the transfer — the manager will check the card and confirm."
+msgstr "Press after the transfer — the manager will check the card and confirm."
+
+#: templates/orders/pay.html
+msgid "Thank you! The manager is checking the payment. As soon as it is confirmed, the order goes to the kitchen."
+msgstr "Thank you! The manager is checking the payment. As soon as it is confirmed, the order goes to the kitchen."
+
+#: templates/orders/pay.html
+msgid "Transfer to the card"
+msgstr "Transfer to the card"
+
+#: templates/orders/track.html
+msgid "All my orders"
+msgstr "All my orders"
+
+#: templates/orders/track.html
+msgid "Courier on the map"
+msgstr "Courier on the map"
+
+#: templates/orders/track.html
+msgid "Delivery code"
+msgstr "Delivery code"
+
+#: templates/orders/track.html templates/partials/cart_drawer.html
+msgid "Free"
+msgstr "Free"
+
+#: templates/orders/track.html
+msgid "Pay by card / Click"
+msgstr "Pay by card / Click"
+
+#: templates/orders/track.html
+msgid "Questions about the order?"
+msgstr "Questions about the order?"
+
+#: templates/orders/track.html
+msgid "Tell this code to the courier when you receive the order. Do not share it before that."
+msgstr "Tell this code to the courier when you receive the order. Do not share it before that."
+
+#: templates/orders/track.html templates/partials/cart_drawer.html
+msgid "Your order"
+msgstr "Your order"
+
+#: templates/partials/_card_options.html
+msgid "Classic"
+msgstr "Classic"
+
+#: templates/partials/_card_options.html
+msgid "Dough"
+msgstr "Dough"
+
+#: templates/partials/_card_options.html
+msgid "Half and half"
+msgstr "Half and half"
+
+#: templates/partials/_card_options.html
+msgid "Thin"
+msgstr "Thin"
+
+#: templates/partials/_eye_toggle.html
+msgid "Hide password"
+msgstr "Hide password"
+
+#: templates/partials/_order_tracker.html
+msgid "Cancel the order"
+msgstr "Cancel the order"
+
+#: templates/partials/_order_tracker.html
+msgid "Courier rating"
+msgstr "Courier rating"
+
+#: templates/partials/_order_tracker.html
+msgid "How was your order?"
+msgstr "How was your order?"
+
+#: templates/partials/_order_tracker.html
+msgid "Keep the order"
+msgstr "Keep the order"
+
+#: templates/partials/_order_tracker.html
+msgid "Live"
+msgstr "Live"
+
+#: templates/partials/_order_tracker.html
+msgid "Order rating"
+msgstr "Order rating"
+
+#: templates/partials/_order_tracker.html
+msgid "Send feedback"
+msgstr "Send feedback"
+
+#: templates/partials/_order_tracker.html
+msgid "The order was cancelled. Contact us if you have questions."
+msgstr "The order was cancelled. Contact us if you have questions."
+
+#: templates/partials/_order_tracker.html
+msgid "Waiting for payment"
+msgstr "Waiting for payment"
+
+#: templates/partials/_order_tracker.html
+msgid "Why do you want to cancel?"
+msgstr "Why do you want to cancel?"
+
+#: templates/partials/_order_tracker.html
+msgid "Yes, cancel"
+msgstr "Yes, cancel"
+
+#: templates/partials/_resend.html
+msgid "Resend the code"
+msgstr "Resend the code"
+
+#: templates/partials/ai_recommendation.html
+msgid "AI recommendation"
+msgstr "AI recommendation"
+
+#: templates/partials/ai_recommendation.html
+msgid "just for you"
+msgstr "just for you"
+
+#: templates/partials/auth_modal.html
+msgid "By continuing you agree to our <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Terms</a> and <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+msgstr "By continuing you agree to our <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Terms</a> and <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+
+#: templates/partials/auth_modal.html
+msgid "Change"
+msgstr "Change"
+
+#: templates/partials/auth_modal.html
+msgid "Checking…"
+msgstr "Checking…"
+
+#: templates/partials/auth_modal.html
+msgid "Confirm and sign up"
+msgstr "Confirm and sign up"
+
+#: templates/partials/auth_modal.html
+msgid "Continue"
+msgstr "Continue"
+
+#: templates/partials/auth_modal.html
+msgctxt "signup title"
+msgid "Create"
+msgstr "Create"
+
+#: templates/partials/auth_modal.html
+msgid "Creating…"
+msgstr "Creating…"
+
+#: templates/partials/auth_modal.html
+msgid "Customer login"
+msgstr "Customer login"
+
+#: templates/partials/auth_modal.html
+msgid "Date of birth"
+msgstr "Date of birth"
+
+#: templates/partials/auth_modal.html
+msgctxt "sms title"
+msgid "Enter"
+msgstr "Enter"
+
+#: templates/partials/auth_modal.html
+msgid "Enter your phone number — we will send you an SMS code."
+msgstr "Enter your phone number — we will send you an SMS code."
+
+#: templates/partials/auth_modal.html
+msgid "Gender"
+msgstr "Gender"
+
+#: templates/partials/auth_modal.html
+msgid "Get <span class=\"text-white\">%(percent)s%% cashback</span> on every order."
+msgstr "Get <span class=\"text-white\">%(percent)s%% cashback</span> on every order."
+
+#: templates/partials/auth_modal.html
+msgid "Smart redirect"
+msgstr "Smart redirect"
+
+#: templates/partials/auth_modal.html
+msgctxt "staff login title"
+msgid "Staff"
+msgstr "Staff"
+
+#: templates/partials/auth_modal.html
+msgid "Super Admin, manager, kitchen and couriers sign in with the login and password given by the administrator."
+msgstr "Super Admin, manager, kitchen and couriers sign in with the login and password given by the administrator."
+
+#: templates/partials/auth_modal.html
+msgid "This number has not been used for a long time — a new clean profile will be opened for you."
+msgstr "This number has not been used for a long time — a new clean profile will be opened for you."
+
+#: templates/partials/auth_modal.html
+msgid "We sent an SMS code to"
+msgstr "We sent an SMS code to"
+
+#: templates/partials/auth_modal.html
+msgctxt "login title"
+msgid "Welcome"
+msgstr "Welcome"
+
+#: templates/partials/auth_modal.html
+msgid "Your login"
+msgstr "Your login"
+
+#: templates/partials/auth_modal.html
+msgctxt "signup title"
+msgid "account"
+msgstr "account"
+
+#: templates/partials/auth_modal.html
+msgctxt "login title"
+msgid "back"
+msgstr "back"
+
+#: templates/partials/auth_modal.html
+msgctxt "staff login title"
+msgid "login"
+msgstr "login"
+
+#: templates/partials/auth_modal.html
+msgctxt "sms title"
+msgid "the code"
+msgstr "the code"
+
+#: templates/partials/cart_drawer.html
+msgid "Add to your order"
+msgstr "Add to your order"
+
+#: templates/partials/cart_drawer.html
+msgid "After placing the order you will see the branch card number / Click link. The order goes to the kitchen once the payment is confirmed."
+msgstr "After placing the order you will see the branch card number / Click link. The order goes to the kitchen once the payment is confirmed."
+
+#: templates/partials/cart_drawer.html
+msgid "Apply"
+msgstr "Apply"
+
+#: templates/partials/cart_drawer.html
+msgid "Arrival time"
+msgstr "Arrival time"
+
+#: templates/partials/cart_drawer.html
+msgid "Book a table"
+msgstr "Book a table"
+
+#: templates/partials/cart_drawer.html
+msgid "By placing the order you accept the <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">public offer</a> and the <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+msgstr "By placing the order you accept the <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">public offer</a> and the <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+
+#: templates/partials/cart_drawer.html
+msgid "Card"
+msgstr "Card"
+
+#: templates/partials/cart_drawer.html
+msgid "Cart"
+msgstr "Cart"
+
+#: templates/partials/cart_drawer.html
+msgid "Choose delivery location"
+msgstr "Choose delivery location"
+
+#: templates/partials/cart_drawer.html
+msgid "Clear cart"
+msgstr "Clear cart"
+
+#: templates/partials/cart_drawer.html
+msgid "Close cart"
+msgstr "Close cart"
+
+#: templates/partials/cart_drawer.html
+msgid "Comment"
+msgstr "Comment"
+
+#: templates/partials/cart_drawer.html
+msgid "Confirm and order"
+msgstr "Confirm and order"
+
+#: templates/partials/cart_drawer.html
+msgid "Confirm your phone number"
+msgstr "Confirm your phone number"
+
+#: templates/partials/cart_drawer.html
+msgid "Deliver here"
+msgstr "Deliver here"
+
+#: templates/partials/cart_drawer.html
+msgid "Delivery / pickup time"
+msgstr "Delivery / pickup time"
+
+#: templates/partials/cart_drawer.html
+msgid "Entrance, floor, apartment"
+msgstr "Entrance, floor, apartment"
+
+#: templates/partials/cart_drawer.html
+msgid "Free pizza is ready!"
+msgstr "Free pizza is ready!"
+
+#: templates/partials/cart_drawer.html
+msgid "Great!"
+msgstr "Great!"
+
+#: templates/partials/cart_drawer.html
+msgid "Guests"
+msgstr "Guests"
+
+#: templates/partials/cart_drawer.html
+msgid "My location"
+msgstr "My location"
+
+#: templates/partials/cart_drawer.html
+msgid "Open menu"
+msgstr "Open menu"
+
+#: templates/partials/cart_drawer.html
+msgid "Order type"
+msgstr "Order type"
+
+#: templates/partials/cart_drawer.html
+msgid "Outside the delivery zone"
+msgstr "Outside the delivery zone"
+
+#: templates/partials/cart_drawer.html
+msgid "Payment method"
+msgstr "Payment method"
+
+#: templates/partials/cart_drawer.html
+msgid "Pick up at our kitchen"
+msgstr "Pick up at our kitchen"
+
+#: templates/partials/cart_drawer.html
+msgid "Pre-order for a specific time"
+msgstr "Pre-order for a specific time"
+
+#: templates/partials/cart_drawer.html
+msgid "Remove"
+msgstr "Remove"
+
+#: templates/partials/cart_drawer.html
+msgid "SMS code"
+msgstr "SMS code"
+
+#: templates/partials/cart_drawer.html
+msgid "Search street or landmark"
+msgstr "Search street or landmark"
+
+#: templates/partials/cart_drawer.html
+msgid "Table number"
+msgstr "Table number"
+
+#: templates/partials/cart_drawer.html
+msgid "The map could not be loaded. Check your internet connection."
+msgstr "The map could not be loaded. Check your internet connection."
+
+#: templates/partials/cart_drawer.html
+msgid "Try again"
+msgstr "Try again"
+
+#: templates/partials/cart_drawer.html
+msgid "Use cashback points"
+msgstr "Use cashback points"
+
+#: templates/partials/event_card.html
+msgid "More"
+msgstr "More"
+
+#: templates/partials/footer.html
+msgid "Free coffee with 3 pizzas"
+msgstr "Free coffee with 3 pizzas"
+
+#: templates/partials/footer.html
+msgid "Kitchen tour"
+msgstr "Kitchen tour"
+
+#: templates/partials/footer.html
+msgid "Our history"
+msgstr "Our history"
+
+#: templates/partials/footer.html
+msgid "Two pizzas for the price of one"
+msgstr "Two pizzas for the price of one"
+
+#: templates/partials/footer.html
+msgid "Why choose us?"
+msgstr "Why choose us?"
+
+#: templates/partials/language_switcher.html templates/partials/navbar.html
+msgid "Language"
+msgstr "Language"
+
+#: templates/partials/navbar.html
+msgid "Closed now · opens at %(time)s"
+msgstr "Closed now · opens at %(time)s"
+
+#: templates/partials/navbar.html
+msgid "Main"
+msgstr "Main"
+
+#: templates/partials/navbar.html
+msgid "Open cart"
+msgstr "Open cart"
+
+#: templates/partials/navbar.html
+msgid "Open: %(hours)s"
+msgstr "Open: %(hours)s"
+
+#: templates/partials/navbar.html
+msgid "home"
+msgstr "home"
+
+#: templates/partials/pizza_card.html
+msgid "Order now"
+msgstr "Order now"
+
+#: templates/partials/theme_toggle.html
+msgid "Dark mode"
+msgstr "Dark mode"

@@ -1,0 +1,184 @@
+{% load static i18n %}{% comment %}Kirish oynasi: "Mijoz kirishi" (telefon + SMS kod, 3 bosqich) va "Xodimlar kirishi" (login + parol).
+   Mantiq: static/js/app.js → Alpine.store("auth") va Alpine.data("authModal"); backend — apps/accounts/phone_views.py, views.py.{% endcomment %}
+<div x-data="authModal" x-cloak x-show="$store.auth.modal" class="fixed inset-0 z-[95] flex items-end justify-center sm:items-center sm:p-4"
+     @keydown.escape.window="close()" role="dialog" aria-modal="true" :aria-label="titles[view]">
+  <div x-show="$store.auth.modal" x-transition.opacity class="absolute inset-0 bg-black/75 backdrop-blur-sm" @click="close()"></div>
+
+  <div x-show="$store.auth.modal"
+       x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-8 opacity-0 sm:scale-95" x-transition:enter-end="translate-y-0 opacity-100 sm:scale-100"
+       x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="translate-y-8 opacity-0"
+       class="popup relative max-h-[92vh] w-full overflow-y-auto rounded-b-none px-6 pb-8 pt-7 sm:max-w-[440px] sm:rounded-3xl sm:px-9 sm:pb-9">
+
+    {# Dekor: burchakdagi pitsa bo'lagi #}
+    <img src="{% static 'img/decor/slice.webp' %}" alt="" aria-hidden="true" width="287" height="304"
+         class="pointer-events-none absolute right-16 top-5 w-12 animate-float [--r:14deg] drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
+
+    <button type="button" @click="close()" class="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-brand-muted transition hover:bg-white/10 hover:text-white" aria-label="{% translate 'Close' %}">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    {# SMS sandbox (SMS_TEST_MODE=True): kod shu yerda ko'rinadi #}
+    <div x-show="debugCode && view === 'login' && cust.step !== 'phone'" x-transition
+         class="mb-4 mr-12 flex items-center gap-2 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-200" role="status">
+      <span class="font-mono text-xs font-bold">[TEST]</span>
+      <span>{% translate "Your SMS code:" %} <b class="font-mono text-base tracking-[0.3em] text-white" x-text="debugCode"></b></span>
+    </div>
+
+    {# Mijoz / Xodim — yuqorida aniq tanlov #}
+    <div x-show="view === 'login' || view === 'staff'" class="mb-5 grid grid-cols-2 gap-1 rounded-full bg-white/5 p-1 pr-12 sm:pr-1 text-sm" role="tablist">
+      <button type="button" role="tab" class="seg-tab" :class="view === 'login' && 'is-active'" :aria-selected="view === 'login'" @click="go('login')">{% translate "Customer login" %}</button>
+      <button type="button" role="tab" class="seg-tab" :class="view === 'staff' && 'is-active'" :aria-selected="view === 'staff'" @click="go('staff')">{% translate "Staff login" %}</button>
+    </div>
+
+    {# ============ MIJOZ KIRISHI (telefon → SMS kod / ro'yxatdan o'tish) ============ #}
+    <section x-show="view === 'login'" x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0">
+
+      {# --- 1-bosqich: telefon raqami --- #}
+      <div x-show="cust.step === 'phone'">
+        <h2 class="text-[28px] font-extrabold leading-tight">{% translate "Welcome" context "login title" %} <span class="bg-brand-grad bg-clip-text text-transparent">{% translate "back" context "login title" %}</span></h2>
+        <p class="mt-1.5 text-sm text-brand-muted">{% translate "Enter your phone number — we will send you an SMS code." %}</p>
+
+        <form class="mt-7 flex flex-col gap-4" @submit.prevent="submitPhone()" novalidate>
+          <div>
+            <label for="cust-phone" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Phone number" %}</label>
+            <input id="cust-phone" x-ref="loginFirst" type="tel" inputmode="numeric" autocomplete="tel" x-model="cust.phone" @input="cust.phone = maskPhone($event.target.value)"
+                   @focus="if (!cust.phone) cust.phone = '+998 '" class="auth-input tracking-wide" :class="errors.phone && 'is-invalid'" placeholder="+998 __ ___ __ __">
+            <p x-show="errors.phone" x-text="errors.phone" class="auth-error"></p>
+          </div>
+          <p x-show="errors.form" x-text="errors.form" class="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200" role="alert"></p>
+          <button type="submit" class="btn-grad mt-1 h-12 w-full" :disabled="loading">
+            <span x-show="!loading">{% translate "Continue" %}</span>
+            <span x-show="loading" class="flex items-center gap-2">{% include "partials/_spinner.html" %} {% translate "Sending…" %}</span>
+          </button>
+          <p class="text-center text-[11px] leading-relaxed text-brand-muted">{% url 'core:offer' as offer_url %}{% url 'core:privacy' as privacy_url %}{% blocktranslate %}By continuing you agree to our <a href="{{ offer_url }}" target="_blank" class="underline hover:text-white">Terms</a> and <a href="{{ privacy_url }}" target="_blank" class="underline hover:text-white">Privacy Policy</a>.{% endblocktranslate %}</p>
+        </form>
+      </div>
+
+      {# --- 2-bosqich: raqam bazada bor — SMS kod --- #}
+      <div x-show="cust.step === 'code'" x-cloak>
+        <h2 class="text-[28px] font-extrabold leading-tight">{% translate "Enter" context "sms title" %} <span class="bg-brand-grad bg-clip-text text-transparent">{% translate "the code" context "sms title" %}</span></h2>
+        <p class="mt-1.5 text-sm text-brand-muted">{% translate "We sent an SMS code to" %} <span class="text-white" x-text="cust.phone"></span>
+          <button type="button" @click="backToPhone()" class="ml-1 font-semibold text-brand-light hover:text-brand">{% translate "Change" %}</button></p>
+
+        <form class="mt-7 flex flex-col gap-4" @submit.prevent="submitCode()" novalidate>
+          <div>
+            <label for="cust-code" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Code from SMS" %}</label>
+            <input id="cust-code" x-ref="codeFirst" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" x-model="cust.code"
+                   @input="cust.code = $event.target.value.replace(/\D/g, '').slice(0, 4); if (cust.code.length === 4) submitCode()"
+                   class="auth-input text-center font-mono text-2xl tracking-[0.6em]" :class="errors.code && 'is-invalid'" placeholder="••••">
+            <p x-show="errors.code" x-text="errors.code" class="auth-error"></p>
+          </div>
+          <p x-show="errors.form" x-text="errors.form" class="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200" role="alert"></p>
+          <button type="submit" class="btn-grad mt-1 h-12 w-full" :disabled="loading">
+            <span x-show="!loading">{% translate "Log in" %}</span>
+            <span x-show="loading" class="flex items-center gap-2">{% include "partials/_spinner.html" %} {% translate "Checking…" %}</span>
+          </button>
+          {% include "partials/_resend.html" %}
+        </form>
+      </div>
+
+      {# --- 3-bosqich: yangi raqam — ro'yxatdan o'tish --- #}
+      <div x-show="cust.step === 'register'" x-cloak>
+        <h2 class="text-[28px] font-extrabold leading-tight">{% translate "Create" context "signup title" %} <span class="bg-brand-grad bg-clip-text text-transparent">{% translate "account" context "signup title" %}</span></h2>
+        <p class="mt-1.5 text-sm text-brand-muted">{% blocktranslate with percent=site.cashback_percent %}Get <span class="text-white">{{ percent }}% cashback</span> on every order.{% endblocktranslate %}</p>
+        <p x-show="cust.recycled" class="mt-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs text-brand-muted">{% translate "This number has not been used for a long time — a new clean profile will be opened for you." %}</p>
+
+        <form class="mt-6 flex flex-col gap-4" @submit.prevent="submitCode()" novalidate>
+          <div>
+            <span class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Gender" %}</span>
+            <div class="grid grid-cols-2 gap-1 rounded-2xl bg-white/5 p-1" role="radiogroup">
+              <button type="button" role="radio" class="seg-tab !text-sm" :class="cust.gender === 'male' && 'is-active'" :aria-checked="cust.gender === 'male'" @click="cust.gender = 'male'">{% translate "Male" %}</button>
+              <button type="button" role="radio" class="seg-tab !text-sm" :class="cust.gender === 'female' && 'is-active'" :aria-checked="cust.gender === 'female'" @click="cust.gender = 'female'">{% translate "Female" %}</button>
+            </div>
+            <p x-show="errors.gender" x-text="errors.gender" class="auth-error"></p>
+          </div>
+          <div>
+            <label for="reg-name" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Your name" %}</label>
+            <input id="reg-name" x-ref="signupFirst" type="text" autocomplete="given-name" x-model.trim="cust.name"
+                   class="auth-input" :class="errors.name && 'is-invalid'" placeholder="Aziz">
+            <p x-show="errors.name" x-text="errors.name" class="auth-error"></p>
+          </div>
+          <div>
+            <label for="reg-birth" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Date of birth" %}</label>
+            <input id="reg-birth" type="date" autocomplete="bday" x-model="cust.birthDate" :max="today"
+                   class="auth-input [color-scheme:dark]" :class="errors.birthDate && 'is-invalid'">
+            <p x-show="errors.birthDate" x-text="errors.birthDate" class="auth-error"></p>
+          </div>
+          <div>
+            <label for="reg-phone" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Phone number" %}</label>
+            <div class="relative">
+              <input id="reg-phone" type="tel" readonly :value="cust.phone" class="auth-input pr-28 opacity-80">
+              <button type="button" @click="backToPhone()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-light hover:text-brand">{% translate "Change" %}</button>
+            </div>
+            <p x-show="errors.phone" x-text="errors.phone" class="auth-error"></p>
+          </div>
+          <div>
+            <label for="reg-code" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Code from SMS" %}</label>
+            <input id="reg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" x-model="cust.code"
+                   @input="cust.code = $event.target.value.replace(/\D/g, '').slice(0, 4)"
+                   class="auth-input text-center font-mono text-2xl tracking-[0.6em]" :class="errors.code && 'is-invalid'" placeholder="••••">
+            <p x-show="errors.code" x-text="errors.code" class="auth-error"></p>
+          </div>
+          <p x-show="errors.form" x-text="errors.form" class="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200" role="alert"></p>
+          <button type="submit" class="btn-grad mt-1 h-12 w-full" :disabled="loading">
+            <span x-show="!loading">{% translate "Confirm and sign up" %}</span>
+            <span x-show="loading" class="flex items-center gap-2">{% include "partials/_spinner.html" %} {% translate "Creating…" %}</span>
+          </button>
+          {% include "partials/_resend.html" %}
+        </form>
+      </div>
+    </section>
+
+    {# ============ XODIMLAR KIRISHI (login + parol) ============ #}
+    <section x-show="view === 'staff'" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0">
+      <h2 class="text-[28px] font-extrabold leading-tight">{% translate "Staff" context "staff login title" %} <span class="bg-brand-grad bg-clip-text text-transparent">{% translate "login" context "staff login title" %}</span></h2>
+      <p class="mt-1.5 text-sm text-brand-muted">{% translate "Super Admin, manager, kitchen and couriers sign in with the login and password given by the administrator." %}</p>
+
+      <form class="mt-7 flex flex-col gap-4" @submit.prevent="submitStaff()" novalidate>
+        <div>
+          <label for="staff-login" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Login" %}</label>
+          <input id="staff-login" x-ref="staffFirst" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" x-model.trim="staff.login"
+                 class="auth-input" :class="errors.identifier && 'is-invalid'" placeholder="{% translate 'Your login' %}">
+          <p x-show="errors.identifier" x-text="errors.identifier" class="auth-error"></p>
+        </div>
+        <div>
+          <label for="staff-password" class="mb-1.5 block text-xs font-medium text-brand-muted">{% translate "Password" %}</label>
+          <div class="relative">
+            <input id="staff-password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" x-model="staff.password"
+                   class="auth-input pr-12" :class="errors.password && 'is-invalid'" placeholder="••••••••">
+            {% include "partials/_eye_toggle.html" %}
+          </div>
+          <p x-show="errors.password" x-text="errors.password" class="auth-error"></p>
+        </div>
+        <p x-show="errors.form" x-text="errors.form" class="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200" role="alert"></p>
+        <button type="submit" class="btn-grad mt-1 h-12 w-full" :disabled="loading">
+          <span x-show="!loading">{% translate "Log in" %}</span>
+          <span x-show="loading" class="flex items-center gap-2">{% include "partials/_spinner.html" %} {% translate "Checking…" %}</span>
+        </button>
+      </form>
+    </section>
+
+    {# ============ WELCOME (rolga qarab yo'naltirish) ============ #}
+    <section x-show="view === 'welcome'" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+             class="flex flex-col items-center pt-4 text-center">
+      <span class="flex h-20 w-20 items-center justify-center rounded-full bg-brand-grad text-2xl font-extrabold shadow-glow"
+            x-text="$store.auth.user?.initials"></span>
+      <h2 class="mt-5 text-[26px] font-extrabold leading-tight" x-text="interpolate(gettext('Hi, %s!'), [$store.auth.user?.name || ''])"></h2>
+      <span class="mt-2 inline-flex rounded-full px-3 py-1 text-xs font-semibold" :class="$store.auth.role?.badge" x-text="$store.auth.role?.label"></span>
+      <p class="mt-5 text-sm text-brand-muted" x-text="$store.auth.role?.about"></p>
+
+      <div class="mt-6 w-full rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">{% translate "Smart redirect" %}</p>
+        <div class="mt-2 flex items-center justify-between gap-3">
+          <span class="text-sm font-medium" x-text="$store.auth.role?.panel"></span>
+          <span class="truncate rounded-lg bg-black/30 px-2 py-1 font-mono text-xs text-brand-light" x-text="$store.auth.panelUrl || $store.auth.role?.path"></span>
+        </div>
+        <div class="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
+          <span class="block h-full bg-brand-grad transition-[width] ease-linear" :style="`width:${redirectProgress}%; transition-duration:${redirectProgress ? 2500 : 0}ms`"></span>
+        </div>
+      </div>
+
+      <button type="button" @click="close(); $store.auth.goToPanel()" class="btn-grad mt-6 h-12 w-full" x-text="$store.auth.role?.cta"></button>
+    </section>
+  </div>
+</div>

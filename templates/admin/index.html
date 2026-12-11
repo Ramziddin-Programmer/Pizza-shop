@@ -1,0 +1,179 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static admin_theme pizza_tags log %}
+{% comment %}
+  Admin bosh sahifasi — dashboard: KPI kartalar, 14 kunlik tushum grafigi, so'nggi buyurtmalar, top taomlar,
+  tezkor amallar, so'nggi o'zgarishlar va barcha bo'limlar. Ma'lumot: apps/core/templatetags/admin_theme.py → pz_dashboard
+{% endcomment %}
+
+{% block bodyclass %}{{ block.super }} dashboard pz-dashboard{% endblock %}
+{% block coltype %}colM{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% include "admin/nav_sidebar.html" %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+  <script src="{% static 'js/vendor/chart.umd.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+{% pz_dashboard as d %}
+<div id="content-main" class="pz-dash">
+  <div class="pz-dash-head">
+    <div>
+      <p class="pz-eyebrow">{% now "l, j F Y" %}</p>
+      <h1 class="pz-h1">{% blocktranslate with name=user.get_short_name|default:user.get_username %}Welcome, {{ name }}{% endblocktranslate %} 👋</h1>
+      <p class="pz-muted">{% translate "Here is what is happening at your pizzeria today." %}</p>
+    </div>
+    <div class="pz-dash-actions">
+      {% if d.orders_url %}<a href="{{ d.orders_url }}" class="pz-btn pz-btn--ghost">{% pz_icon "bag" %}{% translate "All orders" %}</a>{% endif %}
+      {% url 'admin:catalog_product_add' as add_product %}
+      {% if add_product %}<a href="{{ add_product }}" class="pz-btn">{% pz_icon "plus" %}{% translate "New dish" %}</a>{% endif %}
+    </div>
+  </div>
+
+  {# ---------- KPI ---------- #}
+  <section class="pz-kpis">
+    <article class="pz-card pz-kpi pz-kpi--hero">
+      <div class="pz-kpi-top"><span>{% translate "Revenue today" %}</span><span class="pz-kpi-icon">{% pz_icon "wallet" %}</span></div>
+      <p class="pz-kpi-value">{{ d.kpi.revenueToday|num }} <small>so'm</small></p>
+      {% if d.change is not None %}
+        <p class="pz-kpi-delta {% if d.change >= 0 %}is-up{% else %}is-down{% endif %}">
+          {% if d.change >= 0 %}{% pz_icon "up" "pz-icon pz-icon--sm" %}+{% else %}{% pz_icon "down" "pz-icon pz-icon--sm" %}{% endif %}{{ d.change }}% <span>{% translate "vs yesterday" %}</span>
+        </p>
+      {% else %}
+        <p class="pz-kpi-delta"><span>{% translate "Yesterday" %}: {{ d.kpi.revenueYesterday|num }} so'm</span></p>
+      {% endif %}
+    </article>
+    <article class="pz-card pz-kpi">
+      <div class="pz-kpi-top"><span>{% translate "Orders today" %}</span><span class="pz-kpi-icon">{% pz_icon "bag" %}</span></div>
+      <p class="pz-kpi-value">{{ d.kpi.ordersToday }}</p>
+      <p class="pz-kpi-delta"><span>{% translate "excluding cancelled" %}</span></p>
+    </article>
+    <article class="pz-card pz-kpi">
+      <div class="pz-kpi-top"><span>{% translate "Average check" %}</span><span class="pz-kpi-icon">{% pz_icon "ticket" %}</span></div>
+      <p class="pz-kpi-value">{{ d.kpi.avgCheck|num }} <small>so'm</small></p>
+      <p class="pz-kpi-delta"><span>{% translate "today" %}</span></p>
+    </article>
+    <article class="pz-card pz-kpi">
+      <div class="pz-kpi-top"><span>{% translate "Active orders" %}</span><span class="pz-kpi-icon">{% pz_icon "clock" %}</span></div>
+      <p class="pz-kpi-value">{{ d.kpi.activeNow }}</p>
+      <p class="pz-kpi-delta"><span>{% blocktranslate with n=d.kpi.customers %}{{ n }} customers in total{% endblocktranslate %}</span></p>
+    </article>
+  </section>
+
+  {# ---------- Grafik + top taomlar ---------- #}
+  <section class="pz-grid pz-grid--chart">
+    <article class="pz-card">
+      <header class="pz-card-head">
+        <div><h2>{% translate "Revenue for 14 days" %}</h2><p class="pz-muted">{% translate "Orders excluding cancelled, so'm" %}</p></div>
+        <div class="pz-legend"><span class="pz-legend-dot"></span>{% translate "Revenue" %}<span class="pz-legend-dot pz-legend-dot--alt"></span>{% translate "Orders" %}</div>
+      </header>
+      <div class="pz-chart"><canvas id="pz-revenue-chart" aria-label="{% translate 'Revenue for 14 days' %}" role="img" data-l1="{% translate 'Revenue' %}" data-l2="{% translate 'Orders' %}"></canvas></div>
+      {{ d.chart|json_script:"pz-chart-data" }}
+    </article>
+
+    <article class="pz-card">
+      <header class="pz-card-head"><div><h2>{% translate "Top dishes" %}</h2><p class="pz-muted">{% translate "Last 30 days, pcs" %}</p></div></header>
+      {% if d.top %}
+        <ol class="pz-top">
+          {% for p in d.top %}
+            <li>
+              <div class="pz-top-row"><span class="pz-top-rank">{{ forloop.counter }}</span><span class="pz-top-name">{{ p.name }}</span><strong>{{ p.qty }}</strong></div>
+              <div class="pz-bar"><span style="width: {{ p.pct }}%"></span></div>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="pz-empty">{% translate "No sales yet" %}</p>
+      {% endif %}
+    </article>
+  </section>
+
+  {# ---------- So'nggi buyurtmalar + tezkor amallar ---------- #}
+  <section class="pz-grid pz-grid--orders">
+    <article class="pz-card pz-card--flush">
+      <header class="pz-card-head">
+        <div><h2>{% translate "Latest orders" %}</h2></div>
+        {% if d.orders_url %}<a href="{{ d.orders_url }}" class="pz-link">{% translate "View all" %} {% pz_icon "chevron" "pz-icon pz-icon--sm" %}</a>{% endif %}
+      </header>
+      {% if d.recent %}
+        <div class="pz-table-wrap">
+          <table class="pz-table">
+            <thead><tr><th>№</th><th>{% translate "Customer" %}</th><th>{% translate "Branch" %}</th><th>{% translate "Status" %}</th><th class="pz-num">{% translate "Amount" %}</th><th class="pz-num">{% translate "Time" %}</th></tr></thead>
+            <tbody>
+              {% for o in d.recent %}
+                <tr>
+                  <td><a href="{{ o.url }}" class="pz-order-id">#{{ o.id }}</a></td>
+                  <td>{{ o.customer }}</td>
+                  <td class="pz-muted">{{ o.branch|default:"—" }}</td>
+                  <td>{% pz_badge o.status o.tone %}</td>
+                  <td class="pz-num"><strong>{{ o.total|num }}</strong></td>
+                  <td class="pz-num pz-muted">{{ o.created|date:"d.m H:i" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="pz-empty">{% translate "No orders yet" %}</p>
+      {% endif %}
+    </article>
+
+    <div class="pz-stack">
+      <article class="pz-card">
+        <header class="pz-card-head"><div><h2>{% translate "Quick actions" %}</h2></div></header>
+        <div class="pz-quick">
+          {% pz_quick_actions as quick %}
+          {% for q in quick %}
+            <a href="{{ q.url }}" class="pz-quick-item"><span class="pz-quick-icon">{% pz_icon q.icon %}</span>{{ q.label }}</a>
+          {% endfor %}
+        </div>
+      </article>
+
+      <article class="pz-card">
+        <header class="pz-card-head"><div><h2>{% translate "Recent actions" %}</h2></div></header>
+        {% get_admin_log 6 as admin_log for_user user %}
+        {% if admin_log %}
+          <ul class="pz-activity">
+            {% for entry in admin_log %}
+              <li class="{% if entry.is_addition %}is-add{% elif entry.is_deletion %}is-del{% else %}is-change{% endif %}">
+                <span class="pz-activity-dot"></span>
+                <div>
+                  {% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
+                  <p class="pz-muted">{% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% endif %} · {{ entry.action_time|timesince }} {% translate "ago" %}</p>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="pz-empty">{% translate "None available" %}</p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+
+  {# ---------- Barcha bo'limlar ---------- #}
+  <section>
+    <h2 class="pz-h2">{% translate "All sections" %}</h2>
+    <div class="pz-apps">
+      {% for app in app_list %}
+        <article class="pz-card pz-app">
+          <header class="pz-app-head"><span class="pz-kpi-icon">{% pz_app_icon app.app_label %}</span><a href="{{ app.app_url }}">{{ app.name }}</a></header>
+          <ul>
+            {% for model in app.models %}
+              <li>
+                {% if model.admin_url %}<a href="{{ model.admin_url }}">{% pz_model_icon app.app_label model.object_name "pz-icon pz-icon--sm" %}{{ model.name }}</a>{% else %}<span>{{ model.name }}</span>{% endif %}
+                {% if model.add_url %}<a href="{{ model.add_url }}" class="pz-app-add" title="{% translate 'Add' %}" aria-label="{% translate 'Add' %}: {{ model.name }}">{% pz_icon "plus" "pz-icon pz-icon--sm" %}</a>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% empty %}
+        <p>{% translate 'You don’t have permission to view or edit anything.' %}</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

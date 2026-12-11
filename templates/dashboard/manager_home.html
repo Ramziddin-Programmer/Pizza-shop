@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% load i18n static pizza_tags admin_theme %}
+{% comment %}
+  Menejerning bosh sahifasi: chap menyu (MANAGER_MENU) + o'z filialining bugungi ko'rsatkichlari, 14 kunlik grafik,
+  so'nggi buyurtmalar va top taomlar. Ma'lumot: apps/dashboard/manager_views.py → branch_dashboard. Uslub: static/src/input.css (.mgr-*)
+{% endcomment %}
+{% block title %}{% translate "Manager panel" %} — {{ site.name }}{% endblock %}
+{% block main_class %}{% endblock %}
+
+{% block content %}
+<div class="mgr-shell" x-data="{ nav: false }" :class="nav && 'mgr-open'" @keydown.escape.window="nav = false">
+  <div class="mgr-backdrop" @click="nav = false"></div>
+
+  {# ---------------- Chap menyu ---------------- #}
+  <aside class="mgr-sidebar" aria-label="{% translate 'Sidebar' %}">
+    <div class="mgr-brand">
+      <a href="{% url 'dashboard:manager_home' %}" class="flex min-w-0 items-center gap-1.5">
+        <img src="{% static 'img/logo.svg' %}" alt="PizzaShop" width="92" height="19">
+        <span class="mgr-badge">Manager</span>
+      </a>
+      <button type="button" class="mgr-iconbtn lg:hidden" @click="nav = false" aria-label="{% translate 'Close' %}">{% pz_icon "x" %}</button>
+    </div>
+
+    {% if branch %}
+      <div class="mgr-branch">{% pz_icon "store" "pz-icon pz-icon--sm" %}<span class="truncate">{{ branch.name }}</span></div>
+    {% endif %}
+
+    <nav class="mgr-nav">
+      {% for item in menu %}
+        <a href="{{ item.url }}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}" class="mgr-link{% if item.active %} is-active{% endif %}"{% if item.active %} aria-current="page"{% endif %}>
+          {% pz_icon item.icon %}<span>{{ item.label }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="mgr-user">
+      <span class="mgr-avatar">{{ user.initials }}</span>
+      <div class="min-w-0">
+        <p class="truncate text-sm font-semibold">{{ user.display_name }}</p>
+        <p class="truncate text-xs text-brand-muted">{{ user.position_display|default:role_label }}</p>
+      </div>
+    </div>
+  </aside>
+
+  {# ---------------- Asosiy qism ---------------- #}
+  <div class="mgr-main">
+    <header class="mgr-topbar">
+      <div class="flex min-w-0 items-center gap-3">
+        <button type="button" class="mgr-iconbtn lg:hidden" @click="nav = true" aria-label="{% translate 'Menu' %}">{% pz_icon "menu" %}</button>
+        <a href="{% url 'dashboard:manager_home' %}" class="mgr-topbrand lg:hidden" aria-label="PizzaShop Manager">
+          <img src="{% static 'img/logo.svg' %}" alt="PizzaShop" width="96" height="20"><span class="mgr-badge hidden min-[420px]:inline">Manager</span>
+        </a>
+        <p class="hidden truncate text-sm font-semibold text-brand-muted lg:block">{% translate "Dashboard" %}{% if branch %} · {{ branch.name }}{% endif %}</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        {% include "partials/theme_toggle.html" %}
+        <form method="post" action="{% url 'accounts:staff_logout' %}" data-clear-cache>{% csrf_token %}
+          <button type="submit" class="mgr-logout">{% pz_icon "logout" "pz-icon pz-icon--sm" %}<span class="hidden sm:inline">{% translate "Log out" %}</span></button>
+        </form>
+      </div>
+    </header>
+
+    <div class="mgr-content">
+      {# Sarlavha #}
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-light">{% now "l, j F Y" %}</p>
+          <h1 class="mt-1 text-[28px] font-extrabold md:text-[32px]">{% blocktranslate with role=role_label %}Welcome, {{ role }}!{% endblocktranslate %} 👋</h1>
+          <p class="text-sm text-brand-muted">{% translate "Today's figures for your branch." %}</p>
+          {% if branches %}<div class="mt-3">{% include "dashboard/_branch_switch.html" %}</div>{% endif %}
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="{% url 'dashboard:orders' %}" class="mgr-btn-ghost">{% pz_icon "board" "pz-icon pz-icon--sm" %}{% translate "Orders board" %}</a>
+          <a href="{% url 'dashboard:kitchen' %}" class="btn-grad h-10 gap-2 !px-5 text-sm">{% pz_icon "chef" "pz-icon pz-icon--sm" %}{% translate "Kitchen screen" %}</a>
+        </div>
+      </div>
+
+      {% if d is None %}
+        <p class="mt-8 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">⚠️ {% translate "You are not assigned to a branch yet — ask the Super Admin." %}</p>
+      {% else %}
+        {# KPI #}
+        <section class="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="mgr-kpi mgr-kpi--hero">
+            <div class="mgr-kpi-top"><span>{% translate "Revenue today" %}</span><span class="mgr-kpi-icon">{% pz_icon "wallet" %}</span></div>
+            <p class="mgr-kpi-value">{{ d.kpi.revenue|num }} <small>so'm</small></p>
+            {% if d.kpi.change is not None %}
+              <p class="mgr-kpi-note">{% if d.kpi.change >= 0 %}▲ +{% else %}▼ {% endif %}{{ d.kpi.change }}% {% translate "vs yesterday" %}</p>
+            {% else %}
+              <p class="mgr-kpi-note">{% translate "Yesterday" %}: {{ d.kpi.yesterday|num }} so'm</p>
+            {% endif %}
+          </article>
+          <article class="mgr-kpi">
+            <div class="mgr-kpi-top"><span>{% translate "Orders today" %}</span><span class="mgr-kpi-icon">{% pz_icon "bag" %}</span></div>
+            <p class="mgr-kpi-value">{{ d.kpi.orders }}</p>
+            <p class="mgr-kpi-note">{% translate "excluding cancelled" %}</p>
+          </article>
+          <article class="mgr-kpi">
+            <div class="mgr-kpi-top"><span>{% translate "Average check" %}</span><span class="mgr-kpi-icon">{% pz_icon "ticket" %}</span></div>
+            <p class="mgr-kpi-value">{{ d.kpi.avg|num }} <small>so'm</small></p>
+            <p class="mgr-kpi-note">{% translate "today" %}</p>
+          </article>
+          <article class="mgr-kpi">
+            <div class="mgr-kpi-top"><span>{% translate "Active orders" %}</span><span class="mgr-kpi-icon">{% pz_icon "clock" %}</span></div>
+            <p class="mgr-kpi-value">{{ d.kpi.active }}</p>
+            <p class="mgr-kpi-note">{% if d.kpi.awaiting %}<a href="{% url 'dashboard:live_map' %}" class="text-amber-300 hover:underline">{% blocktranslate with n=d.kpi.awaiting %}{{ n }} awaiting payment{% endblocktranslate %}</a>{% else %}{% translate "accepted, cooking, ready, on the way" %}{% endif %}</p>
+          </article>
+        </section>
+
+        {# Grafik + top taomlar #}
+        <section class="mt-5 grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <article class="mgr-card">
+            <header class="mgr-card-head">
+              <div><h2>{% translate "Revenue for 14 days" %}</h2><p>{% translate "Orders excluding cancelled, so'm" %}</p></div>
+              <div class="mgr-legend"><span class="mgr-dot"></span>{% translate "Revenue" %}<span class="mgr-dot mgr-dot--line"></span>{% translate "Orders" %}</div>
+            </header>
+            <div class="relative h-[280px]"><canvas id="mgr-chart" role="img" aria-label="{% translate 'Revenue for 14 days' %}" data-l1="{% translate 'Revenue' %}" data-l2="{% translate 'Orders' %}"></canvas></div>
+            {{ d.chart|json_script:"mgr-chart-data" }}
+          </article>
+          <article class="mgr-card">
+            <header class="mgr-card-head"><div><h2>{% translate "Top dishes" %}</h2><p>{% translate "Last 30 days, pcs" %}</p></div></header>
+            {% if d.top %}
+              <ol class="flex flex-col gap-4">
+                {% for p in d.top %}
+                  <li>
+                    <div class="flex items-center gap-3 text-sm"><span class="mgr-rank{% if forloop.first %} is-first{% endif %}">{{ forloop.counter }}</span><span class="min-w-0 flex-1 truncate">{{ p.product_name }}</span><b>{{ p.qty }}</b></div>
+                    <div class="mgr-bar"><span style="width: {{ p.pct }}%"></span></div>
+                  </li>
+                {% endfor %}
+              </ol>
+            {% else %}
+              <p class="py-10 text-center text-sm text-brand-muted">{% translate "No sales yet" %}</p>
+            {% endif %}
+          </article>
+        </section>
+
+        {# So'nggi buyurtmalar #}
+        <section class="mgr-card mt-5 !p-0">
+          <header class="mgr-card-head !mb-0 px-5 py-4">
+            <div><h2>{% translate "Latest orders" %}</h2></div>
+            <a href="{% url 'dashboard:orders' %}" class="text-sm font-semibold text-brand-light hover:underline">{% translate "View all" %} →</a>
+          </header>
+          {% if d.recent %}
+            <div class="overflow-x-auto">
+              <table class="mgr-table">
+                <thead><tr><th>№</th><th>{% translate "Customer" %}</th><th>{% translate "Status" %}</th><th>{% translate "Payment" %}</th><th class="text-right">{% translate "Amount" %}</th><th class="text-right">{% translate "Time" %}</th></tr></thead>
+                <tbody>
+                  {% for o in d.recent %}
+                    <tr>
+                      <td class="font-bold text-brand-light">#{{ o.id }}</td>
+                      <td>{{ o.customer }}</td>
+                      <td><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold {{ o.badge }}">{{ o.status }}</span></td>
+                      <td class="text-brand-muted">{{ o.payment }}</td>
+                      <td class="text-right font-bold">{{ o.total|num }}</td>
+                      <td class="text-right text-brand-muted">{{ o.created|date:"d.m H:i" }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="px-5 pb-8 pt-4 text-center text-sm text-brand-muted">{% translate "No orders yet" %}</p>
+          {% endif %}
+        </section>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if d %}
+<script src="{% static 'js/vendor/chart.umd.js' %}"></script>
+<script nonce="{{ request.csp_nonce }}">
+  (function () {
+    const canvas = document.getElementById("mgr-chart");
+    const dataEl = document.getElementById("mgr-chart-data");
+    if (!canvas || !dataEl || !window.Chart) return;
+    const data = JSON.parse(dataEl.textContent);
+    const fmt = (v) => Number(v).toLocaleString("ru-RU").replace(/,/g, " ");
+    let chart = null;
+    let drawnLight = null;
+    function draw() {
+      const light = document.documentElement.classList.contains("theme-light");
+      if (light === drawnLight) return; // "theme-anim" kabi boshqa klasslar o'zgarganda qayta chizilmaydi
+      drawnLight = light;
+      const muted = light ? "#6b5c52" : "#A3A3A3";
+      const grid = light ? "rgba(31,20,13,0.08)" : "rgba(255,255,255,0.06)";
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 0, 280);
+      grad.addColorStop(0, "rgba(255,93,41,0.95)");
+      grad.addColorStop(1, "rgba(254,156,28,0.5)");
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        data: {
+          labels: data.labels,
+          datasets: [
+            { type: "bar", label: canvas.dataset.l1, data: data.revenue, backgroundColor: grad, borderRadius: 8, borderSkipped: false, maxBarThickness: 28, yAxisID: "y" },
+            { type: "line", label: canvas.dataset.l2, data: data.orders, borderColor: "#FE9C1C", backgroundColor: "#FE9C1C", borderWidth: 2, tension: 0.35, pointRadius: 0, pointHoverRadius: 4, yAxisID: "y1" },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => (c.datasetIndex === 0 ? ` ${fmt(c.raw)} {{ _("so'm")|escapejs }}` : ` ${c.raw} ${c.dataset.label.toLowerCase()}`) } } },
+          scales: {
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: muted, font: { family: "Montserrat", size: 11 } } },
+            y: { grid: { color: grid }, border: { display: false }, ticks: { color: muted, font: { family: "Montserrat", size: 11 }, callback: (n) => (n >= 1e6 ? n / 1e6 + "M" : n >= 1e3 ? n / 1e3 + "k" : n) } },
+            y1: { position: "right", grid: { display: false }, border: { display: false }, ticks: { color: muted, precision: 0, font: { family: "Montserrat", size: 11 } } },
+          },
+        },
+      });
+    }
+    draw();
+    // Light/Dark almashtirilganda grafik ranglari ham yangilanadi
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  })();
+</script>
+{% endif %}
+{% endblock %}

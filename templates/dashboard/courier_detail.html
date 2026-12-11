@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# Bitta kuryerning ish tarixi: kunlar bo'yicha smenalar — qancha ishladi, nechta yetkazdi, qancha pul #}
+{% block title %}{{ courier.display_name }} — {% translate "Work history" %}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <a href="{% url 'dashboard:couriers' %}" class="mt-8 inline-block text-sm text-brand-muted hover:text-brand-light">← {% translate "All couriers" %}</a>
+
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-grad text-lg font-extrabold">{{ courier.initials }}</span>
+      <div>
+        <h1 class="text-[28px] font-extrabold leading-tight">{{ courier.display_name }}</h1>
+        <p class="text-sm text-brand-muted">
+          {{ courier.phone|default:"—" }}{% if branch %} · 📍 {{ branch.name }}{% endif %} ·
+          {% blocktranslate with d=courier.date_joined|date:"d.m.Y" %}Hired {{ d }}{% endblocktranslate %}
+        </p>
+      </div>
+    </div>
+    {% if not courier.is_active %}
+      <span class="rounded-full bg-red-500/15 px-4 py-2 text-sm text-red-200">⛔ {% translate "Blocked" %}</span>
+    {% elif courier.is_online %}
+      <span class="rounded-full bg-emerald-500/15 px-4 py-2 text-sm text-emerald-200">🟢 {% translate "At work" %}</span>
+    {% else %}
+      <span class="rounded-full bg-white/10 px-4 py-2 text-sm text-brand-muted">⚪ {% translate "Offline" %}</span>
+    {% endif %}
+  </div>
+
+  {% if current %}
+    <section class="popup mt-6 border-emerald-400/30 p-5">
+      <p class="font-semibold text-emerald-200">⏱ {% translate "Current shift" %}</p>
+      <p class="mt-1 text-sm text-brand-muted">{% blocktranslate with t=current.started_at|date:"d.m.Y H:i" h=live_time.h m=live_time.m %}Started {{ t }} · working {{ h }} h {{ m }} min{% endblocktranslate %}</p>
+      <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-brand-muted">{% translate "Delivered" %}</p><p class="text-xl font-extrabold">{{ live.delivered_count }}</p></div>
+        <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-brand-muted">💵 {% translate "Cash" %}</p><p class="font-bold">{{ live.cash|floatformat:"0g" }}</p></div>
+        <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-brand-muted">💳 {% translate "Card / Click" %}</p><p class="font-bold">{{ live.card|floatformat:"0g" }}</p></div>
+        <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-brand-muted">{% translate "Courier earned" %}</p><p class="font-bold text-brand-light">{{ live.earned|floatformat:"0g" }}</p></div>
+      </div>
+    </section>
+  {% endif %}
+
+  <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% blocktranslate with n=history_days %}Work days (last {{ n }} days){% endblocktranslate %}</p><p class="text-2xl font-extrabold">{{ period.days }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Time worked" %}</p><p class="text-xl font-bold">{% blocktranslate with h=period.time.h m=period.time.m %}{{ h }} h {{ m }} min{% endblocktranslate %}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Delivered orders" %}</p><p class="text-2xl font-extrabold">{{ period.delivered }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Order total" %}</p><p class="text-xl font-bold">{{ period.revenue|floatformat:"0g" }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Courier earned" %}</p><p class="text-xl font-bold text-brand-light">{{ period.earned|floatformat:"0g" }}</p></div>
+  </div>
+  <p class="mt-2 text-xs text-brand-muted">{% translate "Courier earned = delivery fees + tips from delivered orders." %}</p>
+
+  <section class="popup mt-6 overflow-x-auto p-5">
+    <p class="font-semibold">📅 {% translate "Work history by day" %}</p>
+    {% if days %}
+      <table class="mt-3 w-full min-w-[820px] text-left text-sm">
+        <thead class="text-xs text-brand-muted"><tr>
+          <th class="py-2">{% translate "Date" %}</th><th>{% translate "Shifts" %}</th><th>{% translate "Time worked" %}</th>
+          <th>{% translate "Delivered" %}</th><th>💵 {% translate "Cash" %}</th><th>💳 {% translate "Card / Click" %}</th>
+          <th>{% translate "Order total" %}</th><th>{% translate "Courier earned" %}</th>
+        </tr></thead>
+        <tbody>
+          {% for d in days %}
+            <tr class="border-t border-white/5 align-top">
+              <td class="py-3 font-semibold">{{ d.date|date:"d.m.Y" }}<br><span class="text-xs font-normal text-brand-muted">{{ d.date|date:"l" }}</span></td>
+              <td class="py-3">
+                {% for s in d.shifts %}
+                  <p class="whitespace-nowrap">
+                    {{ s.shift.started_at|time:"H:i" }}–{% if s.shift.ended_at %}{{ s.shift.ended_at|time:"H:i" }}{% else %}<span class="text-emerald-300">{% translate "now" %}</span>{% endif %}
+                    <span class="text-xs text-brand-muted">({% blocktranslate with h=s.time.h m=s.time.m %}{{ h }} h {{ m }} min{% endblocktranslate %}, {{ s.delivered_count }} 📦{% if s.shift.end_reason == "manager" %}, {% translate "stopped by manager" %}{% endif %})</span>
+                  </p>
+                {% endfor %}
+              </td>
+              <td class="py-3 whitespace-nowrap">{% blocktranslate with h=d.time.h m=d.time.m %}{{ h }} h {{ m }} min{% endblocktranslate %}</td>
+              <td class="py-3 font-bold">{{ d.delivered }}</td>
+              <td class="py-3">{{ d.cash|floatformat:"0g" }}</td>
+              <td class="py-3">{{ d.card|floatformat:"0g" }}</td>
+              <td class="py-3">{{ d.revenue|floatformat:"0g" }}</td>
+              <td class="py-3 font-bold text-brand-light">{{ d.earned|floatformat:"0g" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="mt-3 text-sm text-brand-muted">{% translate "No shifts yet. A shift is recorded when the courier presses “Start work” and ends with “Finish work”." %}</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

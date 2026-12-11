@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Top-100 customers" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Top-100 customers" %}</h1>
+  <p class="mt-1 text-sm text-brand-muted">{% translate "By the number of delivered orders, then by amount spent." %}</p>
+
+  <form method="post" class="popup mt-6 p-5">
+    {% csrf_token %}
+    <p class="font-semibold">📣 {% blocktranslate with n=reachable %}Message to the top customers in Telegram ({{ n }} connected){% endblocktranslate %}</p>
+    <p class="text-[11px] text-white/40">{% translate "{name} is replaced with the customer's name." %}</p>
+    <textarea name="message" required maxlength="3500" class="auth-input mt-3 h-28 py-3" placeholder="{% translate 'Dear {name}, thank you for being with us! Today −20% for you with code TOP20 🍕' %}"></textarea>
+    <div class="mt-3 flex flex-wrap items-center gap-3">
+      <button class="btn-grad h-10 !px-6 text-sm" {% if not reachable or not telegram_ready %}disabled{% endif %}>{% translate "Send to all" %}</button>
+      {% if not telegram_ready %}<span class="text-xs text-red-300">{% translate "Telegram bot is not configured (TELEGRAM_BOT_TOKEN)." %}</span>{% endif %}
+    </div>
+    {% if broadcasts %}
+      <ul class="mt-4 flex flex-col gap-1 text-xs text-brand-muted">
+        {% for b in broadcasts %}<li>{{ b.created_at|date:"d.m H:i" }} · {% if b.finished_at %}✅ {{ b.sent }}/{{ b.recipients }}{% if b.failed %} · ⚠ {{ b.failed }}{% endif %}{% else %}⏳{% endif %} · {{ b.message|truncatechars:60 }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </form>
+
+  <div class="popup mt-4 overflow-x-auto p-2">
+    <table class="w-full min-w-[640px] text-left text-sm">
+      <thead class="text-xs text-brand-muted">
+        <tr><th class="p-3">#</th><th class="p-3">{% translate "Customer" %}</th><th class="p-3">{% translate "Phone" %}</th><th class="p-3 text-right">{% translate "Orders" %}</th><th class="p-3 text-right">{% translate "Spent" %}</th><th class="p-3">{% translate "Last order" %}</th><th class="p-3">Telegram</th></tr>
+      </thead>
+      <tbody class="divide-y divide-white/5">
+        {% for u in customers %}
+          <tr>
+            <td class="p-3 text-brand-muted">{{ forloop.counter }}</td>
+            <td class="p-3 font-medium">{{ u.display_name }}</td>
+            <td class="p-3">{% if u.phone %}<a href="tel:{{ u.phone }}" class="text-brand-light">{{ u.phone }}</a>{% else %}—{% endif %}</td>
+            <td class="p-3 text-right">{{ u.delivered_count }}</td>
+            <td class="p-3 text-right">{{ u.spent|floatformat:"0g" }}</td>
+            <td class="p-3 text-xs text-brand-muted">{{ u.last_order|date:"d.m.Y" }}</td>
+            <td class="p-3">{% if u.telegram_id %}✅{% else %}<span class="text-white/30">—</span>{% endif %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="p-6 text-center text-brand-muted">{% translate "No delivered orders yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

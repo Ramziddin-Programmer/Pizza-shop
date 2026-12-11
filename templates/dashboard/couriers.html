@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# Kuryerlar bo'limi: faqat kuryerlar — hozir ishdami, bugungi natija, ish tarixi sahifasiga havola #}
+{% block title %}{% translate "Couriers" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-[32px] font-extrabold">🛵 {% translate "Couriers" %}</h1>
+      <p class="mt-1 text-sm text-brand-muted">
+        {% blocktranslate with n=rows|length %}Couriers: {{ n }}{% endblocktranslate %} ·
+        <span class="text-emerald-300">{% blocktranslate with n=online_count %}{{ n }} at work now{% endblocktranslate %}</span>
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      {% include "dashboard/_branch_switch.html" %}
+      <a href="{% url 'dashboard:live_map' %}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}" class="category-tab !h-10 !px-5 leading-10">🗺 {% translate "Live map" %}</a>
+    </div>
+  </div>
+
+  {% if rows %}
+    <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {% for r in rows %}
+        {% with c=r.courier %}
+        <a href="{% url 'dashboard:courier_detail' c.pk %}" class="popup block p-5 transition hover:-translate-y-0.5 hover:border-brand/40 {% if not c.is_active %}opacity-60{% endif %}">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-grad font-extrabold">{{ c.initials }}</span>
+              <div class="min-w-0">
+                <p class="truncate font-bold">{{ c.display_name }}</p>
+                <p class="truncate text-xs text-brand-muted">{{ c.phone|default:"—" }}{% if branches and r.branch %} · 📍 {{ r.branch.name }}{% endif %}</p>
+              </div>
+            </div>
+            {% if not c.is_active %}
+              <span class="shrink-0 rounded-full bg-red-500/15 px-3 py-1 text-xs text-red-200">⛔ {% translate "Blocked" %}</span>
+            {% elif c.is_online %}
+              <span class="shrink-0 rounded-full bg-emerald-500/15 px-3 py-1 text-xs text-emerald-200">🟢 {% translate "At work" %}</span>
+            {% else %}
+              <span class="shrink-0 rounded-full bg-white/10 px-3 py-1 text-xs text-brand-muted">⚪ {% translate "Offline" %}</span>
+            {% endif %}
+          </div>
+
+          {% if r.shift %}
+            <p class="mt-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs text-emerald-100">
+              ⏱ {% blocktranslate with t=r.shift.started_at|time:"H:i" h=r.shift_time.h m=r.shift_time.m %}Started at {{ t }} · working {{ h }} h {{ m }} min{% endblocktranslate %}
+            </p>
+          {% endif %}
+
+          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-white/5 p-2"><p class="text-[11px] text-brand-muted">{% translate "Delivered today" %}</p><p class="text-lg font-extrabold">{{ r.today.delivered_count }}</p></div>
+            <div class="rounded-xl bg-white/5 p-2"><p class="text-[11px] text-brand-muted">{% translate "Order total" %}</p><p class="text-sm font-bold">{{ r.today.revenue|floatformat:"0g" }}</p></div>
+            <div class="rounded-xl bg-white/5 p-2"><p class="text-[11px] text-brand-muted">{% translate "Courier earned" %}</p><p class="text-sm font-bold text-brand-light">{{ r.today_earned|floatformat:"0g" }}</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between text-xs text-brand-muted">
+            <span>{% blocktranslate with d=c.date_joined|date:"d.m.Y" %}Hired {{ d }}{% endblocktranslate %} · {% blocktranslate with s=r.shifts_count n=r.delivered_total %}{{ s }} shifts, {{ n }} delivered{% endblocktranslate %}</span>
+            <span class="font-semibold text-brand-light">{% translate "Work history" %} →</span>
+          </div>
+        </a>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="popup mt-6 p-8 text-center">
+      <p class="text-5xl">🛵</p>
+      <p class="mt-3 font-semibold">{% translate "No couriers yet" %}</p>
+      <p class="mt-1 text-sm text-brand-muted">{% translate "Hire a courier in the Staff section — they will appear here right away." %}</p>
+      <a href="{% url 'dashboard:staff' %}" class="btn-grad mt-4 inline-flex h-11 items-center px-6">{% translate "Staff" %}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

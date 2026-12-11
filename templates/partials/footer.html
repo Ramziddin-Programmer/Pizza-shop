@@ -1,0 +1,63 @@
+{% load static i18n %}
+<footer class="mt-32 border-t border-white/5 bg-black/20">
+  <div class="container py-16">
+    <div class="flex flex-col gap-12 md:flex-row md:justify-between">
+      <a href="{{ anchor_base }}#home" class="shrink-0"><img src="{% static 'img/logo.svg' %}" alt="{{ site.name }}" width="159" height="33" class="h-8 w-auto"></a>
+
+      <div class="grid grid-cols-2 gap-10 text-sm sm:grid-cols-4 md:gap-20">
+        <div>
+          <a href="{{ anchor_base }}#home" class="font-medium transition hover:text-brand-light">{% translate "Home" %}</a>
+          <ul class="mt-4 space-y-2 text-[13px] text-brand-muted">
+            <li><a href="{{ anchor_base }}#menu" class="hover:text-brand-light">{% translate "To order" %}</a></li>
+            <li><a href="{{ anchor_base }}#about" class="hover:text-brand-light">{% translate "About us" %}</a></li>
+            <li><a href="{{ anchor_base }}#events" class="hover:text-brand-light">{% translate "Events" %}</a></li>
+            <li><a href="{{ anchor_base }}#menu" class="hover:text-brand-light">{% translate "Menu" %}</a></li>
+          </ul>
+        </div>
+        <div>
+          <a href="{{ anchor_base }}#events" class="font-medium transition hover:text-brand-light">{% translate "Events" %}</a>
+          <ul class="mt-4 space-y-2 text-[13px] text-brand-muted">
+            <li><a href="{{ anchor_base }}#events" class="hover:text-brand-light">{% translate "Free coffee with 3 pizzas" %}</a></li>
+            <li><a href="{{ anchor_base }}#events" class="hover:text-brand-light">{% translate "Two pizzas for the price of one" %}</a></li>
+            <li><a href="{{ anchor_base }}#events" class="hover:text-brand-light">{% translate "Kitchen tour" %}</a></li>
+          </ul>
+        </div>
+        <div>
+          <a href="{{ anchor_base }}#menu" class="font-medium transition hover:text-brand-light">{% translate "Menu" %}</a>
+          <ul class="mt-4 space-y-2 text-[13px] text-brand-muted">
+            <li><a href="{{ anchor_base }}#menu" class="hover:text-brand-light">{% translate "Show all" %}</a></li>
+            {% for c in categories|slice:":3" %}
+              <li><a href="{{ anchor_base }}#menu" class="hover:text-brand-light">{{ c.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <a href="{{ anchor_base }}#about" class="font-medium transition hover:text-brand-light">{% translate "About us" %}</a>
+          <ul class="mt-4 space-y-2 text-[13px] text-brand-muted">
+            <li><a href="{{ anchor_base }}#about" class="hover:text-brand-light">{% translate "Our history" %}</a></li>
+            <li><a href="{{ anchor_base }}#about" class="hover:text-brand-light">{% translate "Why choose us?" %}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <a href="tel:{{ site.phone|cut:' ' }}" class="text-brand-light hover:underline">{{ site.phone }}</a>
+        <a href="{% url 'core:offer' %}" class="text-brand-muted hover:text-white">{% translate "Public offer" %}</a>
+        <a href="{% url 'core:privacy' %}" class="text-brand-muted hover:text-white">{% translate "Privacy Policy" %}</a>
+      </div>
+      <div class="flex items-center gap-4 text-brand-light">
+        <a href="{{ anchor_base }}#" aria-label="Instagram" class="transition hover:scale-110 hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        </a>
+        <a href="{{ anchor_base }}#" aria-label="Twitter" class="transition hover:scale-110 hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+        <a href="{{ anchor_base }}#" aria-label="Facebook" class="transition hover:scale-110 hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

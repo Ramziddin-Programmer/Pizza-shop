@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "My account" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-3xl py-10 md:py-14" x-data="reviewForm">
+  {# --- Profil --- #}
+  <div class="popup flex flex-wrap items-center justify-between gap-4 p-6">
+    <div class="flex items-center gap-4">
+      <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-grad text-lg font-extrabold shadow-glow">{{ user.initials }}</span>
+      <div class="min-w-0">
+        <p class="truncate text-lg font-semibold">{{ user.display_name }}</p>
+        <p class="text-sm text-brand-muted">{{ user.phone|default:user.email|default:"" }}</p>
+      </div>
+    </div>
+    <div class="text-right">
+      <p class="text-xs text-brand-muted">{% translate "Cashback balance" %}</p>
+      <p class="text-2xl font-extrabold text-brand-light">{{ user.bonus_balance|floatformat:"0g" }} <span class="text-sm">{% translate "so'm" %}</span></p>
+    </div>
+  </div>
+
+  {# --- Telefon raqamni o'zgartirish: yangi raqamga SMS kod (apps/accounts/phone_views.py) --- #}
+  <div class="popup mt-4 p-5" x-data="phoneChange('{{ user.phone|default:''|escapejs }}', { send: '{% url 'accounts:phone_change_send' %}', verify: '{% url 'accounts:phone_change_verify' %}' })">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="font-semibold">📱 {% translate "Phone number" %}</p>
+        <p class="mt-0.5 text-sm text-brand-muted" x-text="current || gettext('Not set')"></p>
+      </div>
+      <button type="button" x-show="step === 'idle'" @click="start()" class="btn-outline h-10 !px-5 text-sm">{% translate "Change phone number" %}</button>
+    </div>
+    <div x-show="debugCode && step === 'code'" x-cloak class="mt-3 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-sm text-amber-200">
+      <span class="font-mono text-xs font-bold">[TEST]</span> {% translate "Your SMS code:" %} <b class="font-mono tracking-[0.3em]" x-text="debugCode"></b>
+    </div>
+    <form x-show="step !== 'idle'" x-cloak class="mt-4 flex flex-col gap-3" @submit.prevent="step === 'phone' ? send() : verify()" novalidate>
+      <div class="grid gap-2 sm:grid-cols-[1fr_auto]">
+        <input type="tel" inputmode="numeric" x-ref="phone" x-model="phone" @input="phone = maskPhone($event.target.value)" :readonly="step === 'code'"
+               class="auth-input" :class="errors.phone && 'is-invalid'" placeholder="+998 __ ___ __ __" aria-label="{% translate 'New phone number' %}">
+        <input x-show="step === 'code'" x-ref="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" x-model="code"
+               @input="code = $event.target.value.replace(/\D/g, '').slice(0, 4)"
+               class="auth-input text-center font-mono tracking-[0.5em] sm:w-36" :class="errors.code && 'is-invalid'" placeholder="••••" aria-label="{% translate 'Code from SMS' %}">
+      </div>
+      <p x-show="errors.phone || errors.code || errors.form" x-text="errors.phone || errors.code || errors.form" class="auth-error"></p>
+      <div class="flex flex-wrap gap-2">
+        <button class="btn-grad h-10 !px-6 text-sm" :disabled="loading" x-text="step === 'phone' ? gettext('Send code') : gettext('Confirm')"></button>
+        <button type="button" @click="cancel()" class="btn-outline h-10 !px-5 text-sm">{% translate "Cancel" %}</button>
+      </div>
+      <p class="text-xs text-brand-muted">{% translate "Your orders, cashback and Telegram bot stay linked to your profile — only the number changes." %}</p>
+    </form>
+  </div>
+
+  {% if messages %}
+    <div class="mt-4 flex flex-col gap-2">
+      {% for m in messages %}
+        <p class="rounded-2xl border px-4 py-3 text-sm {% if m.level_tag == 'error' %}border-red-400/40 bg-red-500/10 text-red-200{% else %}border-emerald-400/30 bg-emerald-500/10 text-emerald-200{% endif %}">{{ m }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if not user.email or not user.has_usable_password %}
+    {# Telegram Mini App profili: email + parol bog'lash → sayt va bot hisoblari bitta bo'ladi #}
+    <form id="link-email" method="post" action="{% url 'accounts:link_email' %}" class="popup mt-4 flex flex-col gap-3 p-5" autocomplete="off">
+      {% csrf_token %}
+      <p class="font-semibold">📧 {% translate "Link an email to log in on the website" %}</p>
+      <p class="text-xs text-brand-muted">{% translate "Optional. If you already have a website account with this email, enter its password — your Telegram and website accounts (orders, cashback) will be merged." %}</p>
+      <div class="grid gap-2 sm:grid-cols-3">
+        <input type="email" name="email" required maxlength="254" class="auth-input" placeholder="Email" aria-label="Email">
+        <input type="password" name="password" required autocomplete="new-password" class="auth-input" placeholder="{% translate 'Password' %}" aria-label="{% translate 'Password' %}">
+        <input type="password" name="password2" autocomplete="new-password" class="auth-input" placeholder="{% translate 'Repeat password' %}" aria-label="{% translate 'Repeat password' %}">
+      </div>
+      <button class="btn-grad h-10 !px-6 text-sm sm:self-start">{% translate "Link email" %}</button>
+    </form>
+  {% endif %}
+
+  {# --- Do'stingni taklif qil (apps/orders/referral.py) --- #}
+  {% if referral_link and site_settings.referral_bonus %}
+    <div class="popup mt-4 p-5" x-data="{ copied: false, link: '{{ referral_link|escapejs }}' }">
+      <p class="font-semibold">🎁 {% blocktranslate with sum=site_settings.referral_bonus|floatformat:"0g" %}Invite a friend — you both get {{ sum }} so'm{% endblocktranslate %}</p>
+      <p class="mt-1 text-xs text-brand-muted">{% translate "Your friend orders via your link — after their first order is delivered, cashback is credited to both of you." %}</p>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <code class="rounded-xl bg-black/30 px-3 py-2 text-sm text-brand-light" x-text="link"></code>
+        <button type="button" class="btn-outline h-9 !px-4 text-xs" @click="navigator.clipboard.writeText(link); copied = true; setTimeout(() => copied = false, 1500)"
+                x-text="copied ? '✓' : gettext('Copy')"></button>
+        <a class="btn-outline h-9 !px-4 text-xs" target="_blank" rel="noopener"
+           :href="'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(gettext('Order pizza with my link and get a bonus!'))">Telegram</a>
+        <button type="button" x-show="navigator.share" class="btn-outline h-9 !px-4 text-xs" @click="navigator.share({ url: link }).catch(() => {})">{% translate "Share" %}</button>
+      </div>
+      <p class="mt-3 text-xs text-brand-muted">{% blocktranslate with n=referral_count m=referral_rewarded %}Invited: {{ n }} · bonus received for: {{ m }}{% endblocktranslate %}</p>
+    </div>
+  {% endif %}
+
+  {# --- Push-bildirishnomalar: barcha buyurtmalar holati --- #}
+  <template x-if="$store.push.supported">
+    <div class="popup mt-4 flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
+      <p>🔔 {% translate "Get order status notifications on this device" %}</p>
+      <button type="button" class="btn-outline h-9 !px-4 text-xs" :disabled="$store.push.busy || $store.push.isOn('me')" @click="$store.push.enable('me')"
+              x-text="$store.push.isOn('me') ? gettext('Notifications are on') : gettext('Turn on')"></button>
+    </div>
+  </template>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    {# --- Har 5-buyurtmada bepul pitsa --- #}
+    {% if loyalty %}
+      <div class="popup p-5">
+        <p class="font-semibold">🍕 {% blocktranslate with n=loyalty.every %}Every {{ n }}th pizza is free{% endblocktranslate %}</p>
+        <div class="mt-3 flex gap-2">
+          {% with done=loyalty.progress %}
+            {% for slot in "x"|ljust:loyalty.every %}
+              <span class="flex h-9 flex-1 items-center justify-center rounded-xl text-lg {% if forloop.counter <= done %}bg-brand-grad shadow-glow-sm{% else %}bg-white/5{% endif %}">{% if forloop.counter <= done %}🍕{% elif forloop.last %}🎁{% endif %}</span>
+            {% endfor %}
+          {% endwith %}
+        </div>
+        {% if loyalty.available %}
+          <p class="mt-3 text-sm font-semibold text-emerald-300">{% blocktranslate with n=loyalty.available %}Free pizzas available: {{ n }}. Choose one in the cart.{% endblocktranslate %}</p>
+          <button type="button" class="btn-grad mt-3 h-10 !px-5 text-sm" @click="$store.cart.open = true">{% translate "Open the cart" %}</button>
+        {% else %}
+          <p class="mt-3 text-xs text-brand-muted">{% blocktranslate with n=loyalty.left %}Delivered orders left to a free pizza: {{ n }}{% endblocktranslate %}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {# --- Tug'ilgan kun --- #}
+    {% if site_settings.birthday_discount_percent %}
+      <div class="popup p-5">
+        <p class="font-semibold">🎂 {% translate "Birthday discount" %}</p>
+        {% if user.birth_date %}
+          <p class="mt-2 text-sm text-brand-muted">{% translate "Birth date" %}: <b class="text-white">{{ user.birth_date|date:"d.m.Y" }}</b></p>
+          {% if birthday_now %}
+            <p class="mt-2 text-sm font-semibold text-emerald-300">{% blocktranslate with p=site_settings.birthday_discount_percent %}Happy birthday! −{{ p }}% is applied to your orders now.{% endblocktranslate %}</p>
+          {% else %}
+            <p class="mt-2 text-xs text-brand-muted">{% blocktranslate with p=site_settings.birthday_discount_percent d=site_settings.birthday_window_days %}−{{ p }}% on orders within ±{{ d }} days of your birthday.{% endblocktranslate %}</p>
+          {% endif %}
+        {% else %}
+          <p class="mt-2 text-xs text-brand-muted">{% blocktranslate with p=site_settings.birthday_discount_percent %}Add your birth date and get −{{ p }}% on your birthday.{% endblocktranslate %}</p>
+          <form method="post" action="{% url 'accounts:set_birthday' %}" class="mt-3 flex gap-2">
+            {% csrf_token %}
+            <input type="date" name="birth_date" required class="auth-input !h-10 flex-1 [color-scheme:dark]">
+            <button class="btn-grad h-10 !px-4 text-sm">{% translate "Save" %}</button>
+          </form>
+          <p class="mt-1 text-[11px] text-white/40">{% translate "It can be set only once." %}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {# --- Joriy buyurtmalar (jonli) --- #}
+  {% if active_orders %}
+    <h2 class="mt-10 text-xl font-bold">{% translate "Current orders" %}</h2>
+    <div class="mt-3 flex flex-col gap-4">
+      {% for o in active_orders %}
+        <div class="popup p-5">
+          {% include "partials/_order_tracker.html" with order=o tracker_id="trk-"|add:o.public_id.hex %}
+          <a href="{% url 'orders:track' o.public_id %}" class="mt-4 inline-block text-sm text-brand-light">{% translate "Open tracking" %} →</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# --- Buyurtmalar tarixi --- #}
+  <h2 class="mt-10 text-xl font-bold">{% translate "Order history" %}</h2>
+  <div class="mt-3 flex flex-col gap-3">
+    {% for o in orders %}
+      <article class="popup p-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p class="font-semibold">#{{ o.pk }} · {{ o.created_at|date:"d.m.Y H:i" }}</p>
+            <p class="text-xs {% if o.status == 'cancelled' %}text-red-300{% elif o.status == 'delivered' %}text-emerald-300{% else %}text-brand-light{% endif %}">{{ o.get_status_display }}</p>
+          </div>
+          <p class="font-bold">{{ o.total|floatformat:"0g" }} {% translate "so'm" %}</p>
+        </div>
+        <p class="mt-2 text-sm text-brand-muted">
+          {% for i in o.items.all %}{{ i.product_name }} × {{ i.quantity }}{% if i.is_gift %} 🎁{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" class="btn-grad h-9 !px-4 text-xs" @click="$store.reorder.run('{{ o.public_id }}')" :disabled="$store.reorder.busy">🔁 {% translate "Same as last time" %}</button>
+          <a href="{% url 'orders:track' o.public_id %}" class="btn-outline h-9 !px-4 text-xs">{% translate "Details" %}</a>
+          {% for i in o.reviewable %}
+            <button type="button" class="btn-outline h-9 !px-4 text-xs" x-show="!done['{{ o.public_id }}:{{ i.product_id }}']"
+                    @click="show('{{ o.public_id }}', {{ i.product_id }}, '{{ i.product_name|escapejs }}')">⭐ {% blocktranslate with name=i.product_name %}Rate {{ name }}{% endblocktranslate %}</button>
+          {% endfor %}
+        </div>
+      </article>
+    {% empty %}
+      <p class="text-brand-muted">{% translate "You have no orders yet." %} <a href="{% url 'core:home' %}#menu" class="text-brand-light">{% translate "Go to the menu" %}</a></p>
+    {% endfor %}
+  </div>
+
+  {# --- Sevimlilar --- #}
+  <h2 class="mt-10 text-xl font-bold">♥ {% translate "Favorites" %}</h2>
+  {% if favorites %}
+    {{ favorites_data|json_script:"favorites-data" }}
+    <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {% for f in favorites %}
+        <div class="popup flex flex-col items-center p-4 text-center">
+          <img src="{{ f.product.image.url }}" alt="{{ f.product.name }}" width="96" height="96" loading="lazy" class="h-24 w-24 object-contain {% if not f.available %}opacity-50 grayscale{% endif %}">
+          <p class="mt-2 text-sm font-semibold">{{ f.product.name }}</p>
+          <p class="text-xs text-brand-muted">{{ f.price|floatformat:"0g" }} {% translate "so'm" %}</p>
+          {% if f.available %}
+            <button type="button" class="btn-grad mt-3 h-8 w-full text-xs"
+                    @click="$store.cart.addMany([JSON.parse(document.getElementById('favorites-data').textContent)[{{ forloop.counter0 }}]])">{% translate "Add to cart" %}</button>
+          {% else %}
+            <span class="mt-3 text-xs text-brand-muted">{% translate "Not available" %}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-3 text-sm text-brand-muted">{% translate "Tap ♥ on a pizza card to save it here." %}</p>
+  {% endif %}
+
+  <button type="button" @click="$store.auth.logout()" class="btn-outline mt-12 h-11 !px-8 text-sm">{% translate "Log out" %}</button>
+
+  {# --- Profilni o'chirish (apps/accounts/deletion.py) --- #}
+  <details class="popup mt-10 p-5 text-sm">
+    <summary class="cursor-pointer font-semibold text-red-300">🗑 {% translate "Delete my account" %}</summary>
+    <p class="mt-3 text-brand-muted">{% translate "Your name, phone, saved addresses, favorites, reviews and cashback balance will be deleted permanently. Your past orders remain in our accounting without your name, phone or address. This cannot be undone." %}</p>
+    {% if user.bonus_balance %}<p class="mt-2 font-semibold text-amber-300">{% blocktranslate with sum=user.bonus_balance|floatformat:"0g" %}Your cashback balance of {{ sum }} so'm will be lost.{% endblocktranslate %}</p>{% endif %}
+    {% if active_orders %}
+      <p class="mt-3 text-amber-200">{% translate "You have an active order. You can delete your account after it is delivered or cancelled." %}</p>
+    {% else %}
+      <form method="post" action="{% url 'accounts:delete_account' %}" class="mt-4"
+            @submit="if (!confirm(gettext('Delete your account permanently?'))) $event.preventDefault()">
+        {% csrf_token %}
+        <label class="flex items-start gap-2"><input type="checkbox" name="confirm" value="yes" required class="mt-1"> <span>{% translate "I understand that my account will be deleted permanently." %}</span></label>
+        <button class="mt-4 h-10 rounded-full border border-red-400/50 px-6 text-sm font-semibold text-red-300 transition hover:bg-red-500/15">{% translate "Delete my account" %}</button>
+      </form>
+    {% endif %}
+  </details>
+
+  {# --- Sharh oynasi --- #}
+  <div x-cloak x-show="open" class="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6" @keydown.escape.window="open = false">
+    <div class="absolute inset-0 bg-black/80" @click="open = false"></div>
+    <form class="popup relative w-full max-w-md p-6" @submit.prevent="submit()">
+      <p class="text-lg font-bold" x-text="productName"></p>
+      <div class="mt-4 flex gap-1 text-3xl" @mouseleave="hover = 0" role="radiogroup" aria-label="{% translate 'Rating' %}">
+        <template x-for="n in 5" :key="n">
+          <button type="button" class="transition" @mouseenter="hover = n" @click="rating = n; errors.rating = ''"
+                  :class="(hover || rating) >= n ? 'text-amber-400 scale-110' : 'text-white/20'" :aria-label="n">★</button>
+        </template>
+      </div>
+      <p x-show="errors.rating" class="auth-error" x-text="errors.rating"></p>
+      <textarea x-model="text" maxlength="1000" class="auth-input mt-4 h-28 py-3" placeholder="{% translate 'What did you like? (optional)' %}"></textarea>
+      <label class="btn-outline mt-3 h-10 w-full cursor-pointer text-sm">
+        📷 <span x-text="file ? file.name : gettext('Add a photo (optional)')"></span>
+        <input type="file" accept="image/*" class="hidden" @change="pick($event)">
+      </label>
+      <img x-show="preview" :src="preview" alt="" class="mt-3 max-h-40 rounded-2xl object-cover">
+      <p x-show="errors.photo" class="auth-error" x-text="errors.photo"></p>
+      <p x-show="errors.form" class="auth-error" x-text="errors.form"></p>
+      <div class="mt-5 flex gap-2">
+        <button type="button" class="btn-outline h-11 flex-1 text-sm" @click="open = false">{% translate "Cancel" %}</button>
+        <button class="btn-grad h-11 flex-1 text-sm" :disabled="loading">{% translate "Send review" %}</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% load i18n %}{# Super Admin: filial tanlash (?branch=). Menejer / xodim: faqat o'z filiali nomi. #}
+{% if branches %}
+  <form method="get" class="flex items-center gap-2 text-sm">
+    <label for="branch-switch" class="text-brand-muted">📍 {% translate "Branch" %}:</label>
+    <select id="branch-switch" name="branch" class="auth-input !h-10 !w-auto min-w-[200px]" data-autosubmit>
+      <option value="">{% if all_label %}{{ all_label }}{% else %}{% translate "All branches" %}{% endif %}</option>
+      {% for b in branches %}<option value="{{ b.pk }}" {% if branch and branch.pk == b.pk %}selected{% endif %}>{{ b.name }}{% if not b.is_active %} ({% translate "inactive" %}){% endif %}</option>{% endfor %}
+    </select>
+  </form>
+{% elif branch %}
+  <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm">📍 <b>{{ branch.name }}</b> <span class="text-brand-muted">· {{ branch.address }}</span></p>
+{% elif user.role != "super_admin" %}
+  <p class="rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">⚠️ {% translate "You are not assigned to a branch yet — ask the Super Admin." %}</p>
+{% endif %}

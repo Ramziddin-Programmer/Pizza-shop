@@ -1,0 +1,101 @@
+{% load i18n %}{# Jonli progress-bar (Yandex Eats uslubida). Parametr: order (o.tracker — customer.order_status_payload) #}
+{{ order.tracker|json_script:tracker_id }}
+<div x-data="orderTracker(JSON.parse(document.getElementById('{{ tracker_id }}').textContent))" class="tracker">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="text-xs text-brand-muted" x-text="'#' + o.id + (o.scheduledAt ? ' · ⏰ ' + o.scheduledAt : '')"></p>
+      <p class="mt-1 text-xl font-extrabold" :class="o.cancelled && 'text-red-300'" x-text="o.statusLabel"></p>
+      <p class="mt-1 text-sm text-brand-muted">
+        <span x-show="o.status === 'accepted'">{% translate "The restaurant has your order" %}</span>
+        <span x-show="o.status === 'cooking'">{% translate "Our chefs are cooking your pizza" %}</span>
+        <span x-show="o.status === 'on_the_way' && o.deliveryType === 'delivery'" x-text="o.courier ? interpolate(gettext('Courier %s is on the way'), [o.courier]) : gettext('The courier is on the way')"></span>
+        <span x-show="o.status === 'ready' && o.deliveryType !== 'delivery'">{% translate "Ready — you can pick it up" %}</span>
+        <span x-show="o.status === 'ready' && o.deliveryType === 'delivery'">{% translate "Packed and waiting for the courier" %}</span>
+        <span x-show="o.status === 'delivered'" x-text="o.bonusEarned ? interpolate(gettext('Enjoy your meal! +%s so\'m cashback'), [formatSum(o.bonusEarned)]) : gettext('Enjoy your meal!')"></span>
+        <span x-show="o.pendingPayment">{% translate "Waiting for payment" %}</span>
+        <span x-show="o.cancelled">{% translate "The order was cancelled. Contact us if you have questions." %}</span>
+      </p>
+    </div>
+    <span x-show="o.active && !o.pendingPayment" class="tracker-live"><span></span>{% translate "Live" %}</span>
+  </div>
+
+  {# PWA push: holat o'zgarsa telefonga xabar (sahifa yopiq bo'lsa ham) #}
+  <template x-if="o.active && o.isOwner && $store.push.supported">
+    <button type="button" class="mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition"
+            :class="$store.push.isOn(o.publicId) ? 'border-emerald-400/40 text-emerald-300' : 'border-white/15 text-brand-light hover:border-brand/60'"
+            :disabled="$store.push.busy || $store.push.isOn(o.publicId)" @click="$store.push.enable(o.publicId)"
+            x-text="$store.push.isOn(o.publicId) ? '🔔 ' + gettext('Notifications are on') : '🔔 ' + gettext('Notify me about the status')"></button>
+  </template>
+
+  <div x-show="!o.cancelled && !o.pendingPayment" class="relative mt-6 px-4">
+    <div class="tracker-line"><div class="tracker-fill" :style="`width: ${percent}%`"></div></div>
+    <span x-show="o.status === 'on_the_way' && o.deliveryType === 'delivery'" class="tracker-scooter" :style="`left: calc(${percent}% - 4px)`">🛵</span>
+    <ol class="relative flex justify-between">
+      <template x-for="(s, i) in o.steps" :key="s.status">
+        <li class="flex w-0 flex-col items-center">
+          <span class="tracker-dot" :class="{ 'is-done': i < o.step - 1, 'is-current': i === o.step - 1 }" x-text="i <= o.step - 1 ? s.icon : (i + 1)"></span>
+          <span class="mt-2 w-16 text-center sm:w-20 text-[11px] leading-tight" :class="i <= o.step - 1 ? 'text-white' : 'text-white/40'" x-text="s.label"></span>
+          <span class="text-[10px] text-brand-muted" x-text="s.time || ''"></span>
+        </li>
+      </template>
+    </ol>
+  </div>
+
+  {# ---------- Mijozning o'zi bekor qilishi: oshxona boshlamaguncha ---------- #}
+  <div x-show="o.canCancel" x-cloak class="mt-6 border-t border-white/10 pt-4">
+    <button type="button" x-show="!cancelOpen" class="text-sm text-red-300 hover:text-red-200 hover:underline" @click="cancelOpen = true">
+      {% translate "Cancel the order" %}
+    </button>
+    <div x-show="cancelOpen" class="flex flex-col gap-3 text-sm">
+      <p class="font-semibold">{% translate "Why do you want to cancel?" %}</p>
+      <div class="flex flex-wrap gap-2">
+        <template x-for="r in cancelReasons" :key="r">
+          <button type="button" class="rounded-full border px-3 py-1.5 text-xs transition"
+                  :class="cancelReason === r ? 'border-brand bg-brand/20 text-white' : 'border-white/15 text-brand-muted hover:border-white/40'"
+                  @click="cancelReason = r" x-text="r"></button>
+        </template>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" class="h-10 flex-1 rounded-full bg-red-500/80 font-semibold text-white transition hover:bg-red-500 disabled:opacity-50"
+                :disabled="busy" @click="cancel()">{% translate "Yes, cancel" %}</button>
+        <button type="button" class="btn-outline h-10 flex-1 text-sm" @click="cancelOpen = false">{% translate "Keep the order" %}</button>
+      </div>
+    </div>
+  </div>
+
+  {# ---------- Baholash: yetkazilgan buyurtma (bir marta) ---------- #}
+  <div x-show="o.canRate" x-cloak class="mt-6 border-t border-white/10 pt-4 text-sm">
+    <p class="font-semibold">{% translate "How was your order?" %}</p>
+    <div class="mt-2 flex gap-1" role="radiogroup" aria-label="{% translate 'Order rating' %}">
+      <template x-for="n in 5" :key="n">
+        <button type="button" class="text-3xl leading-none transition hover:scale-110" :class="n <= rate.rating ? 'text-amber-400' : 'text-white/20'"
+                @click="rate.rating = n" :aria-label="n" :aria-checked="rate.rating === n" role="radio">★</button>
+      </template>
+    </div>
+    <template x-if="o.hasCourier">
+      <div class="mt-3">
+        <p class="text-xs text-brand-muted">{% translate "Courier" %}</p>
+        <div class="mt-1 flex gap-1" role="radiogroup" aria-label="{% translate 'Courier rating' %}">
+          <template x-for="n in 5" :key="n">
+            <button type="button" class="text-2xl leading-none transition hover:scale-110" :class="n <= rate.courier ? 'text-amber-400' : 'text-white/20'"
+                    @click="rate.courier = n" :aria-label="n" :aria-checked="rate.courier === n" role="radio">★</button>
+          </template>
+        </div>
+      </div>
+    </template>
+    <div x-show="rate.rating" class="mt-3 flex flex-col gap-3">
+      <div class="flex flex-wrap gap-2">
+        <template x-for="tag in rateTags" :key="tag.key">
+          <button type="button" x-show="tag.good === (rate.rating >= 4) && (o.hasCourier || !tag.courier)"
+                  class="rounded-full border px-3 py-1.5 text-xs transition"
+                  :class="rate.tags.includes(tag.key) ? 'border-brand bg-brand/20 text-white' : 'border-white/15 text-brand-muted hover:border-white/40'"
+                  @click="toggleTag(tag.key)" x-text="tag.label"></button>
+        </template>
+      </div>
+      <textarea class="auth-input !h-20 resize-none py-3 text-sm" maxlength="1000" x-model="rate.comment" placeholder="{% translate 'Comment (optional)' %}"></textarea>
+      <button type="button" class="btn-grad h-10 text-sm" :disabled="busy" @click="submitRating()">{% translate "Send feedback" %}</button>
+    </div>
+  </div>
+  <p x-show="o.rated" x-cloak class="mt-4 text-sm text-brand-muted"
+     x-text="interpolate(gettext('Thank you for your feedback! Your rating: %s'), ['★'.repeat(o.rated || 0)])"></p>
+</div>

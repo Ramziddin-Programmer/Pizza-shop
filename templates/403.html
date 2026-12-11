@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "No access" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-[480px] py-16 text-center md:py-24">
+  <p class="text-[72px] font-extrabold leading-none text-brand-light">403</p>
+  <h1 class="mt-4 text-[28px] font-extrabold">{% translate "No access" %}</h1>
+  <p class="mt-3 text-sm text-brand-muted">{% translate "This page is not available for your role. If you think this is a mistake, contact the administrator." %}</p>
+  <a href="{% url 'core:home' %}" class="btn-grad mt-8 h-12">{% translate "Back to the site" %}</a>
+</section>
+{% endblock %}

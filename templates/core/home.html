@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% load static i18n pizza_tags %}
+
+{% block content %}
+
+{# =============================== HERO =============================== #}
+<section id="home" class="relative pt-14 md:pt-20">
+  <div class="grid items-center gap-14 lg:grid-cols-[1fr_430px] lg:gap-10">
+    <div class="relative" x-data="videoPlayer" @keydown.window="onKey($event)">
+      <h1 class="text-[42px] font-extrabold leading-[1.1] sm:text-[56px] lg:text-[65px]">
+        <span class="relative inline-block">
+          {% translate "The Fastest" context "hero line 1" %}
+          <img src="{% static 'img/arrow.svg' %}" alt="" aria-hidden="true" width="104" height="36"
+               class="absolute -right-[120px] top-2 hidden w-[100px] sm:block">
+        </span><br>
+        {% translate "Pizza" context "hero word 2" %}
+        <svg class="neon-bolt inline-block h-[0.85em] w-[0.6em] -translate-y-1 rotate-12" viewBox="0 0 24 34" aria-hidden="true">
+          <defs><linearGradient id="bolt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FE9C1C"/><stop offset="1" stop-color="#FF5D29"/></linearGradient></defs>
+          <path d="M15 0 1 19h9l-3 15 16-21h-9.5L17 0z" fill="url(#bolt)"/>
+        </svg>
+        {% translate "Delivery" context "hero word 3" %}
+      </h1>
+
+      <p class="mt-6 max-w-[340px] text-sm leading-relaxed text-brand-muted">
+        {% translate "We will deliver juicy pizza for your family in 30 minutes. If the courier is late," %}
+        <span class="text-white">{% translate "the pizza is free!" %}</span>
+      </p>
+
+      <p class="mt-7 text-sm text-brand-muted">{% translate "Cooking process:" %}</p>
+      {# Video preview — bosilganda modal ochiladi #}
+      <button type="button" @click="show()" class="group relative mt-3 block h-[175px] w-[255px] overflow-hidden rounded-[22px] shadow-glow"
+              aria-label="{% translate 'Watch cooking process video' %}" {% if not site.cooking_video %}disabled{% endif %}>
+        <img src="{% if site.cooking_video_poster %}{{ site.cooking_video_poster.url }}{% else %}{% static 'img/video-poster.webp' %}{% endif %}"
+             alt="" class="h-full w-full object-cover transition duration-700 group-hover:scale-110">
+        <span class="absolute inset-0 flex items-center justify-center bg-black/35 transition group-hover:bg-black/20">
+          <span class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-brand bg-black/30 backdrop-blur-sm transition duration-300 group-hover:scale-110">
+            <svg class="ml-1 h-6 w-6 text-brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>
+          </span>
+        </span>
+      </button>
+
+      {# To order | Pizza-Menu #}
+      <div x-data="{ sel: 'order' }" class="relative mt-10 inline-flex h-12 w-[300px] rounded-full border border-brand p-0 sm:w-[325px]">
+        <span class="absolute inset-y-0 left-0 w-1/2 rounded-full bg-brand-grad shadow-glow-sm transition-transform duration-500"
+              :class="sel === 'menu' && 'translate-x-full'"></span>
+        <a href="#menu" @mouseenter="sel = 'order'" class="relative z-10 flex flex-1 items-center justify-center text-sm font-medium transition-colors"
+           :class="sel === 'order' ? 'text-white' : 'text-brand-light'">{% translate "To order" %}</a>
+        <a href="#menu" @mouseenter="sel = 'menu'" @mouseleave="sel = 'order'" class="relative z-10 flex flex-1 items-center justify-center text-sm font-medium transition-colors"
+           :class="sel === 'menu' ? 'text-white' : 'text-brand-light'">{% translate "Pizza menu" %}</a>
+      </div>
+
+      <img src="{% static 'img/arrow-curve.svg' %}" alt="" aria-hidden="true" width="147" height="146"
+           class="absolute -bottom-[170px] left-[300px] hidden w-[110px] lg:block">
+
+      {# ---------- Video modal: seek, ±10s, mute, fullscreen ---------- #}
+      <template x-teleport="body">
+        <div x-cloak x-show="open" x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+             @click.self="hide()" role="dialog" aria-modal="true" aria-label="{% translate 'Cooking process video' %}">
+          <div x-ref="frame" class="media-dark group/player relative w-full max-w-4xl overflow-hidden rounded-3xl bg-black shadow-glow [&:fullscreen]:max-w-none [&:fullscreen]:rounded-none">
+            <video x-ref="video" class="max-h-[80vh] w-full bg-black [:fullscreen_&]:h-screen [:fullscreen_&]:max-h-none"
+                   {% if site.cooking_video %}src="{{ site.cooking_video.url }}"{% endif %}
+                   poster="{% static 'img/video-poster.webp' %}" preload="none" playsinline
+                   @click="toggle()" @timeupdate="current = $el.currentTime" @loadedmetadata="duration = $el.duration"
+                   @play="playing = true" @pause="playing = false" @ended="playing = false"></video>
+
+            <button type="button" @click="hide()" class="icon-btn absolute right-4 top-4 h-10 w-10" aria-label="{% translate 'Close video' %}">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+
+            <div class="absolute inset-x-0 bottom-0 flex flex-col gap-3 bg-gradient-to-t from-black/90 to-transparent px-5 pb-4 pt-10 transition-opacity duration-300"
+                 :class="playing ? 'opacity-0 group-hover/player:opacity-100 focus-within:opacity-100' : 'opacity-100'">
+              <input type="range" class="range" min="0" :max="duration || 0" step="0.1" :value="current"
+                     @input="seek($event.target.value)" aria-label="{% translate 'Seek' %}"
+                     :style="`background: linear-gradient(to right, #FF5D29 ${progress}%, rgba(255,255,255,.2) ${progress}%)`">
+              <div class="flex items-center gap-4 text-sm">
+                <button type="button" @click="toggle()" class="text-white hover:text-brand-light" :aria-label="playing ? '{{ _("Pause")|escapejs }}' : '{{ _("Play")|escapejs }}'">
+                  <svg x-show="!playing" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>
+                  <svg x-show="playing" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                </button>
+                <button type="button" @click="skip(-10)" class="text-xs font-semibold hover:text-brand-light" aria-label="{% translate 'Back 10 seconds' %}">−10s</button>
+                <button type="button" @click="skip(10)" class="text-xs font-semibold hover:text-brand-light" aria-label="{% translate 'Forward 10 seconds' %}">+10s</button>
+                <span class="tabular-nums text-brand-muted"><span x-text="time(current)"></span> / <span x-text="time(duration)"></span></span>
+                <span class="flex-1"></span>
+                {# Tezlik: 1x → 1.5x → 2x #}
+                <div class="flex overflow-hidden rounded-full border border-white/20 text-xs" role="group" aria-label="{% translate 'Playback speed' %}">
+                  <template x-for="r in [1, 1.5, 2]" :key="r">
+                    <button type="button" class="px-2.5 py-1 font-semibold transition" :class="rate === r ? 'bg-brand-grad text-white' : 'hover:text-brand-light'"
+                            @click="setRate(r)" :aria-pressed="rate === r" x-text="r + 'x'"></button>
+                  </template>
+                </div>
+                <button type="button" @click="toggleMute()" class="hover:text-brand-light" :aria-label="muted ? '{{ _("Unmute")|escapejs }}' : '{{ _("Mute")|escapejs }}'">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 5 6 9H2v6h4l5 4z"/>
+                    <path x-show="!muted" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+                    <path x-show="muted" d="m23 9-6 6M17 9l6 6"/>
+                  </svg>
+                </button>
+                <input type="range" class="range hidden w-20 sm:block" min="0" max="1" step="0.05" :value="muted ? 0 : volume"
+                       @input="setVolume($event.target.value)" aria-label="{% translate 'Volume' %}"
+                       :style="`background: linear-gradient(to right, #FF5D29 ${(muted ? 0 : volume) * 100}%, rgba(255,255,255,.2) ${(muted ? 0 : volume) * 100}%)`">
+                <button type="button" x-show="pipSupported" @click="pip()" class="hover:text-brand-light" aria-label="{% translate 'Picture in picture' %}">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg>
+                </button>
+                <button type="button" @click="fullscreen()" class="hover:text-brand-light" aria-label="{% translate 'Fullscreen' %}">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    {# O'ng tomon: katta pitsa kartasi + mikro-animatsiyali dekoratsiyalar #}
+    <div class="relative mx-auto w-[280px] sm:w-[360px] lg:mx-0 lg:w-[430px]">
+      <img src="{% static 'img/hero-pizza.webp' %}" alt="{% translate 'Pepperoni pizza with sauces' %}" width="522" height="750" fetchpriority="high"
+           class="w-full drop-shadow-[0_0_45px_rgba(255,93,41,0.45)]">
+      <img src="{% static 'img/decor/slice.webp' %}" alt="" aria-hidden="true" width="287" height="304"
+           class="decor -right-10 -top-12 w-[120px] animate-float [--r:-8deg] sm:-right-16 sm:w-[160px]">
+      <img src="{% static 'img/decor/fries.webp' %}" alt="" aria-hidden="true" width="299" height="309"
+           class="decor -left-14 bottom-4 w-[130px] animate-float-slow [--r:-6deg] sm:-left-24 sm:w-[175px]">
+    </div>
+  </div>
+</section>
+
+{# =============================== MENU =============================== #}
+<section id="menu" class="pt-28 md:pt-40" x-data="menuFilter(4)">
+  <h2 class="section-title text-center">{% translate "Menu" %}</h2>
+
+  {# ✨ AI tavsiya — mijozning buyurtmalar tarixi bo'yicha (apps/catalog/recommend.py) #}
+  {{ ai_recommendation|json_script:"ai-recommendation" }}
+  <div class="mx-auto mt-8 max-w-3xl">{% include "partials/ai_recommendation.html" with compact=False data_id="ai-recommendation" %}</div>
+
+  {# Qidiruv: nomi, tarkibi va kombo ichidagi taomlar bo'yicha (brauzerda, darhol) #}
+  <div class="relative mx-auto mt-10 max-w-md">
+    <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-brand-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" class="auth-input !h-12 !rounded-full !pl-12 text-sm" x-model.debounce.150ms="query"
+           @keydown.escape="query = ''" placeholder="{% translate 'Search: pepperoni, cheese, mushrooms…' %}" aria-label="{% translate 'Search the menu' %}">
+  </div>
+
+  <div class="-mx-5 mt-6 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
+    <div class="flex min-w-max justify-between gap-2 md:min-w-0" role="tablist" aria-label="{% translate 'Categories' %}">
+      <button type="button" role="tab" class="category-tab" :class="active === 'all' && 'is-active'" :aria-selected="active === 'all'" @click="select('all')">{% translate "Show all" %}</button>
+      {% for c in categories %}
+        <button type="button" role="tab" class="category-tab" :class="active === '{{ c.slug }}' && 'is-active'"
+                :aria-selected="active === '{{ c.slug }}'" @click="select('{{ c.slug }}')">{{ c.name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    {% for p in products %}
+      {% if forloop.counter > 4 %}
+        {% include "partials/pizza_card.html" with p=p in_menu=True hidden_initially=True %}
+      {% else %}
+        {% include "partials/pizza_card.html" with p=p in_menu=True %}
+      {% endif %}
+    {% endfor %}
+  </div>
+  <p x-cloak x-show="filteredIds.length === 0" class="mt-10 text-center text-brand-muted"
+     x-text="query.trim() ? interpolate(gettext('Nothing found for “%s”'), [query.trim()]) : gettext('No dishes in this category yet.')"></p>
+  <div x-cloak x-show="hasMore" class="mt-10 text-center">
+    <button type="button" class="btn-outline h-11" @click="expanded = !expanded" x-text="expanded ? '{{ _("Show less")|escapejs }}' : '{{ _("Show more")|escapejs }}'"></button>
+  </div>
+
+  {% if popular %}
+  <div class="flame-banner media-dark relative mt-24 flex h-[180px] items-center justify-center overflow-hidden rounded-[30px] md:h-[270px]">
+    <img src="{% static 'img/banner-popular.webp' %}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+    <div class="absolute inset-0 bg-black/55"></div>
+    <h2 class="relative z-10 px-4 text-center text-[28px] font-extrabold uppercase tracking-wide drop-shadow-[0_0_24px_rgba(255,93,41,0.8)] md:text-[48px]">🔥 {% translate "Most popular pizza" %} 🔥</h2>
+  </div>
+
+  <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    {% for p in popular|slice:":4" %}
+      {% include "partials/pizza_card.html" with p=p in_menu=False %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+{# =============================== EVENTS =============================== #}
+<section id="events" class="relative pt-28 md:pt-36" x-data="eventModal('{% url 'core:event_request' %}')" @keydown.escape.window="close()">
+  <img src="{% static 'img/decor/bacon.webp' %}" alt="" aria-hidden="true" width="256" height="256"
+       class="decor -left-16 top-[330px] hidden w-[110px] animate-wiggle [--r:-15deg] xl:block">
+  <img src="{% static 'img/decor/egg.webp' %}" alt="" aria-hidden="true" width="256" height="256"
+       class="decor -left-24 top-[400px] hidden w-[110px] animate-float xl:block">
+  <img src="{% static 'img/decor/burrito.webp' %}" alt="" aria-hidden="true" width="256" height="256"
+       class="decor -right-20 top-[440px] hidden w-[130px] animate-float-slow [--r:12deg] xl:block">
+  <img src="{% static 'img/decor/coffee.webp' %}" alt="" aria-hidden="true" width="256" height="256"
+       class="decor -left-20 bottom-0 z-10 hidden w-[120px] animate-float [--r:-10deg] xl:block">
+
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {% for e in events|slice:":2" %}{% include "partials/event_card.html" %}{% endfor %}
+    <div class="order-first md:col-span-2 lg:order-none lg:col-span-1 lg:text-right">
+      <h2 class="section-title">{% translate "Events" %}</h2>
+      <p class="mt-4 max-w-[400px] text-sm leading-relaxed text-brand-muted lg:ml-auto">
+        {% translate "There are regular events in our pizzeria that let you eat delicious food for a lower price!" %}
+      </p>
+    </div>
+  </div>
+  <div class="mt-6 grid gap-6 md:grid-cols-2">
+    {% for e in events|slice:"2:4" %}{% include "partials/event_card.html" %}{% endfor %}
+  </div>
+  <div class="mt-6 grid gap-6 md:grid-cols-3">
+    {% for e in events|slice:"4:7" %}{% include "partials/event_card.html" %}{% endfor %}
+  </div>
+
+  {# "More" modal #}
+  <template x-teleport="body">
+    <div x-cloak x-show="ev" x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4"
+         @click.self="close()" role="dialog" aria-modal="true">
+      <div class="popup relative max-h-[92vh] w-full max-w-lg overflow-y-auto" x-show="ev" x-transition.scale.95>
+        <img :src="ev?.image" :alt="ev?.title" class="h-52 w-full object-cover">
+        <div class="p-7">
+          <h3 class="text-2xl font-semibold uppercase" x-text="ev?.title"></h3>
+          <p class="mt-3 whitespace-pre-line leading-relaxed text-brand-muted" x-text="ev?.text"></p>
+
+          {# Ariza formasi → bazaga va Telegram admin guruhiga #}
+          <template x-if="ev && ev.form === '1' && !sent">
+            <form class="mt-6 flex flex-col gap-3" @submit.prevent="submit()">
+              <p class="text-sm font-semibold">{% translate "Leave a request — we will call you back" %}</p>
+              <input type="text" class="auth-input !h-11 text-sm" maxlength="100" x-model="f.name" placeholder="{% translate 'Your name' %}" autocomplete="name">
+              <p x-show="errors.name" class="auth-error !mt-0" x-text="errors.name"></p>
+              <input type="tel" class="auth-input !h-11 text-sm" maxlength="20" x-model="f.phone" placeholder="+998 90 123 45 67" autocomplete="tel">
+              <p x-show="errors.phone" class="auth-error !mt-0" x-text="errors.phone"></p>
+              <div class="grid grid-cols-[110px_1fr] gap-3">
+                <input type="number" min="1" max="50" class="auth-input !h-11 text-sm" x-model.number="f.people" aria-label="{% translate 'People' %}" title="{% translate 'People' %}">
+                <input type="text" class="auth-input !h-11 text-sm" maxlength="300" x-model="f.comment" placeholder="{% translate 'Comment (optional)' %}">
+              </div>
+              <p x-show="errors.form" class="auth-error !mt-0" x-text="errors.form"></p>
+              <button class="btn-grad h-11" :disabled="loading">{% translate "Send request" %}</button>
+            </form>
+          </template>
+          <p x-show="sent" class="mt-6 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">✅ {% translate "Thank you! We received your request and will contact you soon." %}</p>
+          <a href="#menu" @click="close()" class="btn-outline mt-4 h-11 w-full">{% translate "Go to menu" %}</a>
+        </div>
+        <button type="button" @click="close()" class="icon-btn absolute right-4 top-4 h-10 w-10" aria-label="{% translate 'Close' %}">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </template>
+</section>
+
+{# =============================== ABOUT US =============================== #}
+<section id="about" class="relative pt-28 md:pt-40">
+  <div class="grid items-center gap-16 lg:grid-cols-[1fr_500px]">
+    <div>
+      <h2 class="section-title">{% translate "About us" %}</h2>
+      <p class="mt-6 max-w-[440px] text-sm leading-relaxed text-brand-muted">
+        {% translate "In just a couple of years, we have opened 6 outlets in different cities: Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the future we plan to develop the network in other major cities of Russia." %}
+      </p>
+      <div class="mt-10 flex items-center">
+        {% for p in products|slice:":5" %}
+          <img src="{{ p.image.url }}" alt="" aria-hidden="true" width="150" height="150" loading="lazy"
+               class="h-[70px] w-[70px] object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)] transition duration-300 hover:-translate-y-2 sm:h-[120px] sm:w-[120px] {% if not forloop.first %}-ml-5 sm:-ml-9{% endif %}"
+               style="z-index: {{ forloop.revcounter }}">
+        {% endfor %}
+        <img src="{% static 'img/arrow.svg' %}" alt="" aria-hidden="true" width="104" height="36" class="ml-6 hidden w-[80px] sm:block">
+      </div>
+      <p class="mt-10 max-w-[440px] text-sm leading-relaxed text-brand-muted">
+        {% translate "The kitchen of each outlet is at least 400–500 square meters, with hundreds of employees working smoothly to receive, prepare, pack and deliver customer orders on time." %}
+      </p>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[500px]">
+      <img src="{% static 'img/about-pizza.webp' %}" alt="{% translate 'Our signature pizza' %}" width="706" height="727" loading="lazy"
+           class="aspect-[5/6] w-full rounded-[30px] object-cover shadow-card">
+      <img src="{% static 'img/decor/slice.webp' %}" alt="" aria-hidden="true" width="287" height="304"
+           class="decor -right-6 -top-14 w-[120px] animate-float [--r:-8deg] sm:-right-14 sm:w-[160px]">
+      <img src="{% static 'img/decor/fries.webp' %}" alt="" aria-hidden="true" width="299" height="309"
+           class="decor -bottom-10 -left-8 w-[130px] animate-float-slow [--r:-6deg] sm:-left-16 sm:w-[170px]">
+    </div>
+  </div>
+</section>
+
+{{ products_data|json_script:"products-data" }}
+{% endblock %}
+
+{% block jsonld %}<script type="application/ld+json">{{ jsonld|jsonld }}</script>{% endblock %}

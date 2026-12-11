@@ -1,0 +1,259 @@
+"""Telegram orqali kirish (Web App initData, Login Widget) va profilni bog'lash."""
+import hashlib
+import hmac
+import json
+import time
+from decimal import Decimal
+from unittest import mock
+from urllib.parse import urlencode
+
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from apps.accounts.models import User
+from apps.accounts.telegram_auth import (
+    TelegramAuthError,
+    link_telegram_user,
+    verify_login_widget,
+    verify_webapp_init_data,
+)
+
+TOKEN = "123456:TEST-token"
+
+
+def make_init_data(user: dict, *, token=TOKEN, auth_date=None) -> str:
+    fields = {"auth_date": str(auth_date or int(time.time())), "query_id": "AAH", "user": json.dumps(user)}
+    check = "\n".join(f"{k}={v}" for k, v in sorted(fields.items()))
+    secret = hmac.new(b"WebAppData", token.encode(), hashlib.sha256).digest()
+    fields["hash"] = hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
+    return urlencode(fields)
+
+
+def make_widget(data: dict, *, token=TOKEN) -> dict:
+    data = {"auth_date": str(int(time.time())), **data}
+    check = "\n".join(f"{k}={v}" for k, v in sorted(data.items()))
+    data["hash"] = hmac.new(hashlib.sha256(token.encode()).digest(), check.encode(), hashlib.sha256).hexdigest()
+    return data
+
+
+@override_settings(TELEGRAM_BOT_TOKEN=TOKEN, TELEGRAM_ADMIN_CHAT_ID="")
+class SignatureTests(TestCase):
+    def test_webapp_valid(self):
+        tg = verify_webapp_init_data(make_init_data({"id": 42, "first_name": "Aziz"}))
+        self.assertEqual(tg["id"], 42)
+
+    def test_webapp_wrong_token(self):
+        with self.assertRaises(TelegramAuthError):
+            verify_webapp_init_data(make_init_data({"id": 42}, token="999:other"))
+
+    def test_webapp_expired(self):
+        with self.assertRaises(TelegramAuthError):
+            verify_webapp_init_data(make_init_data({"id": 42}, auth_date=int(time.time()) - 3 * 86400))
+
+    def test_widget_valid_and_tampered(self):
+        data = make_widget({"id": "42", "first_name": "Aziz", "username": "aziz"})
+        self.assertEqual(verify_login_widget(data)["id"], 42)
+        with self.assertRaises(TelegramAuthError):
+            verify_login_widget({**data, "id": "43"})
+
+
+@override_settings(TELEGRAM_BOT_TOKEN=TOKEN, TELEGRAM_ADMIN_CHAT_ID="")
+class LinkingTests(TestCase):
+    def test_creates_customer_without_password(self):
+        user = link_telegram_user({"id": 7, "first_name": "Ali", "username": "ali_tg"})
+        self.assertEqual(user.telegram_id, 7)
+        self.assertTrue(user.is_customer)
+        self.assertFalse(user.has_usable_password())
+        self.assertEqual(link_telegram_user({"id": 7}).pk, user.pk)
+
+    def test_contact_does_not_merge_into_password_account(self):
+        # Saytda telefon tasdiqlanmaydi: begona odam shu raqam bilan ro'yxatdan o'tgan bo'lishi mumkin
+        site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")
+        stub = link_telegram_user({"id": 7, "first_name": "Ali"})
+        with self.assertRaises(TelegramAuthError):
+            link_telegram_user({"id": 7}, phone="998901234567")
+        site_user.refresh_from_db()
+        self.assertIsNone(site_user.telegram_id)
+        self.assertTrue(User.objects.filter(pk=stub.pk).exists())
+
+    def test_contact_merges_into_passwordless_account(self):
+        # Parolsiz profil (masalan, operator yaratgan) — unga hech kim parol bilan kira olmaydi, birlashtirish xavfsiz
+        owner = User.objects.create_user(phone="+998901234567")
+        stub = link_telegram_user({"id": 7, "first_name": "Ali"})
+        user = link_telegram_user({"id": 7}, phone="998901234567")
+        self.assertEqual(user.pk, owner.pk)
+        self.assertEqual(user.telegram_id, 7)
+        self.assertFalse(User.objects.filter(pk=stub.pk).exists())
+
+    def test_logged_in_site_user_links_telegram(self):
+        site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")
+        stub = link_telegram_user({"id": 7, "first_name": "Ali"})
+        user = link_telegram_user({"id": 7}, current=site_user)
+        self.assertEqual(user.pk, site_user.pk)
+        self.assertEqual(user.telegram_id, 7)
+        self.assertFalse(User.objects.filter(pk=stub.pk).exists())
+
+    def test_phone_of_other_telegram_account_refused(self):
+        User.objects.create_user(phone="+998901234567", telegram_id=1)
+        with self.assertRaises(TelegramAuthError):
+            link_telegram_user({"id": 2}, phone="+998901234567")
+
+
+@override_settings(TELEGRAM_BOT_TOKEN=TOKEN, TELEGRAM_ADMIN_CHAT_ID="")
+class LoginViewTests(TestCase):
+    def post(self, name, body):
+        return self.client.post(reverse(name), data=json.dumps(body), content_type="application/json")
+
+    def test_webapp_login(self):
+        res = self.post("accounts:telegram_webapp", {"initData": make_init_data({"id": 42, "first_name": "Aziz"})})
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["user"]["name"], "Aziz")
+        self.assertTrue(self.client.session["tg_webapp"])
+        self.assertEqual(int(self.client.session["_auth_user_id"]), User.objects.get(telegram_id=42).pk)
+
+    def test_webapp_login_bad_signature(self):
+        res = self.post("accounts:telegram_webapp", {"initData": make_init_data({"id": 42}, token="1:x")})
+        self.assertEqual(res.status_code, 403)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_widget_login(self):
+        res = self.post("accounts:telegram_widget", {"auth": make_widget({"id": "5", "first_name": "Vali"})})
+        self.assertEqual(res.status_code, 200)
+        self.assertFalse(self.client.session["tg_webapp"])
+
+    def test_webapp_page_can_be_framed(self):
+        res = self.client.get("/webapp/")
+        self.assertEqual(res.status_code, 200)
+        self.assertNotIn("X-Frame-Options", res.headers)
+        self.assertContains(res, "telegram-web-app.js")
+
+
+@override_settings(TELEGRAM_BOT_TOKEN=TOKEN, TELEGRAM_ADMIN_CHAT_ID="-100500")
+class StatusNotificationTests(TestCase):
+    def setUp(self):
+        from apps.orders.models import Order
+
+        self.customer = User.objects.create_user(phone="+998901112233", telegram_id=777)
+        self.order = Order.objects.create(
+            user=self.customer, customer_name="Ali", phone="+998901112233", telegram_chat_id=777,
+            total=Decimal("50000"), admin_message_id=10,
+        )
+
+    def test_set_status_notifies_customer_and_edits_group_message(self):
+        from apps.notifications import telegram
+
+        calls = []
+        with mock.patch.object(telegram, "call", side_effect=lambda m, p, **kw: calls.append((m, p)) or {"result": {}}), \
+                mock.patch.object(telegram, "run_in_background", side_effect=lambda fn, *a: fn(*a)), \
+                self.captureOnCommitCallbacks(execute=True):
+            self.order.set_status(self.order.Status.COOKING)
+        methods = {m: p for m, p in calls}
+        self.assertEqual(methods["sendMessage"]["chat_id"], 777)
+        self.assertIn("tayyorlanmoqda", methods["sendMessage"]["text"])
+        edit = methods["editMessageText"]
+        self.assertEqual(edit["message_id"], 10)
+        callbacks = [b["callback_data"] for row in edit["reply_markup"]["inline_keyboard"] for b in row]
+        self.assertNotIn(f"order:{self.order.pk}:cooking", callbacks)
+        self.assertIn(f"order:{self.order.pk}:on_the_way", callbacks)
+
+    def test_bot_service_changes_status(self):
+        from types import SimpleNamespace
+
+        from asgiref.sync import async_to_sync
+
+        from bot.services import change_order_status
+
+        manager = User.objects.create_user(username="m", telegram_id=555, role=User.Role.MANAGER)
+        tg = SimpleNamespace(id=555, username="boss", full_name="Boss")
+        with mock.patch("apps.notifications.telegram.notify_status_change") as notify, \
+                self.captureOnCommitCallbacks(execute=True):
+            ok, _ = async_to_sync(change_order_status)(self.order.pk, "accepted", tg)
+        # holat allaqachon "accepted" (default) — o'zgarmaydi
+        self.assertFalse(ok)
+        with mock.patch("apps.notifications.telegram.notify_status_change") as notify, \
+                self.captureOnCommitCallbacks(execute=True):
+            ok, _ = async_to_sync(change_order_status)(self.order.pk, "on_the_way", tg)
+        self.assertTrue(ok)
+        notify.assert_called_once_with(self.order.pk)
+        self.order.refresh_from_db()
+        self.assertEqual(self.order.status, "on_the_way")
+        self.assertEqual(self.order.status_history.last().changed_by, manager)
+
+
+def make_contact_response(contact: dict, *, token=TOKEN) -> str:
+    fields = {"auth_date": str(int(time.time())), "contact": json.dumps(contact)}
+    check = "\n".join(f"{k}={v}" for k, v in sorted(fields.items()))
+    secret = hmac.new(b"WebAppData", token.encode(), hashlib.sha256).digest()
+    fields["hash"] = hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
+    return urlencode(fields)
+
+
+@override_settings(TELEGRAM_BOT_TOKEN=TOKEN, TELEGRAM_ADMIN_CHAT_ID="")
+class WebAppPhoneTests(TestCase):
+    def post(self, name, body):
+        return self.client.post(reverse(name), data=json.dumps(body), content_type="application/json")
+
+    def login_webapp(self, tg_id=42):
+        self.post("accounts:telegram_webapp", {"initData": make_init_data({"id": tg_id, "first_name": "Aziz"})})
+
+    def test_contact_saves_phone(self):
+        self.login_webapp()
+        res = self.post("accounts:telegram_contact", {"response": make_contact_response({"user_id": 42, "phone_number": "998901234567"})})
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["user"]["phone"], "+998901234567")
+        self.assertEqual(User.objects.get(telegram_id=42).phone, "+998901234567")
+
+    def test_contact_of_someone_else_refused(self):
+        self.login_webapp()
+        res = self.post("accounts:telegram_contact", {"response": make_contact_response({"user_id": 99, "phone_number": "998901234567"})})
+        self.assertEqual(res.status_code, 403)
+
+    def test_contact_of_site_account_phone_refused(self):
+        site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")
+        self.login_webapp()
+        res = self.post("accounts:telegram_contact", {"response": make_contact_response({"user_id": 42, "phone_number": "+998901234567"})})
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("phone", res.json()["errors"])
+        self.assertNotEqual(int(self.client.session["_auth_user_id"]), site_user.pk)
+
+    def test_password_login_then_webapp_links_telegram(self):
+        site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")
+        self.client.force_login(site_user, backend="apps.accounts.backends.IdentifierBackend")
+        self.login_webapp()
+        site_user.refresh_from_db()
+        self.assertEqual(site_user.telegram_id, 42)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), site_user.pk)
+
+    def test_pages_frameable_only_by_telegram(self):
+        res = self.client.get("/")
+        self.assertNotIn("X-Frame-Options", res.headers)
+        self.assertIn("https://web.telegram.org", res.headers["Content-Security-Policy"])
+
+    @override_settings(WEBAPP_URL="https://abc.trycloudflare.com")
+    def test_webapp_url_gets_entry_path(self):
+        from bot import config
+
+        self.assertEqual(config.webapp_url(), "https://abc.trycloudflare.com/webapp/")
+        with self.settings(WEBAPP_URL="https://example.com/webapp/"):
+            self.assertIsNone(config.webapp_url())
+
+
+@override_settings(TELEGRAM_BOT_TOKEN=TOKEN, TELEGRAM_ADMIN_CHAT_ID="-100500")
+class WebAppOrderToGroupTests(TestCase):
+    def test_new_order_message_has_status_buttons(self):
+        from apps.notifications import telegram
+        from apps.orders.models import Order
+
+        user = User.objects.create_user(phone="+998901112233", telegram_id=777)
+        order = Order.objects.create(user=user, customer_name="Ali", phone="+998901112233", telegram_chat_id=777,
+                                     source=Order.Source.TELEGRAM_WEBAPP, total=Decimal("50000"))
+        calls = []
+        with mock.patch.object(telegram, "call", side_effect=lambda m, p, **kw: calls.append(p) or {"result": {"message_id": 5}}):
+            telegram._send_new_order(order.pk)
+        group, customer = calls
+        self.assertEqual(group["chat_id"], "-100500")
+        self.assertIn("Telegram Web App", group["text"])
+        self.assertIn(f"order:{order.pk}:cooking", json.dumps(group["reply_markup"]))
+        self.assertEqual(customer["chat_id"], 777)
+        order.refresh_from_db()
+        self.assertEqual(order.admin_message_id, 5)

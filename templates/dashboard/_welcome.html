@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{# Rolning bosh sahifasi: admin_panel.html, manager_panel.html, courier_panel.html shu shablondan meros oladi #}
+{% block title %}{% blocktranslate with role=role_label %}Welcome, {{ role }}!{% endblocktranslate %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-2xl py-16 md:py-24">
+  <div class="popup relative overflow-hidden px-6 py-10 sm:px-12">
+    <img src="{% static 'img/decor/slice.webp' %}" alt="" aria-hidden="true" width="287" height="304"
+         class="pointer-events-none absolute -right-6 -top-6 w-24 animate-float [--r:14deg] opacity-90">
+
+    <div class="flex items-center gap-4">
+      <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-grad text-lg font-extrabold shadow-glow">{{ user.initials }}</span>
+      <div class="min-w-0">
+        <p class="truncate text-lg font-semibold">{{ user.display_name }}</p>
+        <p class="text-sm text-brand-muted">{{ user.get_role_display }}</p>
+      </div>
+    </div>
+
+    <h1 class="mt-8 text-[32px] font-extrabold leading-tight sm:text-[40px]">
+      {% blocktranslate with role=role_label %}Welcome, {{ role }}!{% endblocktranslate %}
+    </h1>
+
+    {% block sections %}{% endblock %}
+
+    <div class="mt-10">
+      <button type="button" x-data @click="$store.auth.logout()" class="btn-grad h-12 !px-8">{% translate "Log out" %}</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

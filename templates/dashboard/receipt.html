@@ -1,0 +1,93 @@
+{% load i18n pizza_tags %}<!DOCTYPE html>
+{# Chop etiladigan chek: apps/dashboard/receipt_views.py. Kenglik 80 mm (termoprinter), oddiy printerda ham to'g'ri chiqadi. #}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% translate "Receipt" %} #{{ order.pk }} — {{ site.name }}</title>
+  <style>
+    @page { size: 80mm auto; margin: 3mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e5e5e5; color: #000; font: 12px/1.35 "Courier New", ui-monospace, monospace; }
+    .paper { width: 80mm; max-width: 100%; margin: 12px auto; padding: 4mm; background: #fff; }
+    h1 { margin: 0; font-size: 16px; text-align: center; letter-spacing: .05em; }
+    .center { text-align: center; }
+    .big { font-size: 22px; font-weight: 700; }
+    .muted { color: #333; font-size: 11px; }
+    hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    td { vertical-align: top; padding: 1px 0; }
+    td.r { text-align: right; white-space: nowrap; padding-left: 6px; }
+    .sub { padding-left: 10px; font-size: 11px; }
+    .total td { font-size: 15px; font-weight: 700; padding-top: 3px; }
+    .box { border: 2px solid #000; padding: 3px 5px; margin: 6px 0; font-weight: 700; text-align: center; }
+    .qrs { display: flex; justify-content: center; gap: 10px; margin-top: 6px; }
+    .qrs figure { margin: 0; text-align: center; font-size: 10px; }
+    .qrs svg { display: block; width: 30mm; height: 30mm; }
+    .actions { text-align: center; margin: 10px auto; }
+    .actions button { font: inherit; padding: 8px 18px; cursor: pointer; }
+    @media print { body { background: #fff; } .paper { margin: 0; padding: 0; width: auto; } .actions { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button type="button" data-action="print">🖨 {% translate "Print" %}</button>
+    <button type="button" data-action="close">✕</button>
+  </div>
+  <div class="paper">
+    <h1>{{ site.name|upper }}</h1>
+    {% if order.branch %}<p class="center muted" style="margin:2px 0">{{ order.branch.name }} · {{ order.branch.address }}</p>{% endif %}
+    {% if site.phone %}<p class="center muted" style="margin:0">☎ {{ site.phone }}</p>{% endif %}
+    <hr>
+    <p class="center big" style="margin:2px 0">#{{ order.pk }}</p>
+    <p class="center" style="margin:0">{{ order.get_delivery_type_display }}{% if order.table_number %} · {% translate "Table" %} {{ order.table_number }}{% endif %}</p>
+    <p class="center muted" style="margin:2px 0">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+    {% if order.scheduled_at %}<div class="box">⏰ {% translate "Scheduled for" %} {{ order.scheduled_at|date:"d.m H:i" }}</div>{% endif %}
+    <hr>
+    <table>
+      {% for it in items %}
+        <tr><td><b>{{ it.quantity }} × {{ it.product_name }}</b>{% if it.size_label %} {{ it.size_label }}{% endif %}{% if it.is_gift %} 🎁{% endif %}</td><td class="r">{{ it.line_total|num }}</td></tr>
+        {% for x in it.extras %}<tr><td class="sub" colspan="2">+ {{ x.name }}</td></tr>{% endfor %}
+        {% for n in it.notes %}<tr><td class="sub" colspan="2">· {{ n }}</td></tr>{% endfor %}
+      {% endfor %}
+    </table>
+    {% if order.comment %}<div class="box" style="text-align:left;font-weight:400">💬 {{ order.comment }}</div>{% endif %}
+    <hr>
+    <table>
+      <tr><td>{% translate "Dishes" %}</td><td class="r">{{ order.subtotal|num }}</td></tr>
+      {% if order.delivery_price %}<tr><td>{% translate "Delivery" %}</td><td class="r">{{ order.delivery_price|num }}</td></tr>{% endif %}
+      {% if order.discount %}<tr><td>{% translate "Promo code" %}</td><td class="r">−{{ order.discount|num }}</td></tr>{% endif %}
+      {% if order.auto_discount %}<tr><td>{% translate "Discount" %}</td><td class="r">−{{ order.auto_discount|num }}</td></tr>{% endif %}
+      {% if order.bonus_used %}<tr><td>{% translate "Cashback" %}</td><td class="r">−{{ order.bonus_used|num }}</td></tr>{% endif %}
+      <tr class="total"><td>{% translate "TOTAL" %}</td><td class="r">{{ order.total|num }} {% translate "so'm" %}</td></tr>
+    </table>
+    <p style="margin:3px 0">{{ order.get_payment_method_display }} · {{ order.get_payment_status_display }}</p>
+    {% if cash_due %}<div class="box">💵 {% translate "Collect cash" %}: {{ order.total|num }} {% translate "so'm" %}</div>{% endif %}
+
+    {% if is_delivery %}
+      <hr>
+      <p style="margin:0"><b>{{ order.customer_name }}</b><br>☎ {{ order.phone }}</p>
+      <p style="margin:2px 0">📍 {{ order.address_text|default:"—" }}{% if order.address_details %}, {{ order.address_details }}{% endif %}</p>
+      {% if order.courier %}<p class="muted" style="margin:0">🛵 {{ order.courier.display_name }}</p>{% endif %}
+    {% elif order.customer_name %}
+      <hr><p style="margin:0">{{ order.customer_name }}{% if order.phone %} · {{ order.phone }}{% endif %}</p>
+    {% endif %}
+
+    <hr>
+    <div class="qrs">
+      <figure>{{ qr_track }}<figcaption>{% translate "Track the order" %}</figcaption></figure>
+      {% if qr_route %}<figure>{{ qr_route }}<figcaption>{% translate "Route for the courier" %}</figcaption></figure>{% endif %}
+    </div>
+    <p class="center muted" style="margin-top:6px">{% translate "Thank you! Enjoy your meal!" %}<br>{{ printed_at|date:"d.m.Y H:i" }}</p>
+  </div>
+  {% if auto_print %}<script nonce="{{ request.csp_nonce }}">window.addEventListener("load", () => setTimeout(() => window.print(), 200));</script>{% endif %}
+  <script nonce="{{ request.csp_nonce }}">
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-action]");
+      const fn = el && ({ print: () => window.print(), close: () => window.close() })[el.dataset.action];
+      if (fn) fn();
+    });
+  </script>
+</body>
+</html>

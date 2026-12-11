@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delivery zones" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Delivery zones" %}</h1>
+  <p class="mt-1 text-sm text-brand-muted">{% translate "If at least one active zone exists, we deliver only inside zones, at the zone price. Without zones the distance tariffs are used." %}</p>
+
+  {{ zones_data|json_script:"zones-data" }}
+  {{ restaurant|json_script:"restaurant-point" }}
+
+  <div class="mt-6 grid gap-4 lg:grid-cols-[1fr_380px]">
+    {# Xarita: bosish — nuqta qo'shish #}
+    <div class="popup overflow-hidden p-2" x-data="zoneEditor({{ form.initial_polygon_json|default:'[]' }})">
+      <div x-ref="map" class="h-[480px] w-full rounded-2xl bg-black/30"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 p-3 text-xs text-brand-muted">
+        <span x-text="interpolate(gettext('Click on the map to add points. Points: %s'), [points.length])"></span>
+        <span class="flex gap-2">
+          <button type="button" class="btn-outline h-8 !px-3 text-xs" @click="undo()" :disabled="!points.length">↶ {% translate "Undo" %}</button>
+          <button type="button" class="btn-outline h-8 !px-3 text-xs" @click="clear()" :disabled="!points.length">{% translate "Clear" %}</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      {# Zona formasi #}
+      <form method="post" class="popup flex flex-col gap-3 p-5" id="zone-form">
+        {% csrf_token %}
+        <p class="font-semibold">{% if editing %}{% blocktranslate with name=editing.name %}Editing “{{ name }}”{% endblocktranslate %}{% else %}{% translate "New zone" %}{% endif %}</p>
+        {% if editing %}<input type="hidden" name="id" value="{{ editing.pk }}">{% endif %}
+        {{ form.polygon }}
+        {% for f in form.visible_fields %}
+          <label class="block text-xs text-brand-muted {% if f.name == 'is_active' %}flex items-center gap-2{% endif %}">
+            {% if f.name == "is_active" %}{{ f }} <span>{{ f.label }}</span>{% else %}<span class="mb-1 block">{{ f.label }}</span>{{ f }}{% endif %}
+            {% for e in f.errors %}<span class="auth-error block">{{ e }}</span>{% endfor %}
+          </label>
+        {% endfor %}
+        {% for e in form.polygon.errors %}<p class="auth-error">{{ e }}</p>{% endfor %}
+        <div class="flex gap-2">
+          <button class="btn-grad h-10 flex-1 text-sm">{% translate "Save zone" %}</button>
+          {% if editing %}<a href="{% url 'dashboard:admin_zones' %}" class="btn-outline h-10 !px-4 text-sm">{% translate "Cancel" %}</a>{% endif %}
+        </div>
+      </form>
+
+      {# Bepul yetkazish chegarasi #}
+      <form method="post" class="popup p-5">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="settings">
+        <p class="font-semibold">🚚 {% translate "Free delivery from" %}</p>
+        <p class="text-[11px] text-white/40">{% translate "General threshold, 0 — off. A zone can have its own." %}</p>
+        <div class="mt-2 flex gap-2">
+          <input type="number" name="free_delivery_from" min="0" step="1000" value="{{ site_settings.free_delivery_from|floatformat:0 }}" class="auth-input !h-10 flex-1">
+          <button class="btn-grad h-10 !px-4 text-sm">{% translate "Save" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {# Zonalar ro'yxati #}
+  <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+    {% for z in zones %}
+      <article class="popup p-5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="flex items-center gap-2 font-semibold"><span class="h-3 w-3 rounded-full" style="background: {{ z.color }}"></span>{{ z.name }}</p>
+          <span class="text-xs {% if z.is_active %}text-emerald-300{% else %}text-white/40{% endif %}">{% if z.is_active %}{% translate "Active" %}{% else %}{% translate "Off" %}{% endif %}</span>
+        </div>
+        <p class="mt-2 text-sm">{{ z.price|floatformat:"0g" }} {% translate "so'm" %} · ≈ {{ z.estimated_minutes }} {% translate "min" %}</p>
+        {% if z.free_from %}<p class="text-xs text-emerald-300">{% blocktranslate with s=z.free_from|floatformat:"0g" %}Free from {{ s }} so'm{% endblocktranslate %}</p>{% endif %}
+        <div class="mt-3 flex gap-2">
+          <a href="?edit={{ z.pk }}" class="btn-outline h-8 !px-3 text-xs">{% translate "Edit" %}</a>
+          <form method="post" data-confirm="{% filter force_escape %}{% translate "Delete the zone?" %}{% endfilter %}">
+            {% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ z.pk }}">
+            <button class="btn-outline h-8 !px-3 text-xs text-red-300">{% translate "Delete" %}</button>
+          </form>
+        </div>
+      </article>
+    {% empty %}
+      <p class="text-sm text-brand-muted">{% translate "No zones yet — distance tariffs are used." %}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ request.csp_nonce }}">
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("zoneEditor", (initial) => ({
+      points: initial || [],
+      map: null,
+      layer: null,
+      async init() {
+        const L = await window.loadLeaflet();
+        const zones = JSON.parse(document.getElementById("zones-data").textContent);
+        const home = JSON.parse(document.getElementById("restaurant-point").textContent);
+        this.map = L.map(this.$refs.map).setView([home.lat, home.lng], 12);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap", referrerPolicy: "strict-origin-when-cross-origin" }).addTo(this.map);
+        L.marker([home.lat, home.lng]).addTo(this.map).bindTooltip("🍕");
+        zones.forEach((z) => L.polygon(z.polygon, { color: z.color, weight: 1, fillOpacity: 0.12 }).addTo(this.map).bindTooltip(Object.assign(document.createElement("span"), { textContent: z.name })));
+        this.map.on("click", (e) => {
+          this.points.push([+e.latlng.lat.toFixed(6), +e.latlng.lng.toFixed(6)]);
+          this.draw();
+        });
+        this.draw();
+        if (this.points.length > 2) this.map.fitBounds(this.points);
+      },
+      draw() {
+        const L = window.L;
+        if (this.layer) this.layer.remove();
+        this.layer = L.layerGroup().addTo(this.map);
+        const color = document.querySelector("#zone-form [name=color]")?.value || "#FF5D29";
+        if (this.points.length > 1) L.polygon(this.points, { color, weight: 3, fillOpacity: 0.25 }).addTo(this.layer);
+        this.points.forEach((p) => L.circleMarker(p, { radius: 5, color: "#fff", fillColor: color, fillOpacity: 1 }).addTo(this.layer));
+        document.querySelector("#zone-form [name=polygon]").value = JSON.stringify(this.points);
+      },
+      undo() { this.points.pop(); this.draw(); },
+      clear() { this.points = []; this.draw(); },
+    }));
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{# Menejer paneli: kuryerlar holati (jonli), kuryer biriktirish, 2+1 va Baxtli soatlar kalitlari #}
+{% block title %}{% translate "Live map" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+{{ manager_data|json_script:"manager-data" }}
+<section class="py-10 md:py-14" x-data="managerPanel({ feed: '{% url 'dashboard:manager_feed' %}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}', action: '{% url 'dashboard:manager_action' %}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}' }, JSON.parse(document.getElementById('manager-data').textContent))">
+  {% include "dashboard/_nav.html" %}
+  <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-[32px] font-extrabold">🗺 {% translate "Live map" %}</h1>
+      <p class="text-sm text-brand-muted">{% translate "Updates automatically every few seconds." %} <span x-show="lastError" class="text-red-300" x-text="lastError"></span></p>
+      <div class="mt-3">{% include "dashboard/_branch_switch.html" %}</div>
+    </div>
+    <div class="flex gap-2">
+      <span class="inline-flex items-center gap-1 text-xs" :class="live ? 'text-emerald-300' : 'text-brand-muted'" :title="live ? gettext('Real-time updates are on') : gettext('Updating every few seconds')"><span class="h-2 w-2 rounded-full" :class="live ? 'bg-emerald-400 animate-pulse' : 'bg-white/30'"></span><span x-text="live ? 'Live' : '…'"></span></span>
+      <button type="button" class="btn-outline h-10 !px-4 text-sm" @click="sound = !sound" x-text="sound ? '🔔' : '🔕'"></button>
+      <a href="{% url 'dashboard:kitchen' %}" class="btn-outline h-10 !px-4 text-sm">👨‍🍳 {% translate "Kitchen screen" %}</a>
+    </div>
+  </div>
+
+  {# Karta / Click: to'lov tushganini tasdiqlash #}
+  <section x-show="d.awaitingPayment && d.awaitingPayment.length" x-cloak class="popup mt-6 border border-sky-400/30 p-5">
+    <p class="font-semibold">💳 {% translate "Waiting for card / Click payment" %}</p>
+    <p class="text-xs text-brand-muted">{% translate "Check the branch card. When the money arrives, confirm — the order goes to the kitchen and the nearest courier." %}</p>
+    <div class="mt-3 flex flex-col gap-2">
+      <template x-for="o in d.awaitingPayment" :key="o.id">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/5 px-4 py-3">
+          <div>
+            <p class="font-semibold"><span x-text="'#' + o.id"></span> · <span x-text="money(o.total) + ' ' + gettext('so\'m')"></span> · <span class="text-sky-300" x-text="o.paymentLabel"></span></p>
+            <p class="text-xs text-brand-muted"><span x-text="o.customer + ' · ' + o.phone"></span>
+              <span x-show="o.claimed" class="font-semibold text-emerald-300"> · {% translate "Customer says: paid" %}</span></p>
+          </div>
+          <button type="button" class="btn-grad h-9 !px-4 text-xs" @click="confirmPayment(o)" :disabled="busy === 'pay' + o.id">✅ {% translate "Payment received" %}</button>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  {# Kuryerlar xaritasi — faqat shu filial #}
+  <section class="popup mt-6 p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="font-semibold">🗺 {% translate "Couriers on the map" %}{% if branch %} — {{ branch.name }}{% endif %}</p>
+      <p class="text-xs text-brand-muted">🟢 {% translate "free" %} · 🔵 {% translate "On the way" %} · ⚪ {% translate "Offline / GPS off" %} · 🏠 {% translate "customer" %}</p>
+    </div>
+    <div x-ref="map" class="mt-3 h-[380px] w-full overflow-hidden rounded-2xl bg-white/5"></div>
+  </section>
+
+  {# Aksiyalar — bir tugma bilan #}
+  <div class="mt-6 grid gap-3 sm:grid-cols-2">
+    <div class="popup flex items-center justify-between gap-4 p-5">
+      <div>
+        <p class="font-semibold">🍕 {% translate "Promotion 2+1" %}</p>
+        <p class="text-xs text-brand-muted">{% translate "Every 3rd pizza in the cart is free (the cheapest one)." %}</p>
+      </div>
+      <button type="button" class="switch" :class="d.promos.twoPlusOne && 'is-on'" role="switch" :aria-checked="d.promos.twoPlusOne"
+              @click="toggle('toggle_2plus1')" :disabled="busy === 'toggle_2plus1' || !d.promos.canToggle"
+              :title="d.promos.canToggle ? '' : gettext('Only the Super Admin can change this for all branches')"><span></span></button>
+    </div>
+    <div class="popup flex items-center justify-between gap-4 p-5">
+      <div>
+        <p class="font-semibold">⏰ {% translate "Happy hours" %}</p>
+        <p class="text-xs text-brand-muted">
+          <span x-text="interpolate(gettext('Active schedules: %s'), [d.promos.happyHoursCount])"></span>
+          <span x-show="d.promos.happyHourNow" class="text-emerald-300"> · {% translate "running now" %}</span>
+          · <a href="{% url 'dashboard:promotions' %}" class="text-brand-light">{% translate "Edit" %}</a>
+        </p>
+      </div>
+      <button type="button" class="switch" :class="d.promos.happyHours && 'is-on'" role="switch" :aria-checked="d.promos.happyHours"
+              @click="toggle('toggle_happy_hours')" :disabled="busy === 'toggle_happy_hours' || !d.promos.canToggle"
+              :title="d.promos.canToggle ? '' : gettext('Only the Super Admin can change this for all branches')"><span></span></button>
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-4 lg:grid-cols-[340px_1fr]">
+    {# Kuryerlar #}
+    <section class="popup h-fit p-5">
+      <p class="font-semibold">🛵 {% translate "Couriers" %}</p>
+      <p class="mt-1 text-xs text-brand-muted">
+        <span class="text-emerald-300" x-text="interpolate(gettext('Free: %s'), [counts.free])"></span> ·
+        <span class="text-sky-300" x-text="interpolate(gettext('On the way: %s'), [counts.busy])"></span> ·
+        <span x-text="interpolate(gettext('Offline: %s'), [counts.offline])"></span>
+      </p>
+      <ul class="mt-4 flex flex-col gap-2">
+        <template x-for="c in d.couriers" :key="c.id">
+          <li class="flex items-center justify-between gap-2 rounded-2xl bg-white/5 px-3 py-2.5">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold"><span class="courier-state" :class="'is-' + c.state"></span> <span x-text="c.name"></span></p>
+              <p class="text-[11px] text-brand-muted">
+                <a x-show="c.phone" :href="'tel:' + c.phone" class="text-brand-light" x-text="c.phone"></a>
+                <span x-show="!c.telegram" title="{% translate 'Not connected to the Telegram bot' %}"> · ✈️✖</span>
+                <span x-text="' · ' + interpolate(gettext('today: %s'), [c.delivered])"></span>
+                <span x-show="c.online && !c.gps" class="text-amber-300"> · {% translate "GPS off" %}</span>
+              </p>
+              <p x-show="c.cashDue > 0" class="mt-1 flex items-center gap-2 text-[11px] text-amber-300">
+                💵 <span x-text="interpolate(gettext('Cash to hand over: %s'), [money(c.cashDue)])"></span>
+                <button type="button" class="rounded-full bg-white/10 px-2 py-0.5 text-white hover:bg-white/20" @click="acceptCash(c)" :disabled="busy === 'cash' + c.id">{% translate "Accept" %}</button>
+              </p>
+            </div>
+            <span class="whitespace-nowrap text-xs font-semibold"
+                  :class="{ 'text-emerald-300': c.state === 'free', 'text-sky-300': c.state === 'busy', 'text-white/40': c.state === 'offline' }"
+                  x-text="c.state === 'free' ? gettext('Online (free)') : (c.state === 'busy' ? gettext('On the way') + (c.orders.length ? ' #' + c.orders.join(', #') : '') : gettext('Offline'))"></span>
+          </li>
+        </template>
+        <li x-show="!d.couriers.length" class="text-sm text-brand-muted">{% translate "No couriers yet." %}</li>
+      </ul>
+    </section>
+
+    {# Faol buyurtmalar #}
+    <section class="flex flex-col gap-3">
+      <template x-for="o in d.orders" :key="o.id">
+        <article class="popup flex flex-wrap items-center justify-between gap-3 p-4"
+                 :class="o.status === 'ready' && o.type === 'delivery' && !o.courier && 'ring-2 ring-amber-400/70'">
+          <div class="min-w-0">
+            <p class="font-semibold"><span x-text="'#' + o.id"></span> <a class="opacity-70 hover:opacity-100" :href="'/dashboard/orders/' + o.id + '/receipt/?print=1'" target="_blank" rel="noopener" title="{% translate 'Print receipt' %}" aria-label="{% translate 'Print receipt' %}">🖨</a> · <span class="text-brand-light" x-text="o.statusLabel"></span>
+              <span class="text-xs text-brand-muted" x-text="' · ' + o.typeLabel + ' · ' + minutesSince(o.createdAt) + ' ' + gettext('min')"></span></p>
+            <p class="truncate text-sm text-brand-muted" x-text="o.customer + (o.address ? ' · ' + o.address : '')"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" x-show="o.type === 'delivery'">
+            <p x-show="o.courier" class="w-full text-xs text-emerald-300 sm:w-auto"
+               x-text="'🛵 ' + o.courierName + (o.arrived ? ' · 📍 ' + gettext('Arrived') : (o.pickedUp ? ' · 📦 ' + gettext('Picked up') : ''))"></p>
+            {# Faqat Online kuryerlar ro'yxati: tanlab "Kuryerga biriktirish" #}
+            <select class="auth-input !h-10 !py-0 text-sm" x-model.number="picked[o.id]" :disabled="busy === o.id">
+              <option value="">— {% translate "Choose a courier" %} —</option>
+              <template x-for="c in onlineCouriers" :key="c.id">
+                <option :value="c.id" :selected="(picked[o.id] || o.courier) === c.id" x-text="c.name + (c.state === 'busy' ? ' · ' + gettext('On the way') : ' · ' + gettext('free'))"></option>
+              </template>
+            </select>
+            <button type="button" class="btn-grad h-10 !px-4 text-sm" @click="assignSelected(o)" :disabled="busy === o.id || !onlineCouriers.length"
+                    x-text="o.courier ? gettext('Reassign') : gettext('Assign to courier')"></button>
+            <span x-show="!onlineCouriers.length" class="text-xs text-amber-300">{% translate "No online couriers" %}</span>
+          </div>
+        </article>
+      </template>
+      <p x-show="!d.orders.length" class="popup p-6 text-center text-brand-muted">{% translate "No active orders." %}</p>
+    </section>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/staff.js' %}?v={{ asset_v }}"></script>{% endblock %}

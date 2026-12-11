@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# Super Admin: filiallar — xaritadan joyni belgilash, rasmlar, ish vaqti, karta / Click #}
+{% block title %}{% translate "Branches" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+{{ map_data|json_script:"branches-map-data" }}
+{{ form_point|json_script:"branch-point" }}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">🏪 {% translate "Branches" %}</h1>
+  <p class="mt-1 text-sm text-brand-muted">{% translate "Delivery orders automatically go to the branch nearest to the customer, and to the nearest free courier of that branch." %}</p>
+
+  <div class="mt-6 grid gap-4 xl:grid-cols-[1fr_440px]">
+    {# Ro'yxat #}
+    <div class="grid h-fit gap-3 md:grid-cols-2">
+      {% for b in branches %}
+        <article class="popup overflow-hidden {% if not b.is_active %}opacity-60{% endif %}">
+          {% with photo=b.photos.all.0 %}{% if photo %}<img src="{{ photo.image.url }}" alt="" class="h-32 w-full object-cover" loading="lazy">{% endif %}{% endwith %}
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-lg font-bold">{{ b.name }}</p>
+              {% if b.is_active %}<span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] text-emerald-300">{% translate "Active" %}</span>{% else %}<span class="rounded-full bg-white/10 px-2 py-0.5 text-[11px]">{% translate "inactive" %}</span>{% endif %}
+            </div>
+            <p class="mt-1 text-xs text-brand-muted">📍 {{ b.address }}</p>
+            <p class="text-xs text-brand-muted">🕙 {{ b.working_hours_display }}{% if b.phone %} · 📞 {{ b.phone }}{% endif %}</p>
+            <p class="text-xs text-brand-muted">💳 {{ b.card_masked|default:_("no card yet") }}</p>
+            <p class="mt-2 text-xs">👥 {{ b.staff_count }} {% translate "staff" %} · 🧾 {{ b.orders_today }} {% translate "orders today" %}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a href="{% url 'dashboard:branch_detail' b.pk %}" class="btn-grad h-8 !px-4 text-xs">{% translate "Open" %}</a>
+              <a href="?edit={{ b.pk }}#branch-form" class="btn-outline h-8 !px-3 text-xs">✏️ {% translate "Edit" %}</a>
+              <a href="{% url 'dashboard:live_map' %}?branch={{ b.pk }}" class="btn-outline h-8 !px-3 text-xs">🛵 {% translate "Couriers" %}</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <p class="text-sm text-brand-muted">{% translate "No branches yet. Add the first one with the form." %}</p>
+      {% endfor %}
+    </div>
+
+    {# Forma #}
+    <form id="branch-form" method="post" enctype="multipart/form-data" class="popup flex h-fit flex-col gap-3 p-5"
+          x-data="branchEditor(JSON.parse(document.getElementById('branch-point').textContent))">
+      {% csrf_token %}
+      {% if editing %}<input type="hidden" name="id" value="{{ editing.pk }}">{% endif %}
+      <div class="flex items-center justify-between">
+        <p class="font-semibold">{% if editing %}✏️ {{ editing.name }}{% else %}➕ {% translate "New branch" %}{% endif %}</p>
+        {% if editing %}<a href="{% url 'dashboard:branches' %}" class="text-xs text-brand-muted">{% translate "Cancel" %}</a>{% endif %}
+      </div>
+      {% for e in form.non_field_errors %}<p class="auth-error">{{ e }}</p>{% endfor %}
+      {% include "dashboard/_field.html" with field=form.name %}
+      {% include "dashboard/_field.html" with field=form.address %}
+      <div>
+        <p class="mb-1.5 text-xs text-brand-muted">{% translate "Location on the map — click to place the branch" %}</p>
+        <div x-ref="map" class="h-64 w-full overflow-hidden rounded-2xl bg-white/5"></div>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          {% include "dashboard/_field.html" with field=form.latitude %}
+          {% include "dashboard/_field.html" with field=form.longitude %}
+        </div>
+      </div>
+      {% include "dashboard/_field.html" with field=form.phone %}
+      <div class="grid grid-cols-2 gap-2">
+        {% include "dashboard/_field.html" with field=form.opening_time %}
+        {% include "dashboard/_field.html" with field=form.closing_time %}
+      </div>
+      <div class="rounded-2xl bg-white/5 p-3">
+        <p class="mb-2 text-xs font-semibold">💳 {% translate "Card / Click payments go to" %}</p>
+        <div class="flex flex-col gap-2">
+          {% include "dashboard/_field.html" with field=form.card_number %}
+          {% include "dashboard/_field.html" with field=form.card_holder %}
+          {% include "dashboard/_field.html" with field=form.click_link %}
+        </div>
+      </div>
+      <label class="block">
+        <span class="mb-1.5 block text-xs text-brand-muted">📷 {% translate "Branch photos (you can choose several)" %}</span>
+        <input type="file" name="photos" accept="image/*" multiple class="block w-full text-sm text-brand-muted file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-white">
+      </label>
+      {% if editing %}
+        <div class="flex flex-wrap gap-2">
+          {% for p in editing.photos.all %}
+            <div class="relative">
+              <img src="{{ p.image.url }}" alt="" class="h-16 w-24 rounded-xl object-cover">
+              <button type="submit" form="photo-del-{{ p.pk }}" class="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-xs" aria-label="{% translate 'Delete' %}">✕</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <div class="grid grid-cols-2 items-end gap-2">
+        {% include "dashboard/_field.html" with field=form.sort_order %}
+        <label class="flex h-12 items-center gap-2 text-sm">{{ form.is_active }} {{ form.is_active.label }}</label>
+      </div>
+      <button class="btn-grad h-11 text-sm">{% translate "Save branch" %}</button>
+    </form>
+  </div>
+  {% if editing %}
+    {% for p in editing.photos.all %}
+      <form id="photo-del-{{ p.pk }}" method="post" class="hidden">{% csrf_token %}<input type="hidden" name="action" value="photo_delete"><input type="hidden" name="photo" value="{{ p.pk }}"></form>
+    {% endfor %}
+    {% if not editing.orders.exists %}
+      {% translate "Delete the branch?" as confirm_branch %}
+      <form method="post" class="mt-4 text-right" data-confirm="{{ confirm_branch }}">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ editing.pk }}">
+        <button class="text-xs text-red-300">{% translate "Delete branch" %}</button></form>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ request.csp_nonce }}">
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("branchEditor", (point) => ({
+      lat: point.lat, lng: point.lng, map: null, marker: null,
+      async init() {
+        const data = JSON.parse(document.getElementById("branches-map-data").textContent);
+        const L = await window.loadLeaflet();
+        const start = this.lat && this.lng ? { lat: this.lat, lng: this.lng } : data.center;
+        this.map = L.map(this.$refs.map).setView([start.lat, start.lng], 13);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap", referrerPolicy: "strict-origin-when-cross-origin" }).addTo(this.map);
+        data.branches.forEach((b) => L.circleMarker([b.lat, b.lng], { radius: 7, color: "#fff", weight: 2, fillColor: "#FF5D29", fillOpacity: 0.9 }).addTo(this.map).bindTooltip(Object.assign(document.createElement("span"), { textContent: b.name })));
+        if (this.lat && this.lng) this.place(this.lat, this.lng);
+        this.map.on("click", (e) => this.place(+e.latlng.lat.toFixed(6), +e.latlng.lng.toFixed(6)));
+        this.$watch("lat", () => this.lat && this.lng && this.place(this.lat, this.lng, false));
+        this.$watch("lng", () => this.lat && this.lng && this.place(this.lat, this.lng, false));
+      },
+      place(lat, lng, set = true) {
+        if (set) { this.lat = lat; this.lng = lng; }
+        if (this.marker) this.marker.setLatLng([lat, lng]);
+        else this.marker = window.L.marker([lat, lng], { draggable: true }).addTo(this.map)
+          .on("dragend", (e) => { const p = e.target.getLatLng(); this.lat = +p.lat.toFixed(6); this.lng = +p.lng.toFixed(6); });
+      },
+    }));
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,75 @@
+# CI: har push va pull request'da testlar avtomatik ishlaydi (GitHub → Actions).
+# Lokal ekvivalenti:  python manage.py check && python manage.py makemigrations --check --dry-run && python manage.py test apps
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Testlar (${{ matrix.db }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # sqlite — lokal ishlab chiqishdagidek; postgres — productiondagidek (docker-compose: postgres:16)
+        db: [sqlite, postgres]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: pizzashop
+          POSTGRES_PASSWORD: pizzashop
+          POSTGRES_DB: pizzashop
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pizzashop -d pizzashop"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DJANGO_SECRET_KEY: ci-only-not-secret
+      DJANGO_DEBUG: "True"
+      DATABASE_URL: ${{ matrix.db == 'postgres' && 'postgres://pizzashop:pizzashop@localhost:5432/pizzashop' || '' }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Kutubxonalarni o'rnatish
+        run: pip install -r requirements.txt
+
+      - name: Django tekshiruvi
+        run: python manage.py check
+
+      - name: Migratsiyalar to'liqmi (modelda o'zgarish bo'lib, migratsiya yozilmagan bo'lsa — xato)
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Tarjimalar kompilyatsiya qilinadimi
+        run: python tools/i18n.py compile
+
+      - name: Testlar
+        run: python manage.py test apps --parallel 1
+
+  docker:
+    name: Docker image yig'iladimi
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build
+        run: docker build -t pizzashop:ci .

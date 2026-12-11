@@ -1,0 +1,5 @@
+{% load i18n %}{# SMS kodni qayta yuborish (60 s taymer) — kirish modali #}
+<p class="text-center text-sm text-brand-muted">
+  <span x-show="resendIn > 0" x-text="interpolate(gettext('Resend the code in %s s'), [resendIn])"></span>
+  <button type="button" x-show="resendIn <= 0" @click="resend()" :disabled="loading" class="font-semibold text-brand-light hover:text-brand">{% translate "Resend the code" %}</button>
+</p>

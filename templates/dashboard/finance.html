@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# Moliya: Super Admin — har bir filial bo'yicha naqd / karta; Menejer — o'z filiali va kuryerlardagi naqd #}
+{% block title %}{% translate "Finance" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-[32px] font-extrabold">💰 {% translate "Finance" %}</h1>
+      <p class="mt-1 text-sm text-brand-muted">{% translate "Revenue of delivered orders: cash and card / Click separately." %}</p>
+    </div>
+    {% translate "All branches (summary)" as all_label %}
+    {% include "dashboard/_branch_switch.html" with all_label=all_label %}
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-2 text-sm">
+    {% for key in periods %}<a href="?period={{ key }}{% if branch and branches %}&branch={{ branch.pk }}{% endif %}" class="category-tab !h-9 !px-4 leading-9 {% if period == key %}is-active{% endif %}">{% if key == "today" %}{% translate "Today" %}{% elif key == "week" %}{% translate "7 days" %}{% elif key == "month" %}{% translate "30 days" %}{% else %}{% translate "All time" %}{% endif %}</a>{% endfor %}
+    <a href="{% url 'dashboard:finance_export' %}?period={{ period }}{% if branch and branches %}&branch={{ branch.pk }}{% endif %}" class="btn-outline !h-9 !px-4 ml-auto text-sm" download>📥 {% translate "Download Excel" %}</a>
+  </div>
+
+  <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Delivered orders" %}</p><p class="text-2xl font-extrabold">{{ totals.orders }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">💵 {% translate "Cash" %}</p><p class="text-xl font-bold">{{ totals.cash|floatformat:"0g" }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">💳 {% translate "Card / Click" %}</p><p class="text-xl font-bold">{{ totals.card|floatformat:"0g" }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Total revenue" %}</p><p class="text-xl font-bold text-brand-light">{{ totals.total|floatformat:"0g" }}</p></div>
+    <div class="popup p-4"><p class="text-xs text-brand-muted">{% translate "Cash held by couriers" %}</p><p class="text-xl font-bold text-amber-300">{{ totals.cash_due|floatformat:"0g" }}</p></div>
+  </div>
+
+  {% if rows|length > 1 or branches %}
+    <section class="popup mt-6 overflow-x-auto p-5">
+      <p class="font-semibold">🏪 {% translate "By branch" %}</p>
+      <table class="mt-3 w-full min-w-[720px] text-left text-sm">
+        <thead class="text-xs text-brand-muted"><tr>
+          <th class="py-2">{% translate "Branch" %}</th><th>{% translate "Orders" %}</th><th>💵 {% translate "Cash" %}</th><th>💳 {% translate "Card / Click" %}</th><th>{% translate "Total" %}</th><th>{% translate "Cash held by couriers" %}</th><th>{% translate "Tips" %}</th><th></th>
+        </tr></thead>
+        <tbody>
+          {% for r in rows %}
+            <tr class="border-t border-white/5">
+              <td class="py-2 font-semibold">{{ r.branch.name }}</td>
+              <td>{{ r.orders }}</td>
+              <td>{{ r.cash|floatformat:"0g" }}</td>
+              <td>{{ r.card|floatformat:"0g" }}</td>
+              <td class="font-bold">{{ r.total|floatformat:"0g" }}</td>
+              <td class="{% if r.cash_due %}text-amber-300{% endif %}">{{ r.cash_due|floatformat:"0g" }}</td>
+              <td class="text-brand-muted">{{ r.tips|floatformat:"0g" }}</td>
+              <td>{% if branches %}<a href="?branch={{ r.branch.pk }}&period={{ period }}" class="text-xs text-brand-light">{% translate "Details" %} →</a>{% endif %}</td>
+            </tr>
+          {% empty %}<tr><td colspan="8" class="py-3 text-brand-muted">{% translate "No branches yet." %}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endif %}
+
+  {% if branch %}
+    <section class="popup mt-6 p-5">
+      <p class="font-semibold">🛵 {% translate "Couriers: cash to hand over to the cash desk" %} — {{ branch.name }}</p>
+      <p class="text-xs text-brand-muted">{% translate "When a courier delivers a cash order, the amount is added to their balance. Accept the money and press the button." %}</p>
+      <div class="mt-3 flex flex-col gap-2">
+        {% for row in couriers_cash %}
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/5 px-4 py-3">
+            <div>
+              <p class="font-semibold">{{ row.courier.display_name }} <span class="text-xs font-normal text-brand-muted">{{ row.courier.phone|default:"" }}</span></p>
+              <p class="text-xs text-brand-muted">{{ row.count }} {% translate "cash orders not handed over" %}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <p class="text-lg font-bold {% if row.due %}text-amber-300{% else %}text-brand-muted{% endif %}">{{ row.due|floatformat:"0g" }} {% translate "so'm" %}</p>
+              {% if row.due %}
+                {% translate "Confirm that you received the cash?" as confirm_cash %}
+                <form method="post" data-confirm="{{ confirm_cash }}">{% csrf_token %}<input type="hidden" name="courier" value="{{ row.courier.pk }}">{% if branches %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}
+                  <button class="btn-grad h-9 !px-4 text-xs">✅ {% translate "Cash received" %}</button></form>
+              {% endif %}
+            </div>
+          </div>
+        {% empty %}<p class="text-sm text-brand-muted">{% translate "No couriers yet." %}</p>{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</section>
+{% endblock %}

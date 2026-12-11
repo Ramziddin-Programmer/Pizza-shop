@@ -1,0 +1,11 @@
+{# Checkbox / radio tanlovlari — to'q sariq "chip" ko'rinishida #}
+<fieldset>
+  <legend class="mb-1.5 text-xs text-brand-muted">{{ field.label }}</legend>
+  <div class="flex flex-wrap gap-2">
+    {% for opt in field %}
+      <label class="chip">{{ opt.tag }}<span>{{ opt.choice_label }}</span></label>
+    {% endfor %}
+  </div>
+  {% if field.help_text %}<span class="mt-1 block text-[11px] text-white/40">{{ field.help_text }}</span>{% endif %}
+  {% for e in field.errors %}<span class="auth-error block">{{ e }}</span>{% endfor %}
+</fieldset>

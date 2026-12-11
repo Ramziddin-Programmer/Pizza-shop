@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Orders board" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Orders board" %}</h1>
+  <p class="mt-1 text-sm text-brand-muted">{% translate "Active orders. When the status changes, the customer gets a Telegram message from the bot." %}</p>
+  <div class="mt-4">{% include "dashboard/_branch_switch.html" %}</div>
+
+  <div class="mt-6 grid gap-4 lg:grid-cols-2">
+    {% for order in orders %}
+      <article class="popup p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-lg font-semibold">#{{ order.pk }} · {{ order.get_delivery_type_display }}</p>
+            <p class="text-xs text-brand-muted">{{ order.created_at|date:"d.m H:i" }} · {{ order.get_source_display }} · {{ order.get_payment_method_display }}{% if order.branch_id %} · 📍 {{ order.branch.name }}{% endif %}</p>
+            <span class="mt-2 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">{{ order.get_status_display }}</span>
+          </div>
+          <p class="whitespace-nowrap text-lg font-bold text-brand-light">{{ order.total|floatformat:"0g" }} {% translate "so'm" %}</p>
+        </div>
+        <p class="mt-3 text-sm">👤 {{ order.customer_name }} · <a href="tel:{{ order.phone }}" class="text-brand-light">{{ order.phone }}</a></p>
+        <div class="mt-2">{% include "dashboard/_order_location.html" %}</div>
+        <ul class="mt-3 text-sm text-brand-muted">
+          {% for item in order.items.all %}<li>• {{ item.product_name }} {{ item.size_label }} × {{ item.quantity }}</li>{% endfor %}
+        </ul>
+        {% if order.auto_discount_note %}<p class="mt-2 text-xs text-emerald-300">🎁 {{ order.auto_discount_note }}</p>{% endif %}
+        {% if order.comment %}<p class="mt-2 text-xs">💬 {{ order.comment }}</p>{% endif %}
+        {% if order.status == "pending_payment" %}
+          <form method="post" class="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-sky-500/10 p-3">
+            {% csrf_token %}<input type="hidden" name="order" value="{{ order.pk }}">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}
+            <input type="hidden" name="action" value="confirm_payment">
+            <span class="flex-1 text-xs text-sky-100">💳 {% translate "Waiting for card / Click payment." %}{% if order.payment_claimed_at %} <b>{% translate "Customer says: paid" %}</b>{% endif %}</span>
+            <button class="btn-grad h-9 !px-4 text-xs">✅ {% translate "Payment received" %}</button>
+          </form>
+        {% endif %}
+        {% if order.delivery_type == "delivery" %}
+          <form method="post" class="mt-4 flex gap-2">
+            {% csrf_token %}<input type="hidden" name="order" value="{{ order.pk }}">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}
+            <select name="courier" class="auth-input !h-10 flex-1" aria-label="{% translate 'Courier' %}">
+              <option value="">— {% translate "No courier" %} —</option>
+              {% for c in couriers %}<option value="{{ c.pk }}" {% if order.courier_id == c.pk %}selected{% endif %}>{{ c.display_name }}</option>{% endfor %}
+            </select>
+            <button class="btn-grad h-10 !px-5 text-sm">{% translate "Assign" %}</button>
+          </form>
+          {% if order.courier %}<p class="mt-2 text-xs text-brand-muted">🛵 {{ order.courier.display_name }}</p>{% endif %}
+        {% endif %}
+        {% translate "Cancel this order?" as confirm_cancel %}
+        <form method="post" class="mt-4 flex flex-wrap gap-2"
+              x-data @submit="if ($event.submitter?.value === 'cancelled' && !confirm('{{ confirm_cancel|escapejs }}')) $event.preventDefault()">
+          {% csrf_token %}<input type="hidden" name="order" value="{{ order.pk }}">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}<input type="hidden" name="action" value="status">
+          {% for value, label in order.board_actions %}
+            <button name="status" value="{{ value }}" class="{% if value == 'cancelled' %}btn-outline !border-red-400/50 !text-red-200{% else %}btn-outline{% endif %} h-9 !px-4 text-xs">{{ label }}</button>
+          {% endfor %}
+        </form>
+      </article>
+    {% empty %}
+      <p class="text-brand-muted">{% translate "No active orders yet." %}</p>
+    {% endfor %}
+  </div>
+
+  {% if finished %}
+    <h2 class="mt-12 text-xl font-bold">{% translate "Recently closed" %}</h2>
+    <ul class="mt-3 divide-y divide-white/10 text-sm">
+      {% for o in finished %}
+        <li class="flex flex-wrap justify-between gap-2 py-2">
+          <span>#{{ o.pk }} · {{ o.customer_name }} · {{ o.phone }}{% if o.courier %} · 🛵 {{ o.courier.display_name }}{% endif %}</span>
+          <span class="text-brand-muted">{{ o.get_status_display }} · {{ o.updated_at|date:"d.m H:i" }} · {{ o.total|floatformat:"0g" }} {% translate "so'm" %}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+{% endblock %}

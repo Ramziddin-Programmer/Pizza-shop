@@ -1,0 +1,1 @@
+{% if user.role == 'super_admin' %}{% url 'admin:index' %}{% else %}{% url 'dashboard:manager_home' %}{% endif %}

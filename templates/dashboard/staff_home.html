@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# Ofitsiant va boshqa lavozimdagi xodimlar: filial ma'lumoti, ofitsiantga — stol / olib ketish buyurtmalari #}
+{% block title %}{{ user.position_display }} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <h1 class="mt-8 text-[32px] font-extrabold">{% blocktranslate with role=user.position_display %}Welcome, {{ role }}!{% endblocktranslate %}</h1>
+  {% include "dashboard/_branch_switch.html" %}
+
+  {% if user.role == "waiter" %}
+    <h2 class="mt-8 text-xl font-bold">🍽 {% translate "Table and takeaway orders" %}</h2>
+    <div class="mt-3 grid gap-3 md:grid-cols-2">
+      {% for o in orders %}
+        <article class="popup p-4">
+          <div class="flex justify-between gap-2">
+            <p class="font-bold">#{{ o.pk }} · {{ o.get_delivery_type_display }}{% if o.table_number %} · {% translate "Table" %} {{ o.table_number }}{% endif %}</p>
+            <span class="rounded-full bg-white/10 px-2 py-0.5 text-xs">{{ o.get_status_display }}</span>
+          </div>
+          <p class="text-xs text-brand-muted">👤 {{ o.customer_name }}{% if o.guests_count %} · {{ o.guests_count }} 👥{% endif %}{% if o.scheduled_at %} · ⏰ {{ o.scheduled_at|date:"d.m H:i" }}{% endif %}</p>
+          <ul class="mt-2 text-sm text-brand-muted">{% for i in o.items.all %}<li>• {{ i.product_name }} {{ i.size_label }} × {{ i.quantity }}</li>{% endfor %}</ul>
+        </article>
+      {% empty %}<p class="text-sm text-brand-muted">{% translate "No active orders." %}</p>{% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-6 text-sm text-brand-muted">{% translate "Your account is active. Your manager will tell you about your tasks." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

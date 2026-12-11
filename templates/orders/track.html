@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% blocktranslate with id=order.pk %}Order #{{ id }}{% endblocktranslate %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-2xl py-10 md:py-14">
+  <a href="{% url 'core:home' %}" class="text-sm text-brand-muted transition hover:text-brand-light">← {% translate "Back to the site" %}</a>
+  <h1 class="mt-4 text-[32px] font-extrabold">{% translate "Order tracking" %}</h1>
+
+  <div class="popup mt-6 p-6">
+    {% include "partials/_order_tracker.html" with order=order tracker_id="trk-main" %}
+    {% if order.status == "pending_payment" %}
+      <a href="{% url 'orders:pay' order.public_id %}" class="btn-grad mt-5 h-11 w-full text-sm">💳 {% translate "Pay by card / Click" %}</a>
+    {% endif %}
+  </div>
+
+  {% if private and order.delivery_code and order.is_active and delivery_code_required %}
+    {# Yetkazish kodi: kuryer buyurtmani topshirganda so'raydi #}
+    <div class="popup mt-4 flex items-center justify-between gap-4 p-5">
+      <div>
+        <p class="font-semibold">🔑 {% translate "Delivery code" %}</p>
+        <p class="mt-1 text-xs text-brand-muted">{% translate "Tell this code to the courier when you receive the order. Do not share it before that." %}</p>
+      </div>
+      <p class="text-3xl font-black tracking-[0.3em] tabular-nums">{{ order.delivery_code }}</p>
+    </div>
+  {% endif %}
+
+  {% if private and order.delivery_type == "delivery" and order.latitude is not None %}
+    {# Jonli xarita: kuryer yo'lga chiqqanda uning joylashuvi va ko'chalar bo'ylab marshrut #}
+    <div class="popup mt-4 overflow-hidden" x-data="trackMap('{% url 'orders:courier_location' order.public_id %}')">
+      <div class="flex items-center justify-between gap-2 px-5 py-3 text-sm">
+        <p class="font-semibold">🗺 {% translate "Courier on the map" %}</p>
+        <p class="text-xs text-brand-muted" x-text="hint"></p>
+      </div>
+      <div x-ref="map" class="h-72 w-full bg-white/5"></div>
+    </div>
+  {% endif %}
+
+  <div class="popup mt-4 p-6 text-sm">
+    <p class="font-semibold">{% translate "Your order" %}</p>
+    <ul class="mt-3 flex flex-col gap-1.5 text-brand-muted">
+      {% for item in order.items.all %}
+        <li class="flex justify-between gap-3">
+          <span>{{ item.product_name }} {{ item.size_label }}{% if item.extras %} (+{% for x in item.extras %}{{ x.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %} × {{ item.quantity }}{% if item.notes %}<span class="block text-xs text-white/40">{{ item.notes|join:" · " }}</span>{% endif %}</span>
+          <span class="whitespace-nowrap">{% if item.is_gift %}🎁 {% translate "Free" %}{% else %}{{ item.line_total|floatformat:"0g" }}{% endif %}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="mt-4 flex justify-between border-t border-white/10 pt-3 text-base font-bold">
+      <span>{% translate "Total" %}</span><span>{{ order.total|floatformat:"0g" }} {% translate "so'm" %}</span>
+    </div>
+    {% if private and order.delivery_type == "delivery" %}<p class="mt-3 text-xs text-brand-muted">📍 {{ order.address_text }}</p>{% endif %}
+    <p class="mt-4 text-xs text-brand-muted">{% translate "Questions about the order?" %} <a href="tel:{{ site.phone|cut:' ' }}" class="text-brand-light">{{ site.phone }}</a></p>
+  </div>
+
+  {% if user.is_authenticated and order.user_id == user.pk %}
+    <a href="{% url 'accounts:profile' %}" class="btn-outline mt-6 h-11 !px-6 text-sm">{% translate "All my orders" %}</a>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/staff.js' %}?v={{ asset_v }}"></script>
+<script nonce="{{ request.csp_nonce }}">
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("trackMap", (url) => ({
+      hint: "", map: null, courier: null, line: null, timer: null, _routeAt: 0, _fitted: false,
+      async init() {
+        await this.tick();
+        this.timer = setInterval(() => this.tick(), 5000);
+      },
+      destroy() { clearInterval(this.timer); },
+      async tick() {
+        let d;
+        try {
+          const res = await fetch(url, { headers: { Accept: "application/json" }, credentials: "same-origin" });
+          if (!res.ok) return;
+          d = await res.json();
+        } catch { return; }
+        const M = window.pzMaps;
+        const L = await window.loadLeaflet().catch(() => null);
+        if (!L || !M) return;
+        if (!this.map) {
+          this.map = M.baseMap(L, this.$refs.map, d.dest || d.branch, 14);
+          if (d.branch) L.marker([d.branch.lat, d.branch.lng], { icon: M.pin(L, M.COLORS.branch, "🍕", 30) }).addTo(this.map).bindTooltip(Object.assign(document.createElement("span"), { textContent: d.branch.name }));
+          if (d.dest) L.marker([d.dest.lat, d.dest.lng], { icon: M.pin(L, M.COLORS.dest, "🏠", 30) }).addTo(this.map);
+        }
+        if (!d.active) { this.hint = gettext("Order closed"); clearInterval(this.timer); return; }
+        if (!d.courier) { this.hint = gettext("The courier will appear here once they are on the way."); return; }
+        const c = d.courier;
+        this.hint = "🛵 " + c.name + (c.fresh ? "" : " · " + gettext("signal lost, last known position"));
+        if (!this.courier) this.courier = L.marker([c.lat, c.lng], { icon: M.pin(L, M.COLORS.me, "🛵", 34), zIndexOffset: 1000 }).addTo(this.map);
+        else this.courier.setLatLng([c.lat, c.lng]);
+        if (d.dest && Date.now() - this._routeAt > 20000) {
+          this._routeAt = Date.now();
+          const r = await M.osrmRoute(c, d.dest);
+          if (this.line) this.line.remove();
+          const coords = r ? r.coords : [[c.lat, c.lng], [d.dest.lat, d.dest.lng]];
+          this.line = L.polyline(coords, { color: "#38bdf8", weight: 5, opacity: 0.9, dashArray: r ? null : "8 8" }).addTo(this.map);
+          if (r) this.hint += " · ~" + r.min + " " + gettext("min");
+          if (!this._fitted) { this.map.fitBounds(coords, { padding: [30, 30] }); this._fitted = true; }
+        }
+      },
+    }));
+  });
+</script>
+{% endblock %}

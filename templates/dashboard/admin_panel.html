@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{# Super Admin bosh sahifasi: analitika (Chart.js) #}
+{% block title %}{% translate "Analytics" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="py-10 md:py-14">
+  {% include "dashboard/_nav.html" %}
+  <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-[32px] font-extrabold">{% blocktranslate with role=role_label %}Welcome, {{ role }}!{% endblocktranslate %}</h1>
+      <p class="mt-1 text-sm text-brand-muted">{% translate "Analytics" %} · {% now "d.m.Y H:i" %}</p>
+    </div>
+    <div class="flex gap-2">
+      {% if pending_reviews %}<a href="{% url 'dashboard:admin_reviews' %}" class="btn-outline h-10 !px-4 text-sm">⭐ {% blocktranslate with n=pending_reviews %}{{ n }} reviews to approve{% endblocktranslate %}</a>{% endif %}
+      <button type="button" x-data @click="$store.auth.logout()" class="btn-outline h-10 !px-5 text-sm">{% translate "Log out" %}</button>
+    </div>
+  </div>
+
+  {{ analytics|json_script:"analytics-data" }}
+  {% with k=analytics.kpi %}
+  <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="popup p-5">
+      <p class="text-xs text-brand-muted">{% translate "Revenue today" %}</p>
+      <p class="mt-1 text-2xl font-extrabold text-brand-light">{{ k.revenueToday|floatformat:"0g" }}</p>
+      <p class="text-[11px] text-white/40">{% translate "Yesterday" %}: {{ k.revenueYesterday|floatformat:"0g" }}</p>
+    </div>
+    <div class="popup p-5">
+      <p class="text-xs text-brand-muted">{% translate "Orders today" %}</p>
+      <p class="mt-1 text-2xl font-extrabold">{{ k.ordersToday }}</p>
+      <p class="text-[11px] text-white/40">{% translate "Active now" %}: {{ k.activeNow }}</p>
+    </div>
+    <div class="popup p-5">
+      <p class="text-xs text-brand-muted">{% translate "Average check" %}</p>
+      <p class="mt-1 text-2xl font-extrabold">{{ k.avgCheck|floatformat:"0g" }}</p>
+      <p class="text-[11px] text-white/40">{% translate "so'm" %}</p>
+    </div>
+    <div class="popup p-5">
+      <p class="text-xs text-brand-muted">{% translate "Customers" %}</p>
+      <p class="mt-1 text-2xl font-extrabold">{{ k.customers }}</p>
+      <p class="text-[11px] text-white/40">{% translate "registered" %}</p>
+    </div>
+  </div>
+  {% endwith %}
+
+  <div class="mt-4 grid gap-4 lg:grid-cols-3">
+    <div class="popup p-5 lg:col-span-2">
+      <p class="font-semibold">{% translate "Revenue for 14 days" %}</p>
+      <div class="relative mt-3 h-64"><canvas id="chart-days"></canvas></div>
+    </div>
+    <div class="popup p-5">
+      <p class="font-semibold">{% translate "Orders today by hour" %}</p>
+      <div class="relative mt-3 h-64"><canvas id="chart-hours"></canvas></div>
+    </div>
+    <div class="popup p-5 lg:col-span-2">
+      <p class="font-semibold">{% translate "Top dishes (30 days)" %}</p>
+      {% if analytics.topProducts.labels %}
+        <div class="relative mt-3 h-72"><canvas id="chart-top"></canvas></div>
+      {% else %}<p class="mt-3 text-sm text-brand-muted">{% translate "No data yet." %}</p>{% endif %}
+    </div>
+    <div class="popup p-5">
+      <p class="font-semibold">🛵 {% translate "Fastest couriers (30 days)" %}</p>
+      <p class="text-[11px] text-white/40">{% translate "From “On the way” to “Delivered”" %}</p>
+      <ol class="mt-3 flex flex-col gap-2 text-sm">
+        {% for c in analytics.couriers %}
+          <li class="flex items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2">
+            <span>{% if forloop.first %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}{{ forloop.counter }}.{% endif %} {{ c.name }}</span>
+            <span class="text-brand-light">{{ c.avg }} {% translate "min" %} <span class="text-[11px] text-white/40">· {{ c.count }}</span></span>
+          </li>
+        {% empty %}
+          <li class="text-brand-muted">{% translate "No data yet." %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{# Chart.js 4.4.1 — loyiha ichida: tashqi CDN ishlamasa ham grafiklar chiqadi, begona kod kirib qolmaydi #}
+<script src="{% static 'js/vendor/chart.umd.js' %}"></script>
+<script nonce="{{ request.csp_nonce }}">
+  (function () {
+    const d = JSON.parse(document.getElementById("analytics-data").textContent);
+    if (!window.Chart) return;
+    Chart.defaults.color = "#A3A3A3";
+    Chart.defaults.borderColor = "rgba(255,255,255,0.06)";
+    Chart.defaults.font.family = "Montserrat, system-ui, sans-serif";
+    const fmt = (v) => Number(v).toLocaleString("ru-RU").replace(/,/g, " ");
+    const opts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
+
+    new Chart(document.getElementById("chart-days"), {
+      data: {
+        labels: d.days.labels,
+        datasets: [
+          { type: "bar", label: "{{ _('Revenue')|escapejs }}", data: d.days.revenue, backgroundColor: "rgba(255,93,41,0.75)", borderRadius: 6, yAxisID: "y" },
+          { type: "line", label: "{{ _('Orders')|escapejs }}", data: d.days.orders, borderColor: "#FE9C1C", backgroundColor: "#FE9C1C", tension: 0.35, yAxisID: "y1" },
+        ],
+      },
+      options: { ...opts, plugins: { legend: { display: true }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${fmt(c.raw)}` } } },
+        scales: { y: { ticks: { callback: fmt } }, y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { precision: 0 } } } },
+    });
+    new Chart(document.getElementById("chart-hours"), {
+      type: "bar",
+      data: { labels: d.hours.labels, datasets: [{ data: d.hours.orders, backgroundColor: "#FE9C1C", borderRadius: 4 }] },
+      options: { ...opts, scales: { y: { ticks: { precision: 0 } } } },
+    });
+    const top = document.getElementById("chart-top");
+    if (top) new Chart(top, {
+      type: "bar",
+      data: { labels: d.topProducts.labels, datasets: [{ data: d.topProducts.qty, backgroundColor: "rgba(255,93,41,0.75)", borderRadius: 6 }] },
+      options: { ...opts, indexAxis: "y", plugins: { legend: { display: false }, tooltip: { callbacks: {
+        label: (c) => `${c.raw} {{ _('pcs')|escapejs }} · ${fmt(d.topProducts.revenue[c.dataIndex])} {{ _("so'm")|escapejs }}` } } },
+        scales: { x: { ticks: { precision: 0 } } } },
+    });
+  })();
+</script>
+{% endblock %}

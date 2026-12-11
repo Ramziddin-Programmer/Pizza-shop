@@ -1,0 +1,12 @@
+{% load i18n %}<article class="event-card media-dark group">
+  <img src="{{ e.image.url }}" alt="" loading="lazy" decoding="async"
+       class="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-110">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/45 to-black/5"></div>
+  <div class="flex flex-col justify-center gap-6 p-7 md:p-9">
+    <h3 class="max-w-[230px] text-xl font-medium uppercase leading-tight md:text-[22px]">{{ e.title }}</h3>
+    <button type="button" class="btn-grad h-10 w-[190px] text-sm"
+            data-id="{{ e.pk }}" data-form="{{ e.accepts_requests|yesno:'1,0' }}"
+            data-title="{{ e.title }}" data-text="{{ e.description|default:e.short_text }}" data-image="{{ e.image.url }}"
+            @click="openEvent($el.dataset)">{% translate "More" %}</button>
+  </div>
+</article>

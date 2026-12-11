@@ -1,0 +1,733 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PizzaShop\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: static/js/app.js
+msgid "%s added to cart"
+msgstr "%s — в корзине"
+
+#: static/js/app.js
+msgid "%s dishes are no longer available and were skipped"
+msgstr "%s блюд сейчас нет, они пропущены"
+
+#: static/js/app.js
+msgid "A new code has been sent."
+msgstr "Новый код отправлен."
+
+#: static/js/app.js
+msgid "Accept new orders, change their status and move sold-out dishes to the stop-list."
+msgstr "Принимать новые заказы, менять их статус и переносить закончившиеся блюда в стоп-лист."
+
+#: static/js/app.js
+msgid "Added to favorites"
+msgstr "Добавлено в избранное"
+
+#: static/js/app.js
+msgid "Admin panel"
+msgstr "Админ-панель"
+
+#: static/js/app.js
+msgid "Arrived cold"
+msgstr "Привезли холодным"
+
+#: static/js/app.js
+msgid "Arrived hot"
+msgstr "Привезли горячим"
+
+#: static/js/app.js
+msgid "Cashback balance: %s so'm"
+msgstr "Баланс кешбэка: %s сум"
+
+#: static/js/app.js
+msgid "Changed my mind"
+msgstr "Передумал(а)"
+
+#: static/js/app.js
+msgid "Choose a table"
+msgstr "Выберите столик"
+
+#: static/js/app.js
+msgid "Choose from 1 to 5 stars."
+msgstr "Выберите от 1 до 5 звёзд."
+
+#: static/js/app.js
+msgid "Choose the date and time for your pre-order"
+msgstr "Выберите дату и время предзаказа"
+
+#: static/js/app.js
+msgid "Choose the delivery location on the map"
+msgstr "Выберите место доставки на карте"
+
+#: static/js/app.js
+msgid "Choose your arrival time"
+msgstr "Выберите время прихода"
+
+#: static/js/app.js
+msgid "Choose your gender"
+msgstr "Выберите пол"
+
+#: static/js/app.js
+msgid "Continue to menu"
+msgstr "Перейти к меню"
+
+#: static/js/app.js
+msgid "Courier"
+msgstr "Курьер"
+
+#: static/js/app.js
+msgid "Customer"
+msgstr "Клиент"
+
+#: static/js/app.js
+msgid "Customer login"
+msgstr "Вход для клиентов"
+
+#: static/js/app.js
+msgid "Delivery takes too long"
+msgstr "Слишком долгая доставка"
+
+#: static/js/app.js
+msgid "Enter the 4-digit code from the SMS"
+msgstr "Введите 4-значный код из SMS"
+
+#: static/js/app.js
+msgid "Enter your date of birth"
+msgstr "Укажите дату рождения"
+
+#: static/js/app.js
+msgid "Enter your login"
+msgstr "Введите логин"
+
+#: static/js/app.js
+msgid "Enter your name"
+msgstr "Введите имя"
+
+#: static/js/app.js
+msgid "Enter your password"
+msgstr "Введите пароль"
+
+#: static/js/app.js
+msgid "Fast delivery"
+msgstr "Быстрая доставка"
+
+#: static/js/app.js
+msgid "Full access: dishes, prices, photos, promo codes, staff and financial reports."
+msgstr "Полный доступ: блюда, цены, фото, промокоды, сотрудники и финансовые отчёты."
+
+#: static/js/app.js
+msgid "Happy hours: %s −%s%"
+msgstr "Счастливые часы: %s −%s%"
+
+#: static/js/app.js
+msgid "Late"
+msgstr "Опоздали"
+
+#: static/js/app.js
+msgid "Location access denied. Move the map to your building."
+msgstr "Доступ к геолокации запрещён. Передвиньте карту к вашему дому."
+
+#: static/js/app.js
+msgid "Log in or sign up to add dishes to your cart"
+msgstr "Войдите или зарегистрируйтесь, чтобы добавлять блюда в корзину"
+
+#: static/js/app.js
+msgid "Log in or sign up to place an order."
+msgstr "Войдите или зарегистрируйтесь, чтобы оформить заказ."
+
+#: static/js/app.js
+msgid "Manager"
+msgstr "Менеджер"
+
+#: static/js/app.js
+msgid "My account"
+msgstr "Личный кабинет"
+
+#: static/js/app.js
+msgid "My deliveries"
+msgstr "Мои доставки"
+
+#: static/js/app.js static/js/staff.js
+msgid "No connection. Check your internet and try again."
+msgstr "Нет соединения. Проверьте интернет и попробуйте снова."
+
+#: static/js/app.js
+msgid "Nothing found. Move the map to your building instead."
+msgstr "Ничего не найдено. Передвиньте карту к вашему дому."
+
+#: static/js/app.js
+msgid "Notifications are blocked in the browser settings"
+msgstr "Уведомления заблокированы в настройках браузера"
+
+#: static/js/app.js
+msgid "Open admin panel"
+msgstr "Открыть админ-панель"
+
+#: static/js/app.js
+msgid "Open my deliveries"
+msgstr "Открыть мои доставки"
+
+#: static/js/app.js
+msgid "Open orders board"
+msgstr "Открыть доску заказов"
+
+#: static/js/app.js
+msgid "Open: %s"
+msgstr "Открыто: %s"
+
+#: static/js/app.js
+msgid "Order #%s: %s"
+msgstr "Заказ #%s: %s"
+
+#: static/js/app.js
+msgid "Order history, saved addresses and your cashback balance."
+msgstr "История заказов, сохранённые адреса и баланс кешбэка."
+
+#: static/js/app.js
+msgid "Ordered by mistake"
+msgstr "Заказал(а) по ошибке"
+
+#: static/js/app.js
+msgid "Orders board"
+msgstr "Доска заказов"
+
+#: static/js/app.js
+msgid "Phone number updated"
+msgstr "Номер телефона обновлён"
+
+#: static/js/app.js
+msgid "PizzaShop kitchen"
+msgstr "Кухня PizzaShop"
+
+#: static/js/app.js
+msgid "Polite courier"
+msgstr "Вежливый курьер"
+
+#: static/js/app.js
+msgid "Promotion 2+1: every 3rd pizza is free"
+msgstr "Акция 2+1: каждая 3-я пицца бесплатно"
+
+#: static/js/app.js
+msgid "Removed from favorites"
+msgstr "Удалено из избранного"
+
+#: static/js/app.js
+msgid "Rude courier"
+msgstr "Грубый курьер"
+
+#: static/js/app.js
+msgid "See the deliveries assigned to you with the customer's address and mark them as delivered."
+msgstr "Видеть назначенные вам доставки с адресом клиента и отмечать их доставленными."
+
+#: static/js/app.js
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте ещё раз."
+
+#: static/js/app.js
+msgid "Sorry, this address is outside our delivery zones. Choose another address or takeaway."
+msgstr "Извините, этот адрес вне зон доставки. Выберите другой адрес или самовывоз."
+
+#: static/js/app.js
+msgid "Sorry, we do not deliver this far (%s km). Choose a closer address or takeaway."
+msgstr "Извините, мы не доставляем так далеко (%s км). Выберите адрес ближе или самовывоз."
+
+#: static/js/app.js
+msgid "Staff login"
+msgstr "Вход для сотрудников"
+
+#: static/js/app.js
+msgid "Super Admin"
+msgstr "Супер-админ"
+
+#: static/js/app.js
+msgid "Takeaway discount −%s%"
+msgstr "Скидка на самовывоз −%s%"
+
+#: static/js/app.js
+msgid "Tasty"
+msgstr "Вкусно"
+
+#: static/js/app.js
+msgid "Test mode: SMS code %s"
+msgstr "Тестовый режим: код из SMS %s"
+
+#: static/js/app.js
+msgid "The photo is too large (max 8 MB)."
+msgstr "Фото слишком большое (макс. 8 МБ)."
+
+#: static/js/app.js
+msgid "Use the format +998 90 123 45 67"
+msgstr "Формат: +998 90 123 45 67"
+
+#: static/js/app.js
+msgid "Want to change the order"
+msgstr "Хочу изменить заказ"
+
+#: static/js/app.js
+msgid "We are closed now, we open today at %s · pre-orders are available"
+msgstr "Сейчас мы закрыты, откроемся сегодня в %s · доступен предзаказ"
+
+#: static/js/app.js
+msgid "We are closed now, we open tomorrow at %s · pre-orders are available"
+msgstr "Сейчас мы закрыты, откроемся завтра в %s · доступен предзаказ"
+
+#: static/js/app.js
+msgid "We are not taking orders right now"
+msgstr "Сейчас мы не принимаем заказы"
+
+#: static/js/app.js
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: static/js/app.js
+msgid "Welcome, %s!"
+msgstr "Добро пожаловать, %s!"
+
+#: static/js/app.js
+msgid "Wrong order"
+msgstr "Неправильный заказ"
+
+#: static/js/app.js
+msgid "Your browser cannot detect location"
+msgstr "Ваш браузер не может определить местоположение"
+
+#: static/js/app.js templates/partials/cart_drawer.html
+msgid "cm"
+msgstr "см"
+
+#: static/js/app.js
+msgid "thin dough"
+msgstr "тонкое тесто"
+
+#: static/js/staff.js
+msgid "Accept %s so'm cash from %s?"
+msgstr "Принять %s сум наличными от %s?"
+
+#: static/js/staff.js
+msgid "Ask the customer for the 4-digit delivery code and enter it."
+msgstr "Спросите у клиента 4-значный код доставки и введите его."
+
+#: static/js/staff.js
+msgid "At the address — hand over the order"
+msgstr "Вы на адресе — передайте заказ"
+
+#: static/js/staff.js
+msgid "Free: %s · On the way: %s · Offline: %s"
+msgstr "Свободны: %s · В пути: %s · Офлайн: %s"
+
+#: static/js/staff.js
+msgid "GPS off"
+msgstr "GPS выключен"
+
+#: static/js/staff.js
+msgid "New order!"
+msgstr "Новый заказ!"
+
+#: static/js/staff.js
+msgid "No online couriers. Ask a courier to turn on Online."
+msgstr "Нет курьеров онлайн. Попросите курьера включить «Онлайн»."
+
+#: static/js/staff.js templates/dashboard/courier.html templates/dashboard/manager_panel.html
+msgid "Offline"
+msgstr "Офлайн"
+
+#: static/js/staff.js templates/dashboard/manager_panel.html
+msgid "On the way"
+msgstr "В пути"
+
+#: static/js/staff.js
+msgid "On the way to the customer"
+msgstr "В пути к клиенту"
+
+#: static/js/staff.js templates/dashboard/manager_panel.html
+msgid "Online (free)"
+msgstr "Онлайн (свободен)"
+
+#: static/js/staff.js
+msgid "Order #%s delivered?"
+msgstr "Заказ #%s доставлен?"
+
+#: static/js/staff.js
+msgid "Pass order #%s to another courier?"
+msgstr "Передать заказ #%s другому курьеру?"
+
+#: static/js/staff.js
+msgid "Payment for order #%s received on the card?"
+msgstr "Оплата заказа #%s поступила на карту?"
+
+#: static/js/staff.js
+msgid "Pick up the order at the pizzeria"
+msgstr "Заберите заказ в пиццерии"
+
+#: static/js/staff.js
+msgid "Picked up — start the route"
+msgstr "Забран — отправляйтесь в путь"
+
+#: static/js/staff.js
+msgid "✅ Delivered"
+msgstr "✅ Доставил"
+
+#: static/js/staff.js
+msgid "👨‍🍳 Kitchen is still cooking — press “Picked up” when you take it"
+msgstr "👨‍🍳 Кухня ещё готовит — нажмите «Забрал», когда возьмёте заказ"
+
+#: static/js/staff.js
+msgid "📍 Arrived"
+msgstr "📍 На месте"
+
+#: static/js/staff.js
+msgid "📦 Picked up"
+msgstr "📦 Забрал"
+
+#: static/js/staff.js
+msgid "🛵 On my way"
+msgstr "🛵 В пути"
+
+#: templates/accounts/profile.html
+msgid "Add a photo (optional)"
+msgstr "Добавить фото (необязательно)"
+
+#: templates/accounts/profile.html
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#: templates/accounts/profile.html templates/orders/pay.html
+msgid "Copy"
+msgstr "Копировать"
+
+#: templates/accounts/profile.html
+msgid "Delete your account permanently?"
+msgstr "Удалить аккаунт безвозвратно?"
+
+#: templates/accounts/profile.html
+msgid "Not set"
+msgstr "Не указан"
+
+#: templates/accounts/profile.html templates/partials/_order_tracker.html
+msgid "Notifications are on"
+msgstr "Уведомления включены"
+
+#: templates/accounts/profile.html
+msgid "Order pizza with my link and get a bonus!"
+msgstr "Закажите пиццу по моей ссылке и получите бонус!"
+
+#: templates/accounts/profile.html
+msgid "Send code"
+msgstr "Отправить код"
+
+#: templates/accounts/profile.html
+msgid "Turn on"
+msgstr "Включить"
+
+#: templates/core/home.html
+msgid "No dishes in this category yet."
+msgstr "В этой категории пока нет блюд."
+
+#: templates/core/home.html
+msgid "Nothing found for “%s”"
+msgstr "По запросу «%s» ничего не найдено"
+
+#: templates/dashboard/admin_zones.html
+msgid "Click on the map to add points. Points: %s"
+msgstr "Нажимайте на карту, чтобы добавить точки. Точек: %s"
+
+#: templates/dashboard/courier.html
+msgid "%s orders"
+msgstr "%s заказов"
+
+#: templates/dashboard/courier.html
+msgid "Building the route…"
+msgstr "Строим маршрут…"
+
+#: templates/dashboard/courier.html
+msgid "No orders yet. We will beep when a new one arrives 🔔"
+msgstr "Пока заказов нет. Подадим сигнал, когда придёт новый 🔔"
+
+#: templates/dashboard/courier.html
+msgid "Online"
+msgstr "Онлайн"
+
+#: templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_panel.html
+msgid "Real-time updates are on"
+msgstr "Обновления в реальном времени включены"
+
+#: templates/dashboard/courier.html
+msgid "Turn on Online to receive orders."
+msgstr "Включите «Онлайн», чтобы получать заказы."
+
+#: templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_panel.html
+msgid "Updating every few seconds"
+msgstr "Обновляется каждые несколько секунд"
+
+#: templates/dashboard/courier.html
+msgid "Waiting for GPS…"
+msgstr "Ожидание GPS…"
+
+#: templates/dashboard/courier.html templates/dashboard/manager_panel.html templates/orders/track.html templates/partials/cart_drawer.html
+msgid "min"
+msgstr "мин"
+
+#: templates/dashboard/courier.html templates/dashboard/manager_panel.html templates/partials/_card_options.html templates/partials/ai_recommendation.html templates/partials/cart_drawer.html
+msgid "so'm"
+msgstr "сум"
+
+#: templates/dashboard/courier.html
+msgid "✅ Paid"
+msgstr "✅ Оплачен"
+
+#: templates/dashboard/courier.html
+msgid "💵 Collect cash"
+msgstr "💵 Взять наличные"
+
+#: templates/dashboard/courier.html
+msgid "💵 handed over"
+msgstr "💵 сдано"
+
+#: templates/dashboard/courier.html
+msgid "💵 to hand over"
+msgstr "💵 к сдаче"
+
+#: templates/dashboard/kitchen.html
+msgid "In queue: %s"
+msgstr "В очереди: %s"
+
+#: templates/dashboard/kitchen.html
+msgid "Sound off"
+msgstr "Звук выкл."
+
+#: templates/dashboard/kitchen.html
+msgid "Sound on"
+msgstr "Звук вкл."
+
+#: templates/dashboard/kitchen.html
+msgid "cooking"
+msgstr "готовится"
+
+#: templates/dashboard/kitchen.html
+msgid "no courier"
+msgstr "нет курьера"
+
+#: templates/dashboard/kitchen.html
+msgid "waiting"
+msgstr "ожидает"
+
+#: templates/dashboard/manager_panel.html
+msgid "Active schedules: %s"
+msgstr "Активных расписаний: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Arrived"
+msgstr "На месте"
+
+#: templates/dashboard/manager_panel.html
+msgid "Assign to courier"
+msgstr "Назначить курьеру"
+
+#: templates/dashboard/manager_panel.html
+msgid "Cash to hand over: %s"
+msgstr "Наличные к сдаче: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Free: %s"
+msgstr "Свободны: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Offline: %s"
+msgstr "Офлайн: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "On the way: %s"
+msgstr "В пути: %s"
+
+#: templates/dashboard/manager_panel.html
+msgid "Only the Super Admin can change this for all branches"
+msgstr "Это для всех филиалов может менять только Супер-админ"
+
+#: templates/dashboard/manager_panel.html
+msgid "Picked up"
+msgstr "Забрал"
+
+#: templates/dashboard/manager_panel.html
+msgid "Reassign"
+msgstr "Переназначить"
+
+#: templates/dashboard/manager_panel.html
+msgid "free"
+msgstr "свободен"
+
+#: templates/dashboard/manager_panel.html
+msgid "today: %s"
+msgstr "сегодня: %s"
+
+#: templates/orders/track.html
+msgid "Order closed"
+msgstr "Заказ закрыт"
+
+#: templates/orders/track.html
+msgid "The courier will appear here once they are on the way."
+msgstr "Курьер появится здесь, когда выйдет в путь."
+
+#: templates/orders/track.html
+msgid "signal lost, last known position"
+msgstr "сигнал потерян, последнее известное место"
+
+#: templates/partials/_card_options.html
+msgid "Choose the second half"
+msgstr "Выберите вторую половинку"
+
+#: templates/partials/_card_options.html
+msgid "First half: %s · %s cm. The price is that of the more expensive half."
+msgstr "Первая половинка: %s · %s см. Цена — по более дорогой половинке."
+
+#: templates/partials/_card_options.html
+msgid "Half and half"
+msgstr "Из двух половинок"
+
+#: templates/partials/_order_tracker.html
+msgid "Courier %s is on the way"
+msgstr "Курьер %s в пути"
+
+#: templates/partials/_order_tracker.html
+msgid "Enjoy your meal!"
+msgstr "Приятного аппетита!"
+
+#: templates/partials/_order_tracker.html
+msgid "Enjoy your meal! +%s so'm cashback"
+msgstr "Приятного аппетита! +%s сум кешбэка"
+
+#: templates/partials/_order_tracker.html
+msgid "Notify me about the status"
+msgstr "Сообщать о статусе"
+
+#: templates/partials/_order_tracker.html
+msgid "Thank you for your feedback! Your rating: %s"
+msgstr "Спасибо за отзыв! Ваша оценка: %s"
+
+#: templates/partials/_order_tracker.html
+msgid "The courier is on the way"
+msgstr "Курьер в пути"
+
+#: templates/partials/_resend.html templates/partials/cart_drawer.html
+msgid "Resend the code in %s s"
+msgstr "Отправить код повторно через %s с"
+
+#: templates/partials/auth_modal.html
+msgid "Hi, %s!"
+msgstr "Здравствуйте, %s!"
+
+#: templates/partials/cart_drawer.html
+msgid "%s of %s orders to a free pizza"
+msgstr "До бесплатной пиццы: %s из %s заказов"
+
+#: templates/partials/cart_drawer.html
+msgid "Add %s so'm more for free delivery"
+msgstr "Добавьте ещё %s сум для бесплатной доставки"
+
+#: templates/partials/cart_drawer.html
+msgid "Balance: %s · up to %s for this order"
+msgstr "Баланс: %s · на этот заказ до %s"
+
+#: templates/partials/cart_drawer.html
+msgid "Book a table"
+msgstr "Забронировать стол"
+
+#: templates/partials/cart_drawer.html
+msgid "Choose any %s cm pizza — it costs 0 so'm"
+msgstr "Выберите любую пиццу %s см — она за 0 сум"
+
+#: templates/partials/cart_drawer.html
+msgid "Choose delivery location"
+msgstr "Выбрать место доставки"
+
+#: templates/partials/cart_drawer.html
+msgid "Choose “%s”"
+msgstr "Выбрать «%s»"
+
+#: templates/partials/cart_drawer.html
+msgid "Comment for the courier (e.g. call when you arrive)"
+msgstr "Комментарий для курьера (например: позвоните по приезде)"
+
+#: templates/partials/cart_drawer.html
+msgid "Comment for the order"
+msgstr "Комментарий к заказу"
+
+#: templates/partials/cart_drawer.html
+msgid "Delivery address"
+msgstr "Адрес доставки"
+
+#: templates/partials/cart_drawer.html
+msgid "Delivery: %s so'm"
+msgstr "Доставка: %s сум"
+
+#: templates/partials/cart_drawer.html
+msgid "Detecting address…"
+msgstr "Определяем адрес…"
+
+#: templates/partials/cart_drawer.html
+msgid "Free"
+msgstr "Бесплатно"
+
+#: templates/partials/cart_drawer.html
+msgid "Happy hours until %s"
+msgstr "Счастливые часы до %s"
+
+#: templates/partials/cart_drawer.html
+msgid "Log in to use your cashback"
+msgstr "Войдите, чтобы использовать кешбэк"
+
+#: templates/partials/cart_drawer.html
+msgid "Mark your building on the map"
+msgstr "Отметьте ваш дом на карте"
+
+#: templates/partials/cart_drawer.html
+msgid "Place order"
+msgstr "Оформить заказ"
+
+#: templates/partials/cart_drawer.html
+msgid "Send the code again"
+msgstr "Отправить код ещё раз"
+
+#: templates/partials/cart_drawer.html
+msgid "Takeaway discount −%s% is applied automatically"
+msgstr "Скидка на самовывоз −%s% применяется автоматически"
+
+#: templates/partials/cart_drawer.html
+msgid "We are closed now, we open at %s. Choose a time and we will deliver your pre-order."
+msgstr "Сейчас мы закрыты, откроемся в %s. Выберите время — доставим ваш предзаказ."
+
+#: templates/partials/cart_drawer.html
+msgid "We will send a 4-digit code by SMS."
+msgstr "Мы отправим 4-значный код в SMS."
+
+#: templates/partials/cart_drawer.html
+msgid "Working hours: %s"
+msgstr "Часы работы: %s"
+
+#: templates/partials/cart_drawer.html
+msgid "closed"
+msgstr "закрыт"
+
+#: templates/partials/cart_drawer.html
+msgid "free delivery"
+msgstr "бесплатная доставка"
+
+#: templates/partials/cart_drawer.html
+msgid "km"
+msgstr "км"
+
+#: templates/partials/pizza_card.html
+msgid "reviews: %s"
+msgstr "отзывов: %s"
+
+#: templates/partials/theme_toggle.html
+msgid "Switch to dark mode"
+msgstr "Включить тёмную тему"
+
+#: templates/partials/theme_toggle.html
+msgid "Switch to light mode"
+msgstr "Включить светлую тему"

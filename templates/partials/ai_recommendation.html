@@ -1,0 +1,29 @@
+{% load i18n %}{# ✨ AI tavsiya bloki. Parametrlar: compact (savatcha uchun), data_id (json_script id yoki bo'sh) #}
+<div x-data="aiRecommendation({% if data_id %}'{{ data_id }}'{% else %}null{% endif %}, {{ compact|yesno:'true,false' }})"
+     x-show="rec{% if compact %} && !inCart{% endif %}" x-cloak x-transition.opacity
+     class="ai-card {% if compact %}is-compact{% endif %}" aria-live="polite">
+  <template x-if="rec">
+    <div class="relative flex items-center gap-4 {% if not compact %}sm:gap-6{% endif %}">
+      <div class="ai-pizza shrink-0">
+        <img :src="rec.image" :alt="rec.name" class="{% if compact %}h-16 w-16{% else %}h-24 w-24 sm:h-32 sm:w-32{% endif %} object-contain" loading="lazy">
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="ai-badge">✨ <span>{% translate "AI recommendation" %}</span> <span class="text-white/50">· {% translate "just for you" %}</span></p>
+        <p class="mt-1 {% if compact %}text-xs{% else %}text-sm sm:text-[15px]{% endif %} leading-snug text-white/85" x-text="rec.text"></p>
+        {% if not compact %}
+        <div class="mt-2 flex flex-wrap gap-1.5" x-show="rec.tags.length">
+          <template x-for="tg in rec.tags" :key="tg.slug"><span class="ai-tag" x-text="tg.emoji + ' ' + tg.name"></span></template>
+        </div>
+        {% endif %}
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <p class="font-bold"><span x-text="rec.name"></span> <span class="text-brand-light" x-text="'· ' + formatSum(rec.price) + ' ' + gettext('so\'m')"></span>
+            <span class="text-xs font-normal text-white/40" x-text="rec.sizeLabel"></span></p>
+          <button type="button" class="btn-grad {% if compact %}h-8 !px-4 text-xs{% else %}h-10 !px-5 text-sm{% endif %}" @click="add()" :disabled="!rec.cartItem">
+            <span x-show="!added">+ {% translate "Add to cart" %}</span><span x-show="added">{% translate "Added" %} ✓</span>
+          </button>
+        </div>
+      </div>
+      <span x-show="loading" class="absolute right-0 top-0 text-xs text-white/40">…</span>
+    </div>
+  </template>
+</div>

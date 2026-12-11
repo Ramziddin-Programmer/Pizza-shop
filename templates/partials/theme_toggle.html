@@ -1,0 +1,7 @@
+{% load i18n %}{# Sky & Night: Light / Dark Mode almashtirgich. Holat — <html class="theme-light"> (static/js/app.js → Alpine.store("theme")) #}
+<button type="button" x-data class="theme-switch" role="switch" :aria-checked="$store.theme ? String($store.theme.dark) : 'true'"
+        @click="$store.theme.toggle()" aria-label="{% translate 'Dark mode' %}" :title="$store.theme && $store.theme.dark ? gettext('Switch to light mode') : gettext('Switch to dark mode')">
+  <span class="ts-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="ts-clouds" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="ts-knob" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
