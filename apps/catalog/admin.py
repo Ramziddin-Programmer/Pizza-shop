@@ -51,7 +51,7 @@ class IngredientStockAdmin(AuditedAdminMixin, admin.ModelAdmin):
 
 @admin.register(BranchProductStop)
 class BranchProductStopAdmin(admin.ModelAdmin):
-    list_display = ("product", "branch", "manual", "created_at")
+    list_display = ("product", "branch", "manual", "reason", "until", "created_by", "created_at")
     list_filter = ("branch", "manual")
 
 

@@ -11,6 +11,13 @@
     <img src="{{ p.image.url }}" alt="{{ p.name }}" width="170" height="170" loading="lazy" decoding="async"
          class="h-[150px] w-[150px] object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.5)] transition duration-700 group-hover:rotate-[30deg] md:h-[170px] md:w-[170px] {% if not p.is_available %}opacity-50 grayscale{% endif %}">
     </a>
+    {% if p.is_available %}
+      {# Tanlangan filialda (manzil / olib ketish filiali ma'lum bo'lsa) vaqtincha stop-listda #}
+      <span x-show="$store.checkout && $store.checkout.isStoppedHere({{ p.id }})" x-cloak
+            class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/80 px-3 py-1 text-xs font-medium text-red-200">
+        {% translate "Not available at your branch" %}
+      </span>
+    {% endif %}
     {% if not p.is_available %}
       <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/80 px-3 py-1 text-xs font-medium text-brand-light">
         {% translate "Not available" %}

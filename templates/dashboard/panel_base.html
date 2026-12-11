@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load i18n static admin_theme panel_tags %}
+{% comment %}
+  Xodimlar panelining YAGONA qobig'i: chap menyu (rolga qarab — apps/dashboard/menu.py), tepa panel
+  (sahifa nomi, Light/Dark, Chiqish), xabarlar va sahifa mazmuni — {% block panel %}.
+  Barcha ichki bo'limlar shundan meros oladi, shuning uchun menyu har sahifada doim turadi.
+  Telefonda menyu ☰ tugmasi bilan chapdan chiqadi. Uslub: static/src/input.css (.mgr-*).
+{% endcomment %}
+{% block main_class %}{% endblock %}
+
+{% block content %}
+{% panel_menu as pm %}
+<div class="mgr-shell" x-data="{ nav: false }" :class="nav && 'mgr-open'" @keydown.escape.window="nav = false">
+  <div class="mgr-backdrop" @click="nav = false"></div>
+
+  {# ---------------- Chap menyu ---------------- #}
+  <aside class="mgr-sidebar" aria-label="{% translate 'Sidebar' %}">
+    <div class="mgr-brand">
+      <a href="{{ pm.home.url|default:'/' }}" class="flex min-w-0 items-center gap-1.5">
+        <img src="{% static 'img/logo.svg' %}" alt="PizzaShop" width="92" height="19">
+        <span class="mgr-badge">{{ pm.badge }}</span>
+      </a>
+      <button type="button" class="mgr-iconbtn lg:hidden" @click="nav = false" aria-label="{% translate 'Close' %}">{% pz_icon "x" %}</button>
+    </div>
+
+    {% if user.branch_id and not user.is_super_admin %}
+      <div class="mgr-branch">{% pz_icon "store" "pz-icon pz-icon--sm" %}<span class="truncate">{{ user.branch.name }}</span></div>
+    {% endif %}
+
+    <nav class="mgr-nav">
+      {% if pm.home %}
+        <a href="{{ pm.home.url }}" class="mgr-link{% if pm.home.active %} is-active{% endif %}"{% if pm.home.active %} aria-current="page"{% endif %}>
+          {% pz_icon pm.home.icon %}<span>{{ pm.home.label }}</span>
+        </a>
+      {% endif %}
+      {% for group in pm.groups %}
+        <p class="mgr-nav-label">{{ group.label }}</p>
+        {% for item in group.items %}
+          <a href="{{ item.url }}" class="mgr-link{% if item.active %} is-active{% endif %}"{% if item.active %} aria-current="page"{% endif %}>
+            {% pz_icon item.icon %}<span>{{ item.label }}</span>
+          </a>
+        {% endfor %}
+      {% endfor %}
+    </nav>
+
+    <div class="mgr-user">
+      <span class="mgr-avatar">{{ user.initials }}</span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-semibold">{{ user.display_name }}</p>
+        <p class="truncate text-xs text-brand-muted">{{ user.position_display }}</p>
+      </div>
+      <a href="{% url 'accounts:password_change' %}" class="mgr-iconbtn !h-9 !w-9" title="{% translate 'Change password' %}" aria-label="{% translate 'Change password' %}">{% pz_icon "password" "pz-icon pz-icon--sm" %}</a>
+    </div>
+  </aside>
+
+  {# ---------------- Asosiy qism ---------------- #}
+  <div class="mgr-main">
+    <header class="mgr-topbar">
+      <div class="flex min-w-0 items-center gap-3">
+        <button type="button" class="mgr-iconbtn lg:hidden" @click="nav = true" aria-label="{% translate 'Menu' %}">{% pz_icon "menu" %}</button>
+        <a href="{{ pm.home.url|default:'/' }}" class="mgr-topbrand lg:hidden" aria-label="PizzaShop {{ pm.badge }}">
+          <img src="{% static 'img/logo.svg' %}" alt="PizzaShop" width="96" height="20"><span class="mgr-badge hidden min-[420px]:inline">{{ pm.badge }}</span>
+        </a>
+        <p class="hidden truncate text-sm font-semibold text-brand-muted lg:block">{% if pm.current %}{{ pm.current.label }}{% endif %}{% if user.branch_id and not user.is_super_admin %} · {{ user.branch.name }}{% endif %}</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        {% include "partials/theme_toggle.html" %}
+        <form method="post" action="{% url 'accounts:staff_logout' %}" data-clear-cache>{% csrf_token %}
+          <button type="submit" class="mgr-logout">{% pz_icon "logout" "pz-icon pz-icon--sm" %}<span class="hidden sm:inline">{% translate "Log out" %}</span></button>
+        </form>
+      </div>
+    </header>
+
+    <div class="mgr-content">
+      {% if messages %}
+        <div class="mb-6 flex flex-col gap-2">
+          {% for m in messages %}
+            <p class="rounded-2xl border px-4 py-3 text-sm {% if m.level_tag == 'error' %}border-red-400/40 bg-red-500/10 text-red-200{% else %}border-emerald-400/30 bg-emerald-500/10 text-emerald-200{% endif %}">{{ m }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block panel %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

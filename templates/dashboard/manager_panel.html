@@ -1,13 +1,12 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n static %}
 {# Menejer paneli: kuryerlar holati (jonli), kuryer biriktirish, 2+1 va Baxtli soatlar kalitlari #}
 {% block title %}{% translate "Live map" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
+{% block panel %}
 {{ manager_data|json_script:"manager-data" }}
-<section class="py-10 md:py-14" x-data="managerPanel({ feed: '{% url 'dashboard:manager_feed' %}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}', action: '{% url 'dashboard:manager_action' %}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}' }, JSON.parse(document.getElementById('manager-data').textContent))">
-  {% include "dashboard/_nav.html" %}
-  <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
+<section class="panel-page" x-data="managerPanel({ feed: '{% url 'dashboard:manager_feed' %}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}', action: '{% url 'dashboard:manager_action' %}{% if branch and branches %}?branch={{ branch.pk }}{% endif %}' }, JSON.parse(document.getElementById('manager-data').textContent))">
+  <div class="flex flex-wrap items-end justify-between gap-3">
     <div>
       <h1 class="text-[32px] font-extrabold">🗺 {% translate "Live map" %}</h1>
       <p class="text-sm text-brand-muted">{% translate "Updates automatically every few seconds." %} <span x-show="lastError" class="text-red-300" x-text="lastError"></span></p>

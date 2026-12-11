@@ -1,5 +1,8 @@
 """Menejer paneli: chap menyuli bosh sahifa, cheklangan menyu, filial izolyatsiyasi, ichki sahifalar va stop-list."""
+from datetime import timedelta
+
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.branches.tests import BranchBase
 from apps.catalog.inventory import refresh_availability
@@ -36,16 +39,28 @@ class ManagerPanelTests(BranchBase):
         for name in ("dashboard:branches", "dashboard:audit", "dashboard:admin_products"):
             self.assertNotEqual(self.client.get(reverse(name)).status_code, 200)
 
-    def test_inner_pages_have_back_button_to_manager_home(self):
+    def test_inner_pages_keep_sidebar(self):
         self.client.force_login(self.manager)
         home = reverse("dashboard:manager_home")
         for name, _icon, _label in MANAGER_MENU[1:]:
+            url = reverse(name)
             with self.subTest(page=name):
-                html = self.client.get(reverse(name)).content.decode()
-                self.assertIn(f'href="{home}" class="btn-back"', html)
-                # eski gorizontal menyu (bo'limlar tugmalari qatori) yo'q
-                self.assertNotIn(f'href="{reverse("dashboard:promotions")}" class="category-tab', html)
-                self.assertNotIn(f'href="{reverse("accounts:password_change")}" class="category-tab', html)
+                html = self.client.get(url).content.decode()
+                if name == "dashboard:kitchen":  # to'liq ekranli KDS — "← Bosh panelga" bilan
+                    self.assertIn(f'href="{home}" class="btn-back"', html)
+                    continue
+                self.assertIn('class="mgr-sidebar"', html)
+                self.assertIn(f'href="{url}" class="mgr-link is-active"', html)
+                self.assertNotIn(f'href="{reverse("dashboard:promotions")}" class="category-tab', html)  # eski menyu yo'q
+
+    def test_waiter_gets_shell_with_own_home_only(self):
+        from apps.orders.tests import User
+
+        waiter = User.objects.create_user("ofitsiant", password="x", role=User.Role.WAITER, branch=self.branch)
+        self.client.force_login(waiter)
+        html = self.client.get(reverse("dashboard:staff_home")).content.decode()
+        self.assertIn('class="mgr-sidebar"', html)
+        self.assertNotIn(f'href="{reverse("dashboard:finance")}"', html)
 
     def test_dashboard_shows_only_own_branch(self):
         order = place_order(self.data(), self.customer, now=WED_13)
@@ -98,3 +113,29 @@ class BranchStopListTests(BranchBase):
         res = self.client.get(self.url)
         self.assertContains(res, "Pepperoni")
         self.assertContains(res, 'value="stop"')
+
+    def test_stop_with_reason_and_end_of_day(self):
+        self.client.post(self.url, {"id": self.product.pk, "action": "stop", "reason": "Pech buzilgan", "duration": "day"})
+        stop = BranchProductStop.objects.get(product=self.product)
+        self.assertEqual(stop.reason, "Pech buzilgan")
+        self.assertEqual(stop.created_by, self.manager)
+        self.assertIsNotNone(stop.until)
+        self.assertGreater(stop.until, timezone.now())
+        self.assertContains(self.client.get(self.url), "Pech buzilgan")
+
+    def test_expired_stop_no_longer_blocks_orders(self):
+        BranchProductStop.objects.create(branch=self.branch, product=self.product, manual=True,
+                                         until=timezone.now() - timedelta(minutes=1))
+        order = place_order(self.data(), self.customer, now=WED_13)  # muddati o'tgan — to'sqinlik qilmaydi
+        self.assertEqual(order.branch, self.branch)
+        self.client.get(self.url)  # sahifa ochilganda tozalanadi
+        self.assertFalse(BranchProductStop.objects.exists())
+
+    def test_checkout_config_has_active_branch_stops(self):
+        from apps.orders.services import checkout_config
+
+        BranchProductStop.objects.create(branch=self.branch, product=self.product, manual=True)
+        BranchProductStop.objects.create(branch=self.far_branch, product=self.product, manual=True,
+                                         until=timezone.now() - timedelta(minutes=1))
+        stops = checkout_config()["branchStops"]
+        self.assertEqual(stops, {str(self.branch.pk): [self.product.pk]})

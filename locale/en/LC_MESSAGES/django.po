@@ -636,53 +636,9 @@ msgstr "This event is not available."
 msgid "Too many requests. Please try again later."
 msgstr "Too many requests. Please try again later."
 
-#: apps/core/templatetags/admin_theme.py templates/admin/base_site.html templates/dashboard/_nav.html templates/dashboard/admin_panel.html
-msgid "Analytics"
-msgstr "Analytics"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/audit.html
-msgid "Audit Log"
-msgstr "Audit Log"
-
 #: apps/core/templatetags/admin_theme.py
 msgid "Axes"
 msgstr "Axes"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/branches.html
-msgid "Branches"
-msgstr "Branches"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/branches.html templates/dashboard/couriers.html templates/dashboard/manager_panel.html
-msgid "Couriers"
-msgstr "Couriers"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/admin_zones.html
-msgid "Delivery zones"
-msgstr "Delivery zones"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/finance.html
-msgid "Finance"
-msgstr "Finance"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/inventory.html
-msgid "Inventory"
-msgstr "Inventory"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/manager_panel.html
-msgid "Kitchen screen"
-msgstr "Kitchen screen"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/couriers.html templates/dashboard/manager_panel.html
-msgid "Live map"
-msgstr "Live map"
-
-#: apps/core/templatetags/admin_theme.py
-msgid "Management"
-msgstr "Management"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/admin_products.html templates/dashboard/branch_menu.html
-msgid "Menu & prices"
-msgstr "Menu & prices"
 
 #: apps/core/templatetags/admin_theme.py templates/dashboard/branches.html
 msgid "New branch"
@@ -700,33 +656,9 @@ msgstr "New event"
 msgid "New promo code"
 msgstr "New promo code"
 
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py apps/dashboard/views.py templates/dashboard/_nav.html templates/dashboard/branch_detail.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/orders.html
-msgid "Orders board"
-msgstr "Orders board"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/dashboard/_nav.html templates/dashboard/promotions.html
-msgid "Promotions"
-msgstr "Promotions"
-
-#: apps/core/templatetags/admin_theme.py templates/catalog/product_detail.html templates/dashboard/_nav.html templates/dashboard/admin_reviews.html
-msgid "Reviews"
-msgstr "Reviews"
-
 #: apps/core/templatetags/admin_theme.py
 msgid "Site settings"
 msgstr "Site settings"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py templates/accounts/staff_login.html templates/dashboard/_nav.html templates/dashboard/couriers.html templates/dashboard/staff.html
-msgid "Staff"
-msgstr "Staff"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html templates/dashboard/admin_customers.html
-msgid "Top-100 customers"
-msgstr "Top-100 customers"
-
-#: apps/core/templatetags/admin_theme.py
-msgid "Work panels"
-msgstr "Work panels"
 
 #: apps/core/templatetags/admin_theme.py
 msgid "access attempt"
@@ -1072,7 +1004,7 @@ msgstr "Valid until (date)"
 msgid "Who receives it"
 msgstr "Who receives it"
 
-#: apps/dashboard/manager_views.py templates/admin/nav_sidebar.html templates/dashboard/manager_home.html
+#: apps/dashboard/manager_views.py apps/dashboard/menu.py templates/admin/nav_sidebar.html
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -1087,6 +1019,78 @@ msgstr "“%(name)s” is on the stop-list in this branch."
 #: apps/dashboard/manager_views.py
 msgid "“%(name)s” is stopped because ingredients ran out — restock them in Inventory."
 msgstr "“%(name)s” is stopped because ingredients ran out — restock them in Inventory."
+
+#: apps/dashboard/menu.py templates/admin/base_site.html templates/dashboard/admin_panel.html
+msgid "Analytics"
+msgstr "Analytics"
+
+#: apps/dashboard/menu.py templates/dashboard/audit.html
+msgid "Audit Log"
+msgstr "Audit Log"
+
+#: apps/dashboard/menu.py templates/dashboard/branches.html
+msgid "Branches"
+msgstr "Branches"
+
+#: apps/dashboard/menu.py templates/dashboard/branches.html templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+msgid "Couriers"
+msgstr "Couriers"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_zones.html
+msgid "Delivery zones"
+msgstr "Delivery zones"
+
+#: apps/dashboard/menu.py templates/dashboard/finance.html
+msgid "Finance"
+msgstr "Finance"
+
+#: apps/dashboard/menu.py templates/dashboard/inventory.html
+msgid "Inventory"
+msgstr "Inventory"
+
+#: apps/dashboard/menu.py templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/manager_panel.html
+msgid "Kitchen screen"
+msgstr "Kitchen screen"
+
+#: apps/dashboard/menu.py templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+msgid "Live map"
+msgstr "Live map"
+
+#: apps/dashboard/menu.py
+msgid "Management"
+msgstr "Management"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_products.html templates/dashboard/branch_menu.html
+msgid "Menu & prices"
+msgstr "Menu & prices"
+
+#: apps/dashboard/menu.py apps/dashboard/views.py templates/dashboard/branch_detail.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/orders.html
+msgid "Orders board"
+msgstr "Orders board"
+
+#: apps/dashboard/menu.py templates/dashboard/promotions.html
+msgid "Promotions"
+msgstr "Promotions"
+
+#: apps/dashboard/menu.py templates/catalog/product_detail.html templates/dashboard/admin_reviews.html
+msgid "Reviews"
+msgstr "Reviews"
+
+#: apps/dashboard/menu.py templates/accounts/staff_login.html templates/dashboard/couriers.html templates/dashboard/staff.html
+msgid "Staff"
+msgstr "Staff"
+
+#: apps/dashboard/menu.py
+msgid "Stop-list"
+msgstr "Stop-list"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_customers.html
+msgid "Top-100 customers"
+msgstr "Top-100 customers"
+
+#: apps/dashboard/menu.py
+msgid "Work panels"
+msgstr "Work panels"
 
 #: apps/dashboard/staff_views.py
 msgid "%(name)s turned off"
@@ -1536,7 +1540,7 @@ msgstr "%(site_name)s: reset your password"
 msgid "Current password"
 msgstr "Current password"
 
-#: templates/accounts/password_change.html templates/accounts/profile.html templates/admin/base_site.html templates/dashboard/_nav.html templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/partials/navbar.html
+#: templates/accounts/password_change.html templates/accounts/profile.html templates/admin/base_site.html templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/panel_base.html templates/partials/navbar.html
 msgid "Log out"
 msgstr "Log out"
 
@@ -1724,7 +1728,7 @@ msgstr "Optional. If you already have a website account with this email, enter i
 msgid "Order history"
 msgstr "Order history"
 
-#: templates/accounts/profile.html templates/accounts/staff_login.html templates/dashboard/_nav.html templates/dashboard/courier.html templates/partials/auth_modal.html
+#: templates/accounts/profile.html templates/accounts/staff_login.html templates/dashboard/courier.html templates/partials/auth_modal.html
 msgid "Password"
 msgstr "Password"
 
@@ -1852,11 +1856,11 @@ msgstr "Super Admin? Get a password reset link by email"
 msgid "You are currently signed in as %(name)s. Signing in below will switch the account."
 msgstr "You are currently signed in as %(name)s. Signing in below will switch the account."
 
-#: templates/admin/base_site.html
+#: templates/admin/base_site.html templates/dashboard/panel_base.html
 msgid "Change password"
 msgstr "Change password"
 
-#: templates/admin/base_site.html templates/catalog/product_detail.html templates/core/home.html templates/dashboard/manager_home.html templates/partials/footer.html templates/partials/navbar.html
+#: templates/admin/base_site.html templates/catalog/product_detail.html templates/core/home.html templates/dashboard/panel_base.html templates/partials/footer.html templates/partials/navbar.html
 msgid "Menu"
 msgstr "Menu"
 
@@ -1988,7 +1992,7 @@ msgstr "today"
 msgid "vs yesterday"
 msgstr "vs yesterday"
 
-#: templates/admin/nav_sidebar.html templates/core/home.html templates/dashboard/manager_home.html templates/partials/_card_options.html templates/partials/auth_modal.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
+#: templates/admin/nav_sidebar.html templates/core/home.html templates/dashboard/panel_base.html templates/partials/_card_options.html templates/partials/auth_modal.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
 msgid "Close"
 msgstr "Close"
 
@@ -2008,7 +2012,7 @@ msgstr "Open the website"
 msgid "Search sections…"
 msgstr "Search sections…"
 
-#: templates/admin/nav_sidebar.html templates/dashboard/manager_home.html
+#: templates/admin/nav_sidebar.html templates/dashboard/panel_base.html
 msgid "Sidebar"
 msgstr "Sidebar"
 
@@ -2255,17 +2259,9 @@ msgstr "Public offer"
 msgid "Version %(v)s · updated %(d)s"
 msgstr "Version %(v)s · updated %(d)s"
 
-#: templates/dashboard/_admin_topbar.html templates/dashboard/kitchen.html
-msgid "Back to dashboard"
-msgstr "Back to dashboard"
-
 #: templates/dashboard/_branch_switch.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "inactive"
 msgstr "inactive"
-
-#: templates/dashboard/_nav.html templates/partials/footer.html templates/partials/navbar.html
-msgid "Home"
-msgstr "Home"
 
 #: templates/dashboard/_order_location.html
 msgid "Table #%(n)s, guests: %(g)s"
@@ -2608,16 +2604,20 @@ msgid "Dishes"
 msgstr "Dishes"
 
 #: templates/dashboard/branch_menu.html
+msgid "For 2 hours"
+msgstr "For 2 hours"
+
+#: templates/dashboard/branch_menu.html
+msgid "For how long"
+msgstr "For how long"
+
+#: templates/dashboard/branch_menu.html
 msgid "Ingredients ran out — restock in Inventory"
 msgstr "Ingredients ran out — restock in Inventory"
 
 #: templates/dashboard/branch_menu.html
 msgid "On the stop-list"
 msgstr "On the stop-list"
-
-#: templates/dashboard/branch_menu.html
-msgid "On the stop-list in this branch"
-msgstr "On the stop-list in this branch"
 
 #: templates/dashboard/branch_menu.html
 msgid "Only stopped"
@@ -2630,6 +2630,10 @@ msgstr "Prices are the same for the whole network and are set by the Super Admin
 #: templates/dashboard/branch_menu.html
 msgid "Put on the stop-list"
 msgstr "Put on the stop-list"
+
+#: templates/dashboard/branch_menu.html
+msgid "Reason (optional)"
+msgstr "Reason (optional)"
 
 #: templates/dashboard/branch_menu.html
 msgid "Return"
@@ -2648,8 +2652,28 @@ msgid "Stopped for the whole network (Super Admin)"
 msgstr "Stopped for the whole network (Super Admin)"
 
 #: templates/dashboard/branch_menu.html
+msgid "Stopped until %(t)s"
+msgstr "Stopped until %(t)s"
+
+#: templates/dashboard/branch_menu.html
+msgid "Stopped until returned by hand"
+msgstr "Stopped until returned by hand"
+
+#: templates/dashboard/branch_menu.html
 msgid "The menu is empty."
 msgstr "The menu is empty."
+
+#: templates/dashboard/branch_menu.html
+msgid "Until I return it"
+msgstr "Until I return it"
+
+#: templates/dashboard/branch_menu.html
+msgid "Until the end of the day"
+msgstr "Until the end of the day"
+
+#: templates/dashboard/branch_menu.html
+msgid "e.g. oven is broken"
+msgstr "e.g. oven is broken"
 
 #: templates/dashboard/branches.html
 msgid "Branch photos (you can choose several)"
@@ -3026,6 +3050,10 @@ msgstr "Used in"
 #: templates/dashboard/inventory.html
 msgid "all sizes"
 msgstr "all sizes"
+
+#: templates/dashboard/kitchen.html
+msgid "Back to dashboard"
+msgstr "Back to dashboard"
 
 #: templates/dashboard/kitchen.html
 msgid "No orders in the queue"
@@ -3756,8 +3784,16 @@ msgid "Search street or landmark"
 msgstr "Search street or landmark"
 
 #: templates/partials/cart_drawer.html
+msgid "Some dishes are temporarily unavailable at branch “%s”. Remove them or choose another branch."
+msgstr "Some dishes are temporarily unavailable at branch “%s”. Remove them or choose another branch."
+
+#: templates/partials/cart_drawer.html
 msgid "Table number"
 msgstr "Table number"
+
+#: templates/partials/cart_drawer.html
+msgid "Temporarily unavailable at this branch"
+msgstr "Temporarily unavailable at this branch"
 
 #: templates/partials/cart_drawer.html
 msgid "The map could not be loaded. Check your internet connection."
@@ -3778,6 +3814,10 @@ msgstr "More"
 #: templates/partials/footer.html
 msgid "Free coffee with 3 pizzas"
 msgstr "Free coffee with 3 pizzas"
+
+#: templates/partials/footer.html templates/partials/navbar.html
+msgid "Home"
+msgstr "Home"
 
 #: templates/partials/footer.html
 msgid "Kitchen tour"
@@ -3818,6 +3858,10 @@ msgstr "Open: %(hours)s"
 #: templates/partials/navbar.html
 msgid "home"
 msgstr "home"
+
+#: templates/partials/pizza_card.html
+msgid "Not available at your branch"
+msgstr "Not available at your branch"
 
 #: templates/partials/pizza_card.html
 msgid "Order now"

@@ -1153,6 +1153,25 @@ document.addEventListener("alpine:init", () => {
       this.persist();
       this.refresh();
     },
+    /* ---- Filial stop-listi (menejer qo'lda yoki masalliq tugagani uchun) — oldindan ogohlantirish ---- */
+    /** Buyurtma qaysi filialdan: yetkazishda — manzilga eng yaqini, olib ketish / stolda — tanlangani. Noma'lum — null. */
+    get currentBranch() {
+      if (this.orderType === "delivery") {
+        const b = this.location ? nearestBranch(this.location) : null;
+        return b && b.id ? b : null;
+      }
+      return this.branchId ? (CFG.branches || []).find((b) => b.id === this.branchId) || null : null;
+    },
+    isStoppedHere(productId) {
+      const b = this.currentBranch;
+      return !!(b && productId && (CFG.branchStops?.[b.id] || []).includes(productId));
+    },
+    itemStopped(item) {
+      return this.isStoppedHere(item.productId) || (!!item.halfProductId && this.isStoppedHere(item.halfProductId));
+    },
+    get stoppedItems() {
+      return Alpine.store("cart").items.filter((i) => this.itemStopped(i));
+    },
     setLocation(loc) {
       this.location = loc;
       delete this.errors.location;

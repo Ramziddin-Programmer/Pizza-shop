@@ -718,68 +718,9 @@ msgstr "Bu tadbir mavjud emas."
 msgid "Too many requests. Please try again later."
 msgstr "So'rovlar juda ko'p. Keyinroq urinib ko'ring."
 
-#: apps/core/templatetags/admin_theme.py templates/admin/base_site.html
-#: templates/dashboard/_nav.html templates/dashboard/admin_panel.html
-msgid "Analytics"
-msgstr "Analitika"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/audit.html
-msgid "Audit Log"
-msgstr "Audit jurnali"
-
 #: apps/core/templatetags/admin_theme.py
 msgid "Axes"
 msgstr "Kirish xavfsizligi (Axes)"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/branches.html
-msgid "Branches"
-msgstr "Filiallar"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/branches.html
-#: templates/dashboard/couriers.html templates/dashboard/manager_panel.html
-msgid "Couriers"
-msgstr "Kuryerlar"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/admin_zones.html
-msgid "Delivery zones"
-msgstr "Yetkazish zonalari"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/finance.html
-msgid "Finance"
-msgstr "Moliya"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/inventory.html
-msgid "Inventory"
-msgstr "Ombor"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html
-#: templates/dashboard/manager_panel.html
-msgid "Kitchen screen"
-msgstr "Oshxona ekrani"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/couriers.html
-#: templates/dashboard/manager_panel.html
-msgid "Live map"
-msgstr "Jonli xarita"
-
-#: apps/core/templatetags/admin_theme.py
-msgid "Management"
-msgstr "Boshqaruv"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/admin_products.html
-#: templates/dashboard/branch_menu.html
-msgid "Menu & prices"
-msgstr "Menyu va narxlar"
 
 #: apps/core/templatetags/admin_theme.py templates/dashboard/branches.html
 msgid "New branch"
@@ -797,41 +738,9 @@ msgstr "Yangi tadbir"
 msgid "New promo code"
 msgstr "Yangi promokod"
 
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: apps/dashboard/views.py templates/dashboard/_nav.html
-#: templates/dashboard/branch_detail.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html templates/dashboard/orders.html
-msgid "Orders board"
-msgstr "Buyurtmalar doskasi"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/promotions.html
-msgid "Promotions"
-msgstr "Aksiyalar"
-
-#: apps/core/templatetags/admin_theme.py templates/catalog/product_detail.html
-#: templates/dashboard/_nav.html templates/dashboard/admin_reviews.html
-msgid "Reviews"
-msgstr "Sharhlar"
-
 #: apps/core/templatetags/admin_theme.py
 msgid "Site settings"
 msgstr "Sayt sozlamalari"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/accounts/staff_login.html templates/dashboard/_nav.html
-#: templates/dashboard/couriers.html templates/dashboard/staff.html
-msgid "Staff"
-msgstr "Xodimlar"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/admin_customers.html
-msgid "Top-100 customers"
-msgstr "Top-100 mijozlar"
-
-#: apps/core/templatetags/admin_theme.py
-msgid "Work panels"
-msgstr "Ish panellari"
 
 #: apps/core/templatetags/admin_theme.py
 msgid "access attempt"
@@ -1194,8 +1103,8 @@ msgstr "Amal qilish tugashi (sana)"
 msgid "Who receives it"
 msgstr "Kimga yuboriladi"
 
-#: apps/dashboard/manager_views.py templates/admin/nav_sidebar.html
-#: templates/dashboard/manager_home.html
+#: apps/dashboard/manager_views.py apps/dashboard/menu.py
+#: templates/admin/nav_sidebar.html
 msgid "Dashboard"
 msgstr "Bosh panel"
 
@@ -1213,6 +1122,88 @@ msgid ""
 "Inventory."
 msgstr ""
 "“%(name)s” masalliq tugagani uchun to'xtagan — Ombor bo'limida kirim qiling."
+
+#: apps/dashboard/menu.py templates/admin/base_site.html
+#: templates/dashboard/admin_panel.html
+msgid "Analytics"
+msgstr "Analitika"
+
+#: apps/dashboard/menu.py templates/dashboard/audit.html
+msgid "Audit Log"
+msgstr "Audit jurnali"
+
+#: apps/dashboard/menu.py templates/dashboard/branches.html
+msgid "Branches"
+msgstr "Filiallar"
+
+#: apps/dashboard/menu.py templates/dashboard/branches.html
+#: templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+msgid "Couriers"
+msgstr "Kuryerlar"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_zones.html
+msgid "Delivery zones"
+msgstr "Yetkazish zonalari"
+
+#: apps/dashboard/menu.py templates/dashboard/finance.html
+msgid "Finance"
+msgstr "Moliya"
+
+#: apps/dashboard/menu.py templates/dashboard/inventory.html
+msgid "Inventory"
+msgstr "Ombor"
+
+#: apps/dashboard/menu.py templates/dashboard/kitchen.html
+#: templates/dashboard/manager_home.html
+#: templates/dashboard/manager_panel.html
+msgid "Kitchen screen"
+msgstr "Oshxona ekrani"
+
+#: apps/dashboard/menu.py templates/dashboard/couriers.html
+#: templates/dashboard/manager_panel.html
+msgid "Live map"
+msgstr "Jonli xarita"
+
+#: apps/dashboard/menu.py
+msgid "Management"
+msgstr "Boshqaruv"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_products.html
+#: templates/dashboard/branch_menu.html
+msgid "Menu & prices"
+msgstr "Menyu va narxlar"
+
+#: apps/dashboard/menu.py apps/dashboard/views.py
+#: templates/dashboard/branch_detail.html templates/dashboard/kitchen.html
+#: templates/dashboard/manager_home.html templates/dashboard/orders.html
+msgid "Orders board"
+msgstr "Buyurtmalar doskasi"
+
+#: apps/dashboard/menu.py templates/dashboard/promotions.html
+msgid "Promotions"
+msgstr "Aksiyalar"
+
+#: apps/dashboard/menu.py templates/catalog/product_detail.html
+#: templates/dashboard/admin_reviews.html
+msgid "Reviews"
+msgstr "Sharhlar"
+
+#: apps/dashboard/menu.py templates/accounts/staff_login.html
+#: templates/dashboard/couriers.html templates/dashboard/staff.html
+msgid "Staff"
+msgstr "Xodimlar"
+
+#: apps/dashboard/menu.py
+msgid "Stop-list"
+msgstr "Stop-list"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_customers.html
+msgid "Top-100 customers"
+msgstr "Top-100 mijozlar"
+
+#: apps/dashboard/menu.py
+msgid "Work panels"
+msgstr "Ish panellari"
 
 #: apps/dashboard/staff_views.py
 msgid "%(name)s turned off"
@@ -1716,10 +1707,10 @@ msgid "Current password"
 msgstr "Joriy parol"
 
 #: templates/accounts/password_change.html templates/accounts/profile.html
-#: templates/admin/base_site.html templates/dashboard/_nav.html
-#: templates/dashboard/_welcome.html templates/dashboard/admin_panel.html
-#: templates/dashboard/courier.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html templates/partials/navbar.html
+#: templates/admin/base_site.html templates/dashboard/_welcome.html
+#: templates/dashboard/admin_panel.html templates/dashboard/courier.html
+#: templates/dashboard/kitchen.html templates/dashboard/panel_base.html
+#: templates/partials/navbar.html
 msgid "Log out"
 msgstr "Chiqish"
 
@@ -1934,8 +1925,7 @@ msgid "Order history"
 msgstr "Buyurtmalar tarixi"
 
 #: templates/accounts/profile.html templates/accounts/staff_login.html
-#: templates/dashboard/_nav.html templates/dashboard/courier.html
-#: templates/partials/auth_modal.html
+#: templates/dashboard/courier.html templates/partials/auth_modal.html
 msgid "Password"
 msgstr "Parol"
 
@@ -2102,12 +2092,12 @@ msgid ""
 msgstr ""
 "Hozir siz %(name)s sifatida kirgansiz. Quyida kirsangiz, hisob almashadi."
 
-#: templates/admin/base_site.html
+#: templates/admin/base_site.html templates/dashboard/panel_base.html
 msgid "Change password"
 msgstr "Parolni o'zgartirish"
 
 #: templates/admin/base_site.html templates/catalog/product_detail.html
-#: templates/core/home.html templates/dashboard/manager_home.html
+#: templates/core/home.html templates/dashboard/panel_base.html
 #: templates/partials/footer.html templates/partials/navbar.html
 msgid "Menu"
 msgstr "Menyu"
@@ -2251,7 +2241,7 @@ msgid "vs yesterday"
 msgstr "kechagiga nisbatan"
 
 #: templates/admin/nav_sidebar.html templates/core/home.html
-#: templates/dashboard/manager_home.html templates/partials/_card_options.html
+#: templates/dashboard/panel_base.html templates/partials/_card_options.html
 #: templates/partials/auth_modal.html templates/partials/cart_drawer.html
 #: templates/partials/pizza_card.html
 msgid "Close"
@@ -2273,7 +2263,7 @@ msgstr "Saytni ochish"
 msgid "Search sections…"
 msgstr "Bo'limlarni qidirish…"
 
-#: templates/admin/nav_sidebar.html templates/dashboard/manager_home.html
+#: templates/admin/nav_sidebar.html templates/dashboard/panel_base.html
 msgid "Sidebar"
 msgstr "Yon menyu"
 
@@ -2549,19 +2539,10 @@ msgstr "Ommaviy oferta"
 msgid "Version %(v)s · updated %(d)s"
 msgstr "Versiya %(v)s · yangilangan: %(d)s"
 
-#: templates/dashboard/_admin_topbar.html templates/dashboard/kitchen.html
-msgid "Back to dashboard"
-msgstr "Bosh panelga"
-
 #: templates/dashboard/_branch_switch.html
 #: templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "inactive"
 msgstr "faol emas"
-
-#: templates/dashboard/_nav.html templates/partials/footer.html
-#: templates/partials/navbar.html
-msgid "Home"
-msgstr "Bosh sahifa"
 
 #: templates/dashboard/_order_location.html
 msgid "Table #%(n)s, guests: %(g)s"
@@ -2943,16 +2924,20 @@ msgid "Dishes"
 msgstr "Taomlar"
 
 #: templates/dashboard/branch_menu.html
+msgid "For 2 hours"
+msgstr "2 soatga"
+
+#: templates/dashboard/branch_menu.html
+msgid "For how long"
+msgstr "Qancha muddatga"
+
+#: templates/dashboard/branch_menu.html
 msgid "Ingredients ran out — restock in Inventory"
 msgstr "Masalliq tugagan — Omborda kirim qiling"
 
 #: templates/dashboard/branch_menu.html
 msgid "On the stop-list"
 msgstr "Stop-listda"
-
-#: templates/dashboard/branch_menu.html
-msgid "On the stop-list in this branch"
-msgstr "Bu filialda stop-listda"
 
 #: templates/dashboard/branch_menu.html
 msgid "Only stopped"
@@ -2973,6 +2958,10 @@ msgid "Put on the stop-list"
 msgstr "Stop-listga qo'yish"
 
 #: templates/dashboard/branch_menu.html
+msgid "Reason (optional)"
+msgstr "Sababi (ixtiyoriy)"
+
+#: templates/dashboard/branch_menu.html
 msgid "Return"
 msgstr "Qaytarish"
 
@@ -2989,8 +2978,28 @@ msgid "Stopped for the whole network (Super Admin)"
 msgstr "Butun tarmoqda to'xtatilgan (Super Admin)"
 
 #: templates/dashboard/branch_menu.html
+msgid "Stopped until %(t)s"
+msgstr "%(t)s gacha to'xtatilgan"
+
+#: templates/dashboard/branch_menu.html
+msgid "Stopped until returned by hand"
+msgstr "Qo'lda qaytarilguncha to'xtatilgan"
+
+#: templates/dashboard/branch_menu.html
 msgid "The menu is empty."
 msgstr "Menyu bo'sh."
+
+#: templates/dashboard/branch_menu.html
+msgid "Until I return it"
+msgstr "O'zim qaytarguncha"
+
+#: templates/dashboard/branch_menu.html
+msgid "Until the end of the day"
+msgstr "Kun oxirigacha"
+
+#: templates/dashboard/branch_menu.html
+msgid "e.g. oven is broken"
+msgstr "masalan: pech buzilgan"
 
 #: templates/dashboard/branches.html
 msgid "Branch photos (you can choose several)"
@@ -3413,6 +3422,10 @@ msgstr "Qayerda ishlatiladi"
 #: templates/dashboard/inventory.html
 msgid "all sizes"
 msgstr "barcha o'lchamlar"
+
+#: templates/dashboard/kitchen.html
+msgid "Back to dashboard"
+msgstr "Bosh panelga"
 
 #: templates/dashboard/kitchen.html
 msgid "No orders in the queue"
@@ -4229,8 +4242,20 @@ msgid "Search street or landmark"
 msgstr "Ko'cha yoki mo'ljalni qidiring"
 
 #: templates/partials/cart_drawer.html
+msgid ""
+"Some dishes are temporarily unavailable at branch “%s”. Remove them or "
+"choose another branch."
+msgstr ""
+"Ba'zi taomlar “%s” filialida vaqtincha yo'q. Ularni olib tashlang yoki "
+"boshqa filialni tanlang."
+
+#: templates/partials/cart_drawer.html
 msgid "Table number"
 msgstr "Stol raqami"
+
+#: templates/partials/cart_drawer.html
+msgid "Temporarily unavailable at this branch"
+msgstr "Bu filialda vaqtincha yo'q"
 
 #: templates/partials/cart_drawer.html
 msgid "The map could not be loaded. Check your internet connection."
@@ -4251,6 +4276,10 @@ msgstr "Batafsil"
 #: templates/partials/footer.html
 msgid "Free coffee with 3 pizzas"
 msgstr "3 ta pitsaga bepul qahva"
+
+#: templates/partials/footer.html templates/partials/navbar.html
+msgid "Home"
+msgstr "Bosh sahifa"
 
 #: templates/partials/footer.html
 msgid "Kitchen tour"
@@ -4291,6 +4320,10 @@ msgstr "Ochiq: %(hours)s"
 #: templates/partials/navbar.html
 msgid "home"
 msgstr "bosh sahifa"
+
+#: templates/partials/pizza_card.html
+msgid "Not available at your branch"
+msgstr "Filialingizda vaqtincha yo'q"
 
 #: templates/partials/pizza_card.html
 msgid "Order now"

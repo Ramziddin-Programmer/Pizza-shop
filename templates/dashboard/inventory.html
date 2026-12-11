@@ -1,11 +1,10 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Inventory" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
+{% block panel %}
+<section class="panel-page">
+  <div class="flex flex-wrap items-end justify-between gap-4">
     <div>
       <h1 class="text-[32px] font-extrabold">{% translate "Inventory" %}</h1>
       <p class="mt-1 max-w-3xl text-sm text-brand-muted">{% translate "Each branch has its own stock. When the cook starts an order, the ingredients of its recipe are written off from that branch (for example, a pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient runs out, the dishes that use it go to this branch's stop-list automatically and come back after restocking." %}</p>

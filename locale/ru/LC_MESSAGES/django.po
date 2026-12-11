@@ -715,68 +715,9 @@ msgstr "Это мероприятие недоступно."
 msgid "Too many requests. Please try again later."
 msgstr "Слишком много запросов. Попробуйте позже."
 
-#: apps/core/templatetags/admin_theme.py templates/admin/base_site.html
-#: templates/dashboard/_nav.html templates/dashboard/admin_panel.html
-msgid "Analytics"
-msgstr "Аналитика"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/audit.html
-msgid "Audit Log"
-msgstr "Журнал аудита"
-
 #: apps/core/templatetags/admin_theme.py
 msgid "Axes"
 msgstr "Безопасность входа (Axes)"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/branches.html
-msgid "Branches"
-msgstr "Филиалы"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/branches.html
-#: templates/dashboard/couriers.html templates/dashboard/manager_panel.html
-msgid "Couriers"
-msgstr "Курьеры"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/admin_zones.html
-msgid "Delivery zones"
-msgstr "Зоны доставки"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/finance.html
-msgid "Finance"
-msgstr "Финансы"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/inventory.html
-msgid "Inventory"
-msgstr "Склад"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html
-#: templates/dashboard/manager_panel.html
-msgid "Kitchen screen"
-msgstr "Экран кухни"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/couriers.html
-#: templates/dashboard/manager_panel.html
-msgid "Live map"
-msgstr "Карта онлайн"
-
-#: apps/core/templatetags/admin_theme.py
-msgid "Management"
-msgstr "Управление"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/admin_products.html
-#: templates/dashboard/branch_menu.html
-msgid "Menu & prices"
-msgstr "Меню и цены"
 
 #: apps/core/templatetags/admin_theme.py templates/dashboard/branches.html
 msgid "New branch"
@@ -794,41 +735,9 @@ msgstr "Новое событие"
 msgid "New promo code"
 msgstr "Новый промокод"
 
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: apps/dashboard/views.py templates/dashboard/_nav.html
-#: templates/dashboard/branch_detail.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html templates/dashboard/orders.html
-msgid "Orders board"
-msgstr "Доска заказов"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/dashboard/_nav.html templates/dashboard/promotions.html
-msgid "Promotions"
-msgstr "Акции"
-
-#: apps/core/templatetags/admin_theme.py templates/catalog/product_detail.html
-#: templates/dashboard/_nav.html templates/dashboard/admin_reviews.html
-msgid "Reviews"
-msgstr "Отзывы"
-
 #: apps/core/templatetags/admin_theme.py
 msgid "Site settings"
 msgstr "Настройки сайта"
-
-#: apps/core/templatetags/admin_theme.py apps/dashboard/manager_views.py
-#: templates/accounts/staff_login.html templates/dashboard/_nav.html
-#: templates/dashboard/couriers.html templates/dashboard/staff.html
-msgid "Staff"
-msgstr "Сотрудники"
-
-#: apps/core/templatetags/admin_theme.py templates/dashboard/_nav.html
-#: templates/dashboard/admin_customers.html
-msgid "Top-100 customers"
-msgstr "Топ-100 клиентов"
-
-#: apps/core/templatetags/admin_theme.py
-msgid "Work panels"
-msgstr "Рабочие панели"
 
 #: apps/core/templatetags/admin_theme.py
 msgid "access attempt"
@@ -1190,8 +1099,8 @@ msgstr "Действует до (дата)"
 msgid "Who receives it"
 msgstr "Кому отправить"
 
-#: apps/dashboard/manager_views.py templates/admin/nav_sidebar.html
-#: templates/dashboard/manager_home.html
+#: apps/dashboard/manager_views.py apps/dashboard/menu.py
+#: templates/admin/nav_sidebar.html
 msgid "Dashboard"
 msgstr "Главная панель"
 
@@ -1210,6 +1119,88 @@ msgid ""
 msgstr ""
 "«%(name)s» остановлено, так как закончились ингредиенты — пополните их в "
 "разделе «Склад»."
+
+#: apps/dashboard/menu.py templates/admin/base_site.html
+#: templates/dashboard/admin_panel.html
+msgid "Analytics"
+msgstr "Аналитика"
+
+#: apps/dashboard/menu.py templates/dashboard/audit.html
+msgid "Audit Log"
+msgstr "Журнал аудита"
+
+#: apps/dashboard/menu.py templates/dashboard/branches.html
+msgid "Branches"
+msgstr "Филиалы"
+
+#: apps/dashboard/menu.py templates/dashboard/branches.html
+#: templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+msgid "Couriers"
+msgstr "Курьеры"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_zones.html
+msgid "Delivery zones"
+msgstr "Зоны доставки"
+
+#: apps/dashboard/menu.py templates/dashboard/finance.html
+msgid "Finance"
+msgstr "Финансы"
+
+#: apps/dashboard/menu.py templates/dashboard/inventory.html
+msgid "Inventory"
+msgstr "Склад"
+
+#: apps/dashboard/menu.py templates/dashboard/kitchen.html
+#: templates/dashboard/manager_home.html
+#: templates/dashboard/manager_panel.html
+msgid "Kitchen screen"
+msgstr "Экран кухни"
+
+#: apps/dashboard/menu.py templates/dashboard/couriers.html
+#: templates/dashboard/manager_panel.html
+msgid "Live map"
+msgstr "Карта онлайн"
+
+#: apps/dashboard/menu.py
+msgid "Management"
+msgstr "Управление"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_products.html
+#: templates/dashboard/branch_menu.html
+msgid "Menu & prices"
+msgstr "Меню и цены"
+
+#: apps/dashboard/menu.py apps/dashboard/views.py
+#: templates/dashboard/branch_detail.html templates/dashboard/kitchen.html
+#: templates/dashboard/manager_home.html templates/dashboard/orders.html
+msgid "Orders board"
+msgstr "Доска заказов"
+
+#: apps/dashboard/menu.py templates/dashboard/promotions.html
+msgid "Promotions"
+msgstr "Акции"
+
+#: apps/dashboard/menu.py templates/catalog/product_detail.html
+#: templates/dashboard/admin_reviews.html
+msgid "Reviews"
+msgstr "Отзывы"
+
+#: apps/dashboard/menu.py templates/accounts/staff_login.html
+#: templates/dashboard/couriers.html templates/dashboard/staff.html
+msgid "Staff"
+msgstr "Сотрудники"
+
+#: apps/dashboard/menu.py
+msgid "Stop-list"
+msgstr "Стоп-лист"
+
+#: apps/dashboard/menu.py templates/dashboard/admin_customers.html
+msgid "Top-100 customers"
+msgstr "Топ-100 клиентов"
+
+#: apps/dashboard/menu.py
+msgid "Work panels"
+msgstr "Рабочие панели"
 
 #: apps/dashboard/staff_views.py
 msgid "%(name)s turned off"
@@ -1707,10 +1698,10 @@ msgid "Current password"
 msgstr "Текущий пароль"
 
 #: templates/accounts/password_change.html templates/accounts/profile.html
-#: templates/admin/base_site.html templates/dashboard/_nav.html
-#: templates/dashboard/_welcome.html templates/dashboard/admin_panel.html
-#: templates/dashboard/courier.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html templates/partials/navbar.html
+#: templates/admin/base_site.html templates/dashboard/_welcome.html
+#: templates/dashboard/admin_panel.html templates/dashboard/courier.html
+#: templates/dashboard/kitchen.html templates/dashboard/panel_base.html
+#: templates/partials/navbar.html
 msgid "Log out"
 msgstr "Выйти"
 
@@ -1921,8 +1912,7 @@ msgid "Order history"
 msgstr "История заказов"
 
 #: templates/accounts/profile.html templates/accounts/staff_login.html
-#: templates/dashboard/_nav.html templates/dashboard/courier.html
-#: templates/partials/auth_modal.html
+#: templates/dashboard/courier.html templates/partials/auth_modal.html
 msgid "Password"
 msgstr "Пароль"
 
@@ -2088,12 +2078,12 @@ msgid ""
 "account."
 msgstr "Сейчас вы вошли как %(name)s. Вход ниже сменит аккаунт."
 
-#: templates/admin/base_site.html
+#: templates/admin/base_site.html templates/dashboard/panel_base.html
 msgid "Change password"
 msgstr "Сменить пароль"
 
 #: templates/admin/base_site.html templates/catalog/product_detail.html
-#: templates/core/home.html templates/dashboard/manager_home.html
+#: templates/core/home.html templates/dashboard/panel_base.html
 #: templates/partials/footer.html templates/partials/navbar.html
 msgid "Menu"
 msgstr "Меню"
@@ -2237,7 +2227,7 @@ msgid "vs yesterday"
 msgstr "к вчерашнему дню"
 
 #: templates/admin/nav_sidebar.html templates/core/home.html
-#: templates/dashboard/manager_home.html templates/partials/_card_options.html
+#: templates/dashboard/panel_base.html templates/partials/_card_options.html
 #: templates/partials/auth_modal.html templates/partials/cart_drawer.html
 #: templates/partials/pizza_card.html
 msgid "Close"
@@ -2259,7 +2249,7 @@ msgstr "Открыть сайт"
 msgid "Search sections…"
 msgstr "Поиск разделов…"
 
-#: templates/admin/nav_sidebar.html templates/dashboard/manager_home.html
+#: templates/admin/nav_sidebar.html templates/dashboard/panel_base.html
 msgid "Sidebar"
 msgstr "Боковое меню"
 
@@ -2536,19 +2526,10 @@ msgstr "Публичная оферта"
 msgid "Version %(v)s · updated %(d)s"
 msgstr "Версия %(v)s · обновлено %(d)s"
 
-#: templates/dashboard/_admin_topbar.html templates/dashboard/kitchen.html
-msgid "Back to dashboard"
-msgstr "На главную панель"
-
 #: templates/dashboard/_branch_switch.html
 #: templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "inactive"
 msgstr "неактивен"
-
-#: templates/dashboard/_nav.html templates/partials/footer.html
-#: templates/partials/navbar.html
-msgid "Home"
-msgstr "Главная"
 
 #: templates/dashboard/_order_location.html
 msgid "Table #%(n)s, guests: %(g)s"
@@ -2927,16 +2908,20 @@ msgid "Dishes"
 msgstr "Блюда"
 
 #: templates/dashboard/branch_menu.html
+msgid "For 2 hours"
+msgstr "На 2 часа"
+
+#: templates/dashboard/branch_menu.html
+msgid "For how long"
+msgstr "На какой срок"
+
+#: templates/dashboard/branch_menu.html
 msgid "Ingredients ran out — restock in Inventory"
 msgstr "Закончились ингредиенты — пополните склад"
 
 #: templates/dashboard/branch_menu.html
 msgid "On the stop-list"
 msgstr "В стоп-листе"
-
-#: templates/dashboard/branch_menu.html
-msgid "On the stop-list in this branch"
-msgstr "В стоп-листе этого филиала"
 
 #: templates/dashboard/branch_menu.html
 msgid "Only stopped"
@@ -2956,6 +2941,10 @@ msgid "Put on the stop-list"
 msgstr "Поставить в стоп-лист"
 
 #: templates/dashboard/branch_menu.html
+msgid "Reason (optional)"
+msgstr "Причина (необязательно)"
+
+#: templates/dashboard/branch_menu.html
 msgid "Return"
 msgstr "Вернуть"
 
@@ -2972,8 +2961,28 @@ msgid "Stopped for the whole network (Super Admin)"
 msgstr "Остановлено во всей сети (Супер-админ)"
 
 #: templates/dashboard/branch_menu.html
+msgid "Stopped until %(t)s"
+msgstr "Остановлено до %(t)s"
+
+#: templates/dashboard/branch_menu.html
+msgid "Stopped until returned by hand"
+msgstr "Остановлено до ручного возврата"
+
+#: templates/dashboard/branch_menu.html
 msgid "The menu is empty."
 msgstr "Меню пусто."
+
+#: templates/dashboard/branch_menu.html
+msgid "Until I return it"
+msgstr "Пока не верну вручную"
+
+#: templates/dashboard/branch_menu.html
+msgid "Until the end of the day"
+msgstr "До конца дня"
+
+#: templates/dashboard/branch_menu.html
+msgid "e.g. oven is broken"
+msgstr "напр.: сломалась печь"
 
 #: templates/dashboard/branches.html
 msgid "Branch photos (you can choose several)"
@@ -3393,6 +3402,10 @@ msgstr "Используется в"
 #: templates/dashboard/inventory.html
 msgid "all sizes"
 msgstr "все размеры"
+
+#: templates/dashboard/kitchen.html
+msgid "Back to dashboard"
+msgstr "На главную панель"
 
 #: templates/dashboard/kitchen.html
 msgid "No orders in the queue"
@@ -4208,8 +4221,20 @@ msgid "Search street or landmark"
 msgstr "Поиск улицы или ориентира"
 
 #: templates/partials/cart_drawer.html
+msgid ""
+"Some dishes are temporarily unavailable at branch “%s”. Remove them or "
+"choose another branch."
+msgstr ""
+"Некоторые блюда временно недоступны в филиале «%s». Удалите их или выберите "
+"другой филиал."
+
+#: templates/partials/cart_drawer.html
 msgid "Table number"
 msgstr "Номер столика"
+
+#: templates/partials/cart_drawer.html
+msgid "Temporarily unavailable at this branch"
+msgstr "Временно нет в этом филиале"
 
 #: templates/partials/cart_drawer.html
 msgid "The map could not be loaded. Check your internet connection."
@@ -4230,6 +4255,10 @@ msgstr "Подробнее"
 #: templates/partials/footer.html
 msgid "Free coffee with 3 pizzas"
 msgstr "Кофе в подарок за 3 пиццы"
+
+#: templates/partials/footer.html templates/partials/navbar.html
+msgid "Home"
+msgstr "Главная"
 
 #: templates/partials/footer.html
 msgid "Kitchen tour"
@@ -4270,6 +4299,10 @@ msgstr "Открыто: %(hours)s"
 #: templates/partials/navbar.html
 msgid "home"
 msgstr "главная"
+
+#: templates/partials/pizza_card.html
+msgid "Not available at your branch"
+msgstr "Временно нет в вашем филиале"
 
 #: templates/partials/pizza_card.html
 msgid "Order now"

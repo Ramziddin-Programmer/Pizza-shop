@@ -310,16 +310,37 @@ class IngredientStock(models.Model):
         return "low" if self.stock <= self.low_stock_threshold else "ok"
 
 
+class BranchProductStopQuerySet(models.QuerySet):
+    def active(self, now=None):
+        """Amaldagilari: muddatsiz yoki muddati hali o'tmagan (muddati o'tgan qo'lda stop — hisobga olinmaydi)."""
+        from django.utils import timezone
+
+        return self.filter(models.Q(until__isnull=True) | models.Q(until__gt=now or timezone.now()))
+
+    def expired(self, now=None):
+        from django.utils import timezone
+
+        return self.filter(until__isnull=False, until__lte=now or timezone.now())
+
+
 class BranchProductStop(models.Model):
     """
     Shu filialda stop-listdagi taom.
     manual=False — masalliq tugagani uchun avtomatik; kirim qilinganda o'zi o'chadi.
-    manual=True — menejer qo'lda to'xtatgan ("Menyu va narxlar" bo'limi); faqat qo'lda qaytariladi.
+    manual=True — menejer qo'lda to'xtatgan ("Menyu va narxlar" bo'limi): sababi va muddati bilan
+    (until — masalan, kun oxirigacha; bo'sh — qo'lda qaytarilguncha).
     """
 
     branch = models.ForeignKey("branches.Branch", on_delete=models.CASCADE, related_name="product_stops", verbose_name="Filial")
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="branch_stops", verbose_name="Taom")
     manual = models.BooleanField("Qo'lda", default=False, help_text="Menejer qo'lda to'xtatgan — ombor kirimi uni qaytarmaydi.")
+    reason = models.CharField("Sababi", max_length=120, blank=True)
+    until = models.DateTimeField("Qachongacha", null=True, blank=True, help_text="Bo'sh — qo'lda qaytarilguncha.")
+    created_by = models.ForeignKey(
+        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True, related_name="+", verbose_name="Kim to'xtatdi",
+    )
+
+    objects = BranchProductStopQuerySet.as_manager()
     created_at = models.DateTimeField("Qachondan", auto_now_add=True)
 
     class Meta:

@@ -1,14 +1,13 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {# Super Admin: filiallar — xaritadan joyni belgilash, rasmlar, ish vaqti, karta / Click #}
 {% block title %}{% translate "Branches" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
+{% block panel %}
 {{ map_data|json_script:"branches-map-data" }}
 {{ form_point|json_script:"branch-point" }}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <h1 class="mt-8 text-[32px] font-extrabold">🏪 {% translate "Branches" %}</h1>
+<section class="panel-page">
+  <h1 class="text-[32px] font-extrabold">🏪 {% translate "Branches" %}</h1>
   <p class="mt-1 text-sm text-brand-muted">{% translate "Delivery orders automatically go to the branch nearest to the customer, and to the nearest free courier of that branch." %}</p>
 
   <div class="mt-6 grid gap-4 xl:grid-cols-[1fr_440px]">

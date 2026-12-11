@@ -205,6 +205,13 @@ Yangi muhit o'zgaruvchilari — `.env.example` ning oxirida.
 
 Lokal: `python manage.py runserver` endi daphne orqali (WebSocket bilan) ishlaydi.
 
+## Xodimlar paneli: yagona qobiq va menyu
+
+- **Yagona qobiq** — `templates/dashboard/panel_base.html`: chap menyu (har sahifada doim turadi; telefonda ☰), tepa panel (sahifa nomi, Light/Dark, Chiqish), xabarlar. Barcha ichki bo'limlar `{% extends "dashboard/panel_base.html" %}` + `{% block panel %}`.
+- **Yagona menyu** — `apps/dashboard/menu.py`: bandlar va qaysi rol ko'rishi. Shu manbadan ham qobiq menyusi, ham Django admin (Super Admin) yon menyusi quriladi. Yangi bo'lim — bitta qator.
+- **Rollar:** Super Admin — bosh sahifasi `/admin/` (Django admin — ma'lumotlar bilan ishlash), ish panellari qobiqda; Menejer — `/dashboard/manager/` (filial statistikasi), faqat o'z filiali; oshpaz — oshxona ekrani (to'liq ekranli KDS, qobiqsiz); ofitsiant / boshqa — o'z bosh sahifasi.
+- **Stop-list** — `/dashboard/manager/menu/`: menejer taomni o'z filialida to'xtatadi — sababi va muddati bilan (kun oxirigacha / 2 soat / qo'lda qaytarilguncha). Muddati o'tgani avtomatik hisobdan chiqadi. Masalliq tugagani uchun avtomatik to'xtaganlari ombor kirimi bilan qaytadi. Mijoz savatchada va menyuda (manzili / filiali ma'lum bo'lsa) "bu filialda vaqtincha yo'q" ogohlantirishini oldindan ko'radi; yakuniy tekshiruv — serverda.
+
 ## Testlar va CI
 
 ```bash

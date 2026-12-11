@@ -57,21 +57,29 @@ class AdminThemeTests(TestCase):
                     self.assertIn(f'href="{url}"', html)
                     self.assertEqual(self.client.get(url).status_code, 200, url)
 
-    def test_inner_pages_have_back_button_and_no_old_menu(self):
+    def test_inner_pages_keep_full_sidebar(self):
+        """Har bir ichki bo'limda chap menyu doim turadi: bosh panel, barcha bo'limlar, joriy band ajratilgan."""
         from apps.core.templatetags.admin_theme import PANEL_GROUPS
 
-        admin_url = reverse("admin:index")
-        for _title, items in PANEL_GROUPS:
-            for name, _icon, _label in items:
-                with self.subTest(panel=name):
-                    html = self.client.get(reverse(name)).content.decode()
-                    self.assertIn('class="btn-back"', html)
-                    self.assertIn(f'href="{admin_url}" class="btn-back"', html)
-                    self.assertIn("theme-switch", html)
-                    # eski gorizontal menyu (category-tab tugmalar qatori) yo'q
-                    self.assertNotIn(f'href="{reverse("dashboard:admin_reviews")}" class="category-tab', html)
+        urls = [reverse(name) for _t, items in PANEL_GROUPS for name, _i, _l in items]
+        for url in urls:
+            if url == reverse("dashboard:kitchen"):
+                continue  # oshxona ekrani — to'liq ekranli KDS, alohida (pastdagi test)
+            with self.subTest(page=url):
+                html = self.client.get(url).content.decode()
+                self.assertIn('class="mgr-sidebar"', html)
+                self.assertIn(f'href="{reverse("admin:index")}" class="mgr-link', html)
+                for other in urls:
+                    self.assertIn(f'href="{other}"', html)
+                self.assertIn(f'href="{url}" class="mgr-link is-active" aria-current="page"', html)
+                self.assertIn("theme-switch", html)
+                self.assertIn(reverse("accounts:staff_logout"), html)
 
-    def test_manager_back_button_goes_to_manager_home(self):
+    def test_kitchen_screen_has_back_to_admin(self):
+        html = self.client.get(reverse("dashboard:kitchen")).content.decode()
+        self.assertIn(f'href="{reverse("admin:index")}" class="btn-back"', html)
+
+    def test_manager_sidebar_is_limited(self):
         from apps.accounts.models import User
         from apps.branches.models import Branch
 
@@ -79,8 +87,9 @@ class AdminThemeTests(TestCase):
         manager = User.objects.create_user("mgr_nav", password="x", role=User.Role.MANAGER, branch=branch)
         self.client.force_login(manager)
         html = self.client.get(reverse("dashboard:couriers")).content.decode()
-        self.assertIn(f'href="{reverse("dashboard:manager_home")}" class="btn-back"', html)
-        self.assertNotIn(f'href="{reverse("admin:index")}"', html)
+        self.assertIn(f'href="{reverse("dashboard:manager_home")}" class="mgr-link', html)
+        for forbidden in ("admin:index", "dashboard:branches", "dashboard:audit", "dashboard:admin_products"):
+            self.assertNotIn(f'href="{reverse(forbidden)}"', html)
 
     def test_sidebar_labels_in_uzbek(self):
         from django.utils import translation

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n pizza_tags %}
 {% comment %}
   "Menyu va narxlar" (menejer): filial menyusi va stop-list. Narxlar tarmoq bo'yicha bitta — faqat ko'rsatiladi.
@@ -6,11 +6,10 @@
 {% endcomment %}
 {% block title %}{% translate "Menu & prices" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14" x-data="{ q: '', only: false }">
-  {% include "dashboard/_nav.html" %}
+{% block panel %}
+<section class="panel-page" x-data="{ q: '', only: false }">
 
-  <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
+  <div class="flex flex-wrap items-end justify-between gap-4">
     <div>
       <h1 class="text-[32px] font-extrabold">🍕 {% translate "Menu & prices" %}</h1>
       <p class="mt-1 max-w-2xl text-sm text-brand-muted">{% translate "Prices are the same for the whole network and are set by the Super Admin. Here you can temporarily take a dish off the menu in your branch (stop-list) and bring it back." %}</p>
@@ -44,12 +43,28 @@
                 <p class="text-sm text-brand-muted">{% if p.min_price is not None %}{% if p.size_count > 1 %}{% translate "from" %} {% endif %}<b class="text-brand-light">{{ p.min_price|num }}</b> so'm{% else %}—{% endif %}</p>
                 {% if p.state == "network" %}<p class="text-xs text-red-200">⛔ {% translate "Stopped for the whole network (Super Admin)" %}</p>
                 {% elif p.state == "auto" %}<p class="text-xs text-amber-200">📦 {% translate "Ingredients ran out — restock in Inventory" %}</p>
-                {% elif p.state == "manual" %}<p class="text-xs text-red-200">🚫 {% translate "On the stop-list in this branch" %}</p>{% endif %}
+                {% elif p.state == "manual" %}<p class="text-xs text-red-200">🚫 {% if p.stop.until %}{% blocktranslate with t=p.stop.until|date:"d.m H:i" %}Stopped until {{ t }}{% endblocktranslate %}{% else %}{% translate "Stopped until returned by hand" %}{% endif %}{% if p.stop.reason %} · {{ p.stop.reason }}{% endif %}</p>{% endif %}
               </div>
               {% if p.state == "ok" or p.state == "auto" %}
-                <form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}"><input type="hidden" name="action" value="stop">
-                  <button class="btn-stop" title="{% translate 'Put on the stop-list' %}">🚫 {% translate "Stop" %}</button>
-                </form>
+                <div x-data="{ open: false }" class="relative shrink-0">
+                  <button type="button" class="btn-stop" @click="open = !open" :aria-expanded="open" title="{% translate 'Put on the stop-list' %}">🚫 {% translate "Stop" %}</button>
+                  {# Sabab va muddat — kichik oyna #}
+                  <form method="post" x-show="open" x-cloak x-transition @click.outside="open = false"
+                        class="stop-pop absolute right-0 top-11 z-20 flex w-64 flex-col gap-2 rounded-2xl border border-white/10 bg-[#1d110a] p-3 text-left shadow-2xl">
+                    {% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}"><input type="hidden" name="action" value="stop">
+                    <label class="text-xs text-brand-muted">{% translate "Reason (optional)" %}
+                      <input name="reason" maxlength="120" class="auth-input mt-1 !h-9 text-sm" placeholder="{% translate 'e.g. oven is broken' %}">
+                    </label>
+                    <label class="text-xs text-brand-muted">{% translate "For how long" %}
+                      <select name="duration" class="auth-input mt-1 !h-9 text-sm">
+                        <option value="day" selected>{% translate "Until the end of the day" %}</option>
+                        <option value="2h">{% translate "For 2 hours" %}</option>
+                        <option value="">{% translate "Until I return it" %}</option>
+                      </select>
+                    </label>
+                    <button class="btn-grad h-9 text-xs">🚫 {% translate "Put on the stop-list" %}</button>
+                  </form>
+                </div>
               {% elif p.state == "manual" %}
                 <form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}"><input type="hidden" name="action" value="resume">
                   <button class="btn-grad h-9 shrink-0 !px-3 text-xs">✅ {% translate "Return" %}</button>

@@ -1,12 +1,11 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {# Ofitsiant va boshqa lavozimdagi xodimlar: filial ma'lumoti, ofitsiantga — stol / olib ketish buyurtmalari #}
 {% block title %}{{ user.position_display }} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <h1 class="mt-8 text-[32px] font-extrabold">{% blocktranslate with role=user.position_display %}Welcome, {{ role }}!{% endblocktranslate %}</h1>
+{% block panel %}
+<section class="panel-page">
+  <h1 class="text-[32px] font-extrabold">{% blocktranslate with role=user.position_display %}Welcome, {{ role }}!{% endblocktranslate %}</h1>
   {% include "dashboard/_branch_switch.html" %}
 
   {% if user.role == "waiter" %}

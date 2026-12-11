@@ -757,7 +757,7 @@ class InventoryView(RoleRequiredMixin, TemplateView):
             branches=Branch.objects.all() if self.request.user.is_super_admin else None,
             all_label=None,
             ingredients=ingredients,
-            stopped=Product.objects.filter(branch_stops__branch=branch).distinct() if branch else [],
+            stopped=Product.objects.filter(branch_stops__branch=branch, branch_stops__manual=False).distinct() if branch else [],
         )
         if self.request.user.is_super_admin:
             ctx["recipe_products"] = list(

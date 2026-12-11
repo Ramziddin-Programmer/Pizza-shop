@@ -19,29 +19,23 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.generic import TemplateView
 
+from apps.accounts.models import User
 from apps.accounts.permissions import RoleRequiredMixin
 from apps.audit.models import AuditLog
 from apps.audit.services import log_action
 from apps.branches.models import Branch
 from apps.branches.scope import branch_for, scope_orders
+from apps.catalog.inventory import purge_expired_stops
 from apps.catalog.models import BranchProductStop, Category, Product, ProductSize
 from apps.orders.models import Order, OrderItem
 
 from .admin_views import _day_start
+from .menu import items_for
 from .staff_views import MANAGER_ROLES
 
-# Menejerning chap menyusi. Filiallar, Audit jurnali va tizim sozlamalari — faqat Super Admin'da (/admin/).
-MANAGER_MENU = (
-    ("dashboard:manager_home", "dashboard", gettext_lazy("Dashboard")),
-    ("dashboard:orders", "board", gettext_lazy("Orders board")),
-    ("dashboard:promotions", "gift", gettext_lazy("Promotions")),
-    ("dashboard:kitchen", "chef", gettext_lazy("Kitchen screen")),
-    ("dashboard:inventory", "box", gettext_lazy("Inventory")),
-    ("dashboard:live_map", "map", gettext_lazy("Live map")),
-    ("dashboard:couriers", "truck", gettext_lazy("Couriers")),
-    ("dashboard:staff", "users", gettext_lazy("Staff")),
-    ("dashboard:finance", "wallet", gettext_lazy("Finance")),
-    ("dashboard:branch_menu", "pizza", gettext_lazy("Menu & prices")),
+# Menejer chap menyusidagi bandlar (bosh sahifa + bo'limlar) — yagona manba: apps/dashboard/menu.py
+MANAGER_MENU = (("dashboard:manager_home", "dashboard", gettext_lazy("Dashboard")),) + tuple(
+    row for _title, rows in items_for(User.Role.MANAGER) for row in rows
 )
 
 ACTIVE_STATUSES = (Order.Status.ACCEPTED, Order.Status.COOKING, Order.Status.READY, Order.Status.ON_THE_WAY)
@@ -56,13 +50,6 @@ STATUS_BADGE = {
     Order.Status.DELIVERED: "bg-emerald-400/15 text-emerald-300",
     Order.Status.CANCELLED: "bg-red-400/15 text-red-300",
 }
-
-
-def manager_menu(request, current: str) -> list[dict]:
-    return [
-        {"url": reverse(name), "icon": icon, "label": label, "active": name == current}
-        for name, icon, label in MANAGER_MENU
-    ]
 
 
 def branch_dashboard(request, branch: Branch | None) -> dict:
@@ -139,10 +126,19 @@ class ManagerHomeView(RoleRequiredMixin, TemplateView):
             branch=branch,
             branches=Branch.objects.all() if user.is_super_admin else None,
             all_label=_("All branches") if user.is_super_admin else None,
-            menu=manager_menu(self.request, "dashboard:manager_home"),
             d=branch_dashboard(self.request, branch) if (branch or user.is_super_admin) else None,
         )
         return ctx
+
+
+def stop_until(duration: str | None):
+    """"day" — bugun kun oxirigacha (mahalliy vaqt), "2h" — 2 soat, boshqasi — qo'lda qaytarilguncha (None)."""
+    now = timezone.now()
+    if duration == "2h":
+        return now + timedelta(hours=2)
+    if duration == "day":
+        return _day_start(timezone.localdate(now) + timedelta(days=1))
+    return None
 
 
 class BranchMenuView(RoleRequiredMixin, TemplateView):
@@ -169,7 +165,9 @@ class BranchMenuView(RoleRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         branch = self._branch()
-        stops = {s.product_id: s for s in BranchProductStop.objects.filter(branch=branch)} if branch else {}
+        if branch:
+            purge_expired_stops(branch.pk)
+        stops = {s.product_id: s for s in BranchProductStop.objects.active().filter(branch=branch).select_related("created_by")} if branch else {}
         products_qs = (
             Product.objects.filter(is_active=True)
             .prefetch_related(Prefetch("sizes", queryset=ProductSize.objects.order_by("price")))
@@ -188,6 +186,7 @@ class BranchMenuView(RoleRequiredMixin, TemplateView):
                 p.size_count = len(sizes)
                 # network — Super Admin butun tarmoqda to'xtatgan; manual / auto — shu filialda
                 p.state = "network" if not p.is_available else ("manual" if stop and stop.manual else "auto" if stop else "ok")
+                p.stop = stop
                 counts["total"] += 1
                 counts["stopped"] += p.state != "ok"
         ctx.update(
@@ -211,14 +210,22 @@ class BranchMenuView(RoleRequiredMixin, TemplateView):
             messages.error(request, _("Dish not found."))
             return self._redirect(branch)
         action = request.POST.get("action")
+        purge_expired_stops(branch.pk)
         stop = BranchProductStop.objects.filter(branch=branch, product=product).first()
         if action == "stop":
+            reason = (request.POST.get("reason") or "").strip()[:120]
+            until = stop_until(request.POST.get("duration"))
+            fields = {"manual": True, "reason": reason, "until": until, "created_by": request.user}
             if stop is None:
-                BranchProductStop.objects.create(branch=branch, product=product, manual=True)
-            elif not stop.manual:
-                stop.manual = True
-                stop.save(update_fields=["manual"])
-            log_action(AuditLog.Action.STOP_LIST, product, changes={"stop_list": [False, True]}, note=branch.name, request=request)
+                BranchProductStop.objects.create(branch=branch, product=product, **fields)
+            else:
+                for k, v in fields.items():
+                    setattr(stop, k, v)
+                stop.save(update_fields=list(fields))
+            log_action(
+                AuditLog.Action.STOP_LIST, product, changes={"stop_list": [False, True]}, request=request,
+                note=f"{branch.name} · {reason or '—'} · {until:%d.%m %H:%M}" if until else f"{branch.name} · {reason or '—'}",
+            )
             messages.success(request, _("“%(name)s” is on the stop-list in this branch.") % {"name": product.name})
         elif action == "resume":
             if stop is not None and not stop.manual:

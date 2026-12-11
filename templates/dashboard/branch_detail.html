@@ -1,12 +1,11 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n static %}
 {# Super Admin: tanlangan filial — xodimlar, tushum (naqd / karta), kuryerlar xaritasi, oxirgi buyurtmalar #}
 {% block title %}{{ branch.name }} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
+{% block panel %}
+<section class="panel-page">
+  <div class="flex flex-wrap items-end justify-between gap-3">
     <div>
       <a href="{% url 'dashboard:branches' %}" class="text-sm text-brand-muted hover:text-white">← {% translate "All branches" %}</a>
       <h1 class="mt-2 text-[32px] font-extrabold">🏪 {{ branch.name }} {% if not branch.is_active %}<span class="text-base text-brand-muted">({% translate "inactive" %})</span>{% endif %}</h1>

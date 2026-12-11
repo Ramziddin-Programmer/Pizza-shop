@@ -1,12 +1,11 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {# Audit Log — faqat Super Admin. Yozuvlarni o'zgartirib / o'chirib bo'lmaydi (kodda ham, bazada ham — trigger). #}
 {% block title %}{% translate "Audit Log" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <h1 class="mt-8 text-[32px] font-extrabold">🛡 {% translate "Audit Log" %}</h1>
+{% block panel %}
+<section class="panel-page">
+  <h1 class="text-[32px] font-extrabold">🛡 {% translate "Audit Log" %}</h1>
   <p class="mt-1 text-sm text-brand-muted">{% translate "Who logged in, who created staff, who reset a password, who changed a price or an order — with IP and time. Records cannot be edited or deleted." %}</p>
 
   <form method="get" class="mt-5 flex flex-wrap gap-2">

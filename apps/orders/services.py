@@ -707,8 +707,12 @@ def checkout_config(site: SiteSettings | None = None) -> dict:
     site = site or SiteSettings.load()
     from apps.branches.models import Branch
 
+    from apps.catalog.inventory import active_stops_by_branch
+
     branches = [b.to_public() for b in Branch.objects.active().prefetch_related("photos")]
     return {
+        # {filial_id: [taom_id]} — savatcha "bu filialda vaqtincha yo'q" deb oldindan ogohlantiradi (yakuniy tekshiruv — serverda)
+        "branchStops": {str(k): v for k, v in active_stops_by_branch().items()},
         "restaurant": {"lat": float(site.restaurant_lat), "lng": float(site.restaurant_lng), "address": site.address},
         # Ko'p filial: brauzer yetkazish narxini eng yaqin filialdan hisoblaydi (yakuniy summa — serverda)
         "branches": branches,

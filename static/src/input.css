@@ -73,6 +73,10 @@
   .mgr-badge { @apply rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-light; }
   .mgr-branch { @apply mx-1 flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold; }
   .mgr-nav { @apply flex flex-1 flex-col gap-1; }
+  .mgr-nav-label { @apply px-3 pb-1 pt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-muted/80; }
+  /* Ichki bo'limlar qobiq ichida: kartalar panel uslubida (yengil shisha, yumshoq chegara) */
+  .mgr-content .popup { @apply border-white/10 bg-white/[0.03] shadow-none; }
+  .mgr-content .panel-page > h1:first-child, .mgr-content .panel-page h1 { @apply tracking-tight; }
   .mgr-link {
     @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-white/70 transition duration-200
       hover:bg-white/5 hover:text-white;
@@ -721,6 +725,8 @@ html.theme-light .mgr-kpi--hero, html.theme-light .mgr-kpi--hero .mgr-kpi-top,
 html.theme-light .mgr-kpi--hero .mgr-kpi-note, html.theme-light .mgr-kpi--hero .mgr-kpi-icon { color: #fff; }
 html.theme-light .mgr-kpi-icon, html.theme-light .mgr-badge { color: #e8590c; }
 html.theme-light .mgr-kpi--hero .mgr-kpi-icon { background-color: rgba(255, 255, 255, 0.22); }
+html.theme-light .mgr-content .popup { background-color: #fff; border-color: rgba(31, 20, 13, 0.08); box-shadow: 0 1px 3px rgba(31, 20, 13, 0.05); }
+html.theme-light .stop-pop { background-color: #fff; border-color: rgba(31, 20, 13, 0.1); }
 html.theme-light .btn-stop { color: #b91c1c; border-color: rgba(185, 28, 28, 0.35); background-color: #fff; }
 html.theme-light .btn-stop:hover { color: #fff; background-color: #dc2626; border-color: #dc2626; }
 html.theme-light .mgr-iconbtn, html.theme-light .mgr-logout, html.theme-light .mgr-btn-ghost { background-color: #fff; border-color: rgba(31, 20, 13, 0.12); }

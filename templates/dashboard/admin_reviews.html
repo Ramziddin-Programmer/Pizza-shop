@@ -1,11 +1,10 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Reviews" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Reviews" %}</h1>
+{% block panel %}
+<section class="panel-page">
+  <h1 class="text-[32px] font-extrabold">{% translate "Reviews" %}</h1>
   <p class="mt-1 text-sm text-brand-muted">{% translate "Approved reviews are shown on the pizza cards." %}</p>
 
 

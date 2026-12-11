@@ -1,11 +1,10 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Promotions" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Promotions" %}</h1>
+{% block panel %}
+<section class="panel-page">
+  <h1 class="text-[32px] font-extrabold">{% translate "Promotions" %}</h1>
   <p class="mt-1 text-sm text-brand-muted">{% translate "Only managers and the super admin can change these. Customers see the result in the cart." %}
     {% if branch %}{% blocktranslate with name=branch.name %}You manage promotions of branch “{{ name }}” only.{% endblocktranslate %}{% endif %}</p>
   {% if no_branch %}<p class="mt-4 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">{% translate "You are not assigned to a branch. Ask the Super Admin." %}</p>{% endif %}

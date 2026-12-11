@@ -1,11 +1,10 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Delivery zones" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Delivery zones" %}</h1>
+{% block panel %}
+<section class="panel-page">
+  <h1 class="text-[32px] font-extrabold">{% translate "Delivery zones" %}</h1>
   <p class="mt-1 text-sm text-brand-muted">{% translate "If at least one active zone exists, we deliver only inside zones, at the zone price. Without zones the distance tariffs are used." %}</p>
 
   {{ zones_data|json_script:"zones-data" }}

@@ -1,11 +1,10 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {# Xodimlar: Super Admin — barcha filiallar (Menejer tayinlash), Menejer — o'z filiali. Parol — 1 martalik, faqat shu sahifada bir marta. #}
 {% block title %}{% translate "Staff" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
+{% block panel %}
+<section class="panel-page">
 
   {% if temp_password %}
     {# Faqat shu javobda: qayta yuklansa / orqaga qaytilsa ko'rinmaydi (Cache-Control: no-store) #}

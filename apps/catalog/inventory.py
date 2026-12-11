@@ -159,6 +159,26 @@ def deduct_for_order(order) -> list:
     return [s.ingredient for s in depleted]
 
 
+def purge_expired_stops(branch_id=None) -> int:
+    """Muddati o'tgan qo'lda stoplarni o'chiradi (o'qishda baribir hisobga olinmaydi — bu tozalash)."""
+    from .models import BranchProductStop
+
+    qs = BranchProductStop.objects.expired()
+    if branch_id is not None:
+        qs = qs.filter(branch_id=branch_id)
+    return qs.delete()[0]
+
+
+def active_stops_by_branch() -> dict:
+    """{filial_id: [taom_id, ...]} — brauzerdagi savatcha va menyu uchun (amaldagi stoplar)."""
+    from .models import BranchProductStop
+
+    out: dict = {}
+    for branch_id, product_id in BranchProductStop.objects.active().values_list("branch_id", "product_id"):
+        out.setdefault(branch_id, []).append(product_id)
+    return out
+
+
 def stop_depleted(branch_id, ingredient_ids) -> list:
     """Tugagan masalliqlarni ishlatadigan taomlar shu filialda stop-listga tushadi. Yangi to'xtatilganlar ro'yxati."""
     from .models import BranchProductStop, Product
@@ -166,6 +186,7 @@ def stop_depleted(branch_id, ingredient_ids) -> list:
     if not ingredient_ids:
         return []
     products = list(Product.objects.filter(recipe__ingredient_id__in=list(ingredient_ids)).distinct())
+    purge_expired_stops(branch_id)  # muddati o'tgan qo'lda stop avtomatik stopga to'sqinlik qilmasin (unique)
     already = set(BranchProductStop.objects.filter(branch_id=branch_id).values_list("product_id", flat=True))
     new = [p for p in products if p.pk not in already]
     BranchProductStop.objects.bulk_create(
@@ -248,7 +269,7 @@ def checkout_problem(branch, lines) -> str | None:
         if line.half:
             ids.add(line.half.pk)
         ids |= {ci.item_id for ci in line.product.combo_items.all()}
-    stop_rows = dict(BranchProductStop.objects.filter(branch=branch, product_id__in=ids).values_list("product_id", "manual"))
+    stop_rows = dict(BranchProductStop.objects.active().filter(branch=branch, product_id__in=ids).values_list("product_id", "manual"))
     stopped = set(stop_rows)
     if stopped:
         names = []

@@ -202,12 +202,17 @@
         {% include "partials/ai_recommendation.html" with compact=True data_id="" %}
 
         {# ---------- 3. Taomlar ---------- #}
+        <p x-show="$store.checkout.stoppedItems.length" x-cloak class="mb-2 rounded-2xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          {% translate "Some dishes are temporarily unavailable at branch “%s”. Remove them or choose another branch." as stop_msg %}
+          🚫 <span x-text="interpolate('{{ stop_msg|escapejs }}', [$store.checkout.currentBranch ? $store.checkout.currentBranch.name : ''])"></span>
+        </p>
         <ul class="divide-y divide-white/5">
           <template x-for="item in $store.cart.items" :key="item.key">
             <li class="flex items-center gap-4 py-4">
               <img :src="item.image" :alt="item.name" class="h-16 w-16 shrink-0 object-contain">
               <div class="min-w-0 flex-1">
-                <p class="truncate font-medium" x-text="item.name"></p>
+                <p class="truncate font-medium" :class="$store.checkout.itemStopped(item) && 'line-through opacity-60'" x-text="item.name"></p>
+                <p x-show="$store.checkout.itemStopped(item)" x-cloak class="text-xs font-semibold text-red-300">🚫 {% translate "Temporarily unavailable at this branch" %}</p>
                 <p class="text-xs text-brand-muted" x-text="item.sizeLabel"></p>
                 <p x-show="item.extras.length" class="truncate text-xs text-brand-muted" x-text="'+ ' + item.extras.join(', ')"></p>
                 <p class="mt-1 text-sm font-semibold text-brand-light" x-text="formatSum(item.unitPrice * item.qty) + ' ' + gettext('so\'m')"></p>

@@ -1,11 +1,10 @@
-{% extends "base.html" %}
+{% extends "dashboard/panel_base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Orders board" %} — {{ site.name }}{% endblock %}
 
-{% block content %}
-<section class="py-10 md:py-14">
-  {% include "dashboard/_nav.html" %}
-  <h1 class="mt-8 text-[32px] font-extrabold">{% translate "Orders board" %}</h1>
+{% block panel %}
+<section class="panel-page">
+  <h1 class="text-[32px] font-extrabold">{% translate "Orders board" %}</h1>
   <p class="mt-1 text-sm text-brand-muted">{% translate "Active orders. When the status changes, the customer gets a Telegram message from the bot." %}</p>
   <div class="mt-4">{% include "dashboard/_branch_switch.html" %}</div>
 

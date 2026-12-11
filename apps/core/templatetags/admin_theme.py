@@ -128,29 +128,11 @@ def _url(name, *args):
         return ""
 
 
-# Yon menyudagi o'zimizning sahifalar (oldingi /dashboard/admin/ gorizontal menyusidagi barcha bo'limlar).
-# Matnlar eski menyu bilan bir xil msgid — tarjimalari tayyor.
-PANEL_GROUPS = (
-    (_("Work panels"), (
-        ("dashboard:admin_analytics", "chart", _("Analytics")),
-        ("dashboard:orders", "board", _("Orders board")),
-        ("dashboard:promotions", "gift", _("Promotions")),
-        ("dashboard:kitchen", "chef", _("Kitchen screen")),
-        ("dashboard:inventory", "box", _("Inventory")),
-        ("dashboard:live_map", "map", _("Live map")),
-        ("dashboard:couriers", "truck", _("Couriers")),
-        ("dashboard:admin_staff", "users", _("Staff")),
-        ("dashboard:finance", "wallet", _("Finance")),
-    )),
-    (_("Management"), (
-        ("dashboard:branches", "store", _("Branches")),
-        ("dashboard:audit", "shield", _("Audit Log")),
-        ("dashboard:admin_products", "pizza", _("Menu & prices")),
-        ("dashboard:admin_zones", "pin", _("Delivery zones")),
-        ("dashboard:admin_customers", "heart", _("Top-100 customers")),
-        ("dashboard:admin_reviews", "star", _("Reviews")),
-    )),
-)
+# Yon menyudagi o'zimizning sahifalar — yagona manba apps/dashboard/menu.py (xodimlar paneli bilan bir xil)
+from apps.accounts.models import User  # noqa: E402
+from apps.dashboard.menu import items_for  # noqa: E402
+
+PANEL_GROUPS = tuple(items_for(User.Role.SUPER_ADMIN))
 
 
 @register.simple_tag(takes_context=True)
