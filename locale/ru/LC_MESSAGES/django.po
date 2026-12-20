@@ -696,7 +696,7 @@ msgstr "группа"
 msgid "groups"
 msgstr "Группы"
 
-#: apps/dashboard/admin_views.py templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
+#: apps/dashboard/admin_views.py templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html templates/dashboard/staff.html
 msgid "Active"
 msgstr "Активна"
 
@@ -3438,6 +3438,10 @@ msgstr "Удалить аккаунт?"
 #: templates/dashboard/staff.html
 msgid "New employee"
 msgstr "Новый сотрудник"
+
+#: templates/dashboard/staff.html
+msgid "No blocked staff."
+msgstr "Заблокированных сотрудников нет."
 
 #: templates/dashboard/staff.html
 msgid "One-time temporary password"

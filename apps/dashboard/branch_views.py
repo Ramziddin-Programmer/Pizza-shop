@@ -408,6 +408,7 @@ class StaffManageView(RoleRequiredMixin, TemplateView):
         initial = {"branch": branch} if branch else {}
         ctx.update(
             panel="staff", branch=branch, staff=staff,
+            active_count=sum(1 for s in staff if s.is_active), blocked_count=sum(1 for s in staff if not s.is_active),
             branches=list(branches.values()) if user.is_super_admin else None,
             form=kwargs.get("form") or StaffCreateForm(actor=user, initial=initial),
             all_branches=list(branches.values()),
