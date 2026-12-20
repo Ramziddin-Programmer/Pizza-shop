@@ -56,7 +56,7 @@
           <div class="px-3 pb-3 pt-2">
             <p class="truncate font-semibold" x-text="$store.auth.user?.name"></p>
             <p class="truncate text-xs text-brand-muted" x-text="$store.auth.user?.login"></p>
-            <span class="mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+            <span class="mt-2 inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold"
                   :class="$store.auth.role?.badge" x-text="$store.auth.role?.label"></span>
           </div>
           <div class="border-t border-white/10 pt-1">
@@ -76,7 +76,7 @@
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
         <span x-cloak x-show="$store.cart.count > 0" x-text="$store.cart.count"
-              class="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-brand"></span>
+              class="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-brand"></span>
       </button>
 
       <button type="button" class="flex h-10 w-8 shrink-0 items-center justify-center text-brand-light lg:hidden" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen" aria-label="{% translate 'Menu' %}">

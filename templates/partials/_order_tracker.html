@@ -34,8 +34,8 @@
       <template x-for="(s, i) in o.steps" :key="s.status">
         <li class="flex w-0 flex-col items-center">
           <span class="tracker-dot" :class="{ 'is-done': i < o.step - 1, 'is-current': i === o.step - 1 }" x-text="i <= o.step - 1 ? s.icon : (i + 1)"></span>
-          <span class="mt-2 w-16 text-center sm:w-20 text-[11px] leading-tight" :class="i <= o.step - 1 ? 'text-white' : 'text-white/40'" x-text="s.label"></span>
-          <span class="text-[10px] text-brand-muted" x-text="s.time || ''"></span>
+          <span class="mt-2 w-16 text-center sm:w-20 text-xs leading-tight" :class="i <= o.step - 1 ? 'text-white' : 'text-white/40'" x-text="s.label"></span>
+          <span class="text-xs text-brand-muted" x-text="s.time || ''"></span>
         </li>
       </template>
     </ol>

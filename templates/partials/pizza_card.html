@@ -28,8 +28,8 @@
   <h3 class="mt-5 text-xl font-medium"><a href="{% url 'catalog:product' p.slug %}" class="transition hover:text-brand-light">{{ p.name }}</a></h3>
   <button type="button" x-show="p.reviewsCount" x-cloak class="mt-1 text-xs text-amber-300 hover:underline" @click="reviewsOpen = true"
           x-text="'★ ' + p.rating + ' · ' + interpolate(gettext('reviews: %s'), [p.reviewsCount])"></button>
-  <p class="mt-2 line-clamp-2 min-h-[2.5em] text-[11px] leading-snug text-brand-muted">{{ p.description }}</p>
-  <p x-show="p.combo.length" x-cloak class="mt-1 line-clamp-2 text-[11px] leading-snug text-brand-light" x-text="'🎁 ' + p.combo.join(' + ')"></p>
+  <p class="mt-2 line-clamp-2 min-h-[2.5em] text-xs leading-snug text-brand-muted">{{ p.description }}</p>
+  <p x-show="p.combo.length" x-cloak class="mt-1 line-clamp-2 text-xs leading-snug text-brand-light" x-text="'🎁 ' + p.combo.join(' + ')"></p>
 
   {# O'lchamlar: 22 / 28 / 33 #}
   <div class="mt-5 flex gap-4" role="group" aria-label="{% translate 'Size' %}">
@@ -64,7 +64,7 @@
   {# Narx (real vaqtda) va son #}
   <div class="mt-6 flex w-full items-center justify-between">
     <p class="text-[22px] font-bold leading-none">
-      <span x-text="formatSum(total)">{{ p.default_size.price|num }}</span><sup class="ml-1 text-[11px] font-medium text-brand-light">{% translate "so'm" %}</sup>
+      <span x-text="formatSum(total)">{{ p.default_size.price|num }}</span><sup class="ml-1 text-xs font-medium text-brand-light">{% translate "so'm" %}</sup>
     </p>
     <div class="flex items-center gap-3">
       <button type="button" class="qty-minus" @click="dec()" aria-label="{% translate 'Decrease' %}">−</button>

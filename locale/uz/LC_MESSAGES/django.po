@@ -3640,6 +3640,10 @@ msgid "AI recommendation"
 msgstr "AI tavsiyasi"
 
 #: templates/partials/ai_recommendation.html
+msgid "Most popular"
+msgstr "Eng ommabop"
+
+#: templates/partials/ai_recommendation.html
 msgid "just for you"
 msgstr "siz uchun maxsus"
 

@@ -8,7 +8,8 @@
         <img :src="rec.image" :alt="rec.name" class="{% if compact %}h-16 w-16{% else %}h-24 w-24 sm:h-32 sm:w-32{% endif %} object-contain" loading="lazy">
       </div>
       <div class="min-w-0 flex-1">
-        <p class="ai-badge">✨ <span>{% translate "AI recommendation" %}</span> <span class="text-white/50">· {% translate "just for you" %}</span></p>
+        <p class="ai-badge" x-show="rec.kind === 'personal'">✨ <span>{% translate "AI recommendation" %}</span> <span class="text-white/50">· {% translate "just for you" %}</span></p>
+        <p class="ai-badge" x-show="rec.kind !== 'personal'">🔥 <span>{% translate "Most popular" %}</span></p>
         <p class="mt-1 {% if compact %}text-xs{% else %}text-sm sm:text-[15px]{% endif %} leading-snug text-white/85" x-text="rec.text"></p>
         {% if not compact %}
         <div class="mt-2 flex flex-wrap gap-1.5" x-show="rec.tags.length">

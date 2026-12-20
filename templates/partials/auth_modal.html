@@ -68,7 +68,7 @@
             <span x-show="!loading">{% translate "Continue" %}</span>
             <span x-show="loading" class="flex items-center gap-2">{% include "partials/_spinner.html" %} {% translate "Sending…" %}</span>
           </button>
-          <p class="text-center text-[11px] leading-relaxed text-brand-muted">{% url 'core:offer' as offer_url %}{% url 'core:privacy' as privacy_url %}{% blocktranslate %}By continuing you agree to our <a href="{{ offer_url }}" target="_blank" class="underline hover:text-white">Terms</a> and <a href="{{ privacy_url }}" target="_blank" class="underline hover:text-white">Privacy Policy</a>.{% endblocktranslate %}</p>
+          <p class="text-center text-xs leading-relaxed text-brand-muted">{% url 'core:offer' as offer_url %}{% url 'core:privacy' as privacy_url %}{% blocktranslate %}By continuing you agree to our <a href="{{ offer_url }}" target="_blank" class="underline hover:text-white">Terms</a> and <a href="{{ privacy_url }}" target="_blank" class="underline hover:text-white">Privacy Policy</a>.{% endblocktranslate %}</p>
         </form>
       </div>
 
@@ -186,7 +186,7 @@
       <p class="mt-5 text-sm text-brand-muted" x-text="$store.auth.role?.about"></p>
 
       <div class="mt-6 w-full rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">{% translate "Smart redirect" %}</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted">{% translate "Smart redirect" %}</p>
         <div class="mt-2 flex items-center justify-between gap-3">
           <span class="text-sm font-medium" x-text="$store.auth.role?.panel"></span>
           <span class="truncate rounded-lg bg-black/30 px-2 py-1 font-mono text-xs text-brand-light" x-text="$store.auth.panelUrl || $store.auth.role?.path"></span>
