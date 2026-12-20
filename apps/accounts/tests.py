@@ -76,7 +76,7 @@ class LoginTests(AuthTestCase):
 class SmartRedirectTests(AuthTestCase):
     def test_redirect_by_role(self):
         cases = {
-            User.Role.SUPER_ADMIN: "/admin/",
+            User.Role.SUPER_ADMIN: reverse("admin:index"),  # maxfiy manzil (settings.ADMIN_URL)
             User.Role.MANAGER: "/dashboard/manager/",
             User.Role.COURIER: "/dashboard/courier/",
             User.Role.CUSTOMER: None,  # mijoz turgan sahifasida (asosiy saytda) qoladi
@@ -172,7 +172,7 @@ class PermissionTests(AuthTestCase):
 
     def test_manager_cannot_open_django_admin(self):
         self.client.force_login(make_user("op", role=User.Role.MANAGER))
-        self.assertEqual(self.client.get("/admin/").status_code, 302)  # admin login sahifasiga
+        self.assertEqual(self.client.get(reverse("admin:index")).status_code, 302)  # admin login sahifasiga
 
 
 class SignupTests(AuthTestCase):

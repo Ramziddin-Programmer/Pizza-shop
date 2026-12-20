@@ -1,5 +1,5 @@
 """
-Faqat DEBUG rejimi uchun: media fayllarni HTTP Range qo'llab-quvvatlagan holda beradi.
+Faqat DEBUG yoki SERVE_MEDIA=True (bitta kompyuter + Cloudflare tunnel, tools/start_all.ps1) uchun: media fayllarni HTTP Range qo'llab-quvvatlagan holda beradi.
 Djangoning standart `static.serve` Range'ni bilmaydi, shuning uchun brauzer videoni
 oldinga/orqaga o'tkaza olmaydi. Production'da media fayllarni Nginx beradi (u Range'ni biladi).
 """
@@ -12,6 +12,9 @@ from django.http import FileResponse, Http404, HttpResponse
 from django.utils._os import safe_join
 
 RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")
+# Windows reyestrida bu turlar ko'pincha yo'q — aks holda application/octet-stream qaytadi
+for _type, _ext in (("image/webp", ".webp"), ("video/mp4", ".mp4"), ("video/webm", ".webm"), ("image/avif", ".avif")):
+    mimetypes.add_type(_type, _ext)
 
 
 def serve_media(request, path):

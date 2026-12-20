@@ -496,7 +496,7 @@ msgstr "None available"
 msgid "Objects"
 msgstr "Objects"
 
-#: apps/core/admin_i18n.py
+#: apps/core/admin_i18n.py templates/404.html
 msgid "Page not found"
 msgstr "Page not found"
 
@@ -732,6 +732,10 @@ msgstr "Free delivery threshold saved."
 msgid "Invalid price for %(name)s."
 msgstr "Invalid price for %(name)s."
 
+#: apps/dashboard/admin_views.py templates/dashboard/admin_customers.html
+msgid "No customers connected to Telegram — nobody to send to."
+msgstr "No customers connected to Telegram — nobody to send to."
+
 #: apps/dashboard/admin_views.py
 msgid "Review approved."
 msgstr "Review approved."
@@ -755,6 +759,10 @@ msgstr "Telegram bot is not configured (TELEGRAM_BOT_TOKEN)."
 #: apps/dashboard/admin_views.py
 msgid "The message is too long (max 3500 characters)."
 msgstr "The message is too long (max 3500 characters)."
+
+#: apps/dashboard/admin_views.py
+msgid "The number of recipients has changed — check the preview again."
+msgstr "The number of recipients has changed — check the preview again."
 
 #: apps/dashboard/admin_views.py
 msgid "The zone must be inside Uzbekistan."
@@ -1229,6 +1237,14 @@ msgid "Only the courier can close a delivery order (“✅ Delivered” in the c
 msgstr "Only the courier can close a delivery order (“✅ Delivered” in the courier panel)."
 
 #: apps/dashboard/views.py
+msgid "Order #%(id)s: specify the reason for cancellation."
+msgstr "Order #%(id)s: specify the reason for cancellation."
+
+#: apps/dashboard/views.py
+msgid "Order #%(id)s: the status can only move forward to the next step."
+msgstr "Order #%(id)s: the status can only move forward to the next step."
+
+#: apps/dashboard/views.py
 msgid "Unknown status."
 msgstr "Unknown status."
 
@@ -1508,7 +1524,7 @@ msgstr "Pre-order #%(id)s accepted for %(time)s."
 msgid "Staff accounts cannot place orders. Log in with a customer account."
 msgstr "Staff accounts cannot place orders. Log in with a customer account."
 
-#: templates/403.html templates/core/legal.html templates/orders/track.html
+#: templates/403.html templates/404.html templates/core/legal.html templates/orders/track.html
 msgid "Back to the site"
 msgstr "Back to the site"
 
@@ -1519,6 +1535,10 @@ msgstr "No access"
 #: templates/403.html
 msgid "This page is not available for your role. If you think this is a mistake, contact the administrator."
 msgstr "This page is not available for your role. If you think this is a mistake, contact the administrator."
+
+#: templates/404.html
+msgid "The page may have been moved or deleted, or the link has a typo."
+msgstr "The page may have been moved or deleted, or the link has a typo."
 
 #: templates/accounts/emails/password_reset_email.txt
 msgid "Hi, %(name)s!"
@@ -1620,7 +1640,7 @@ msgstr "Birth date"
 msgid "Birthday discount"
 msgstr "Birthday discount"
 
-#: templates/accounts/profile.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
+#: templates/accounts/profile.html templates/dashboard/admin_customers.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -2292,12 +2312,16 @@ msgid "Welcome, %(role)s!"
 msgstr "Welcome, %(role)s!"
 
 #: templates/dashboard/admin_customers.html
+msgid "A sent message cannot be recalled."
+msgstr "A sent message cannot be recalled."
+
+#: templates/dashboard/admin_customers.html
 msgid "By the number of delivered orders, then by amount spent."
 msgstr "By the number of delivered orders, then by amount spent."
 
 #: templates/dashboard/admin_customers.html
-msgid "Dear {name}, thank you for being with us! Today −20% for you with code TOP20 🍕"
-msgstr "Dear {name}, thank you for being with us! Today −20% for you with code TOP20 🍕"
+msgid "Dear {name}, thank you for being with us! Today you get 20 percent off with code TOP20 🍕"
+msgstr "Dear {name}, thank you for being with us! Today you get 20 percent off with code TOP20 🍕"
 
 #: templates/dashboard/admin_customers.html
 msgid "Last order"
@@ -2312,16 +2336,36 @@ msgid "No delivered orders yet."
 msgstr "No delivered orders yet."
 
 #: templates/dashboard/admin_customers.html
-msgid "Send to all"
-msgstr "Send to all"
+msgid "Preview before sending"
+msgstr "Preview before sending"
+
+#: templates/dashboard/admin_customers.html
+msgid "Preview — this is how %(name)s will see it:"
+msgstr "Preview — this is how %(name)s will see it:"
+
+#: templates/dashboard/admin_customers.html
+msgid "Send the message to %(n)s customers?"
+msgstr "Send the message to %(n)s customers?"
 
 #: templates/dashboard/admin_customers.html
 msgid "Spent"
 msgstr "Spent"
 
 #: templates/dashboard/admin_customers.html
+msgid "The message will be sent to %(n)s customers. Do you agree?"
+msgstr "The message will be sent to %(n)s customers. Do you agree?"
+
+#: templates/dashboard/admin_customers.html
+msgid "Yes, send to %(n)s customers"
+msgstr "Yes, send to %(n)s customers"
+
+#: templates/dashboard/admin_customers.html
 msgid "{name} is replaced with the customer's name."
 msgstr "{name} is replaced with the customer's name."
+
+#: templates/dashboard/admin_panel.html
+msgid "%(n)s overdue"
+msgstr "%(n)s overdue"
 
 #: templates/dashboard/admin_panel.html
 msgid "%(n)s reviews to approve"
@@ -3084,6 +3128,10 @@ msgid "%(n)s awaiting payment"
 msgstr "%(n)s awaiting payment"
 
 #: templates/dashboard/manager_home.html
+msgid "%(n)s overdue — check and close"
+msgstr "%(n)s overdue — check and close"
+
+#: templates/dashboard/manager_home.html
 msgid "Payment"
 msgstr "Payment"
 
@@ -3172,8 +3220,20 @@ msgid "Assign"
 msgstr "Assign"
 
 #: templates/dashboard/orders.html
-msgid "Cancel this order?"
-msgstr "Cancel this order?"
+msgid "Back"
+msgstr "Back"
+
+#: templates/dashboard/orders.html
+msgid "Cancel order"
+msgstr "Cancel order"
+
+#: templates/dashboard/orders.html
+msgid "Cancel order #%(id)s? The customer will be notified."
+msgstr "Cancel order #%(id)s? The customer will be notified."
+
+#: templates/dashboard/orders.html
+msgid "Cancellation reason"
+msgstr "Cancellation reason"
 
 #: templates/dashboard/orders.html
 msgid "No active orders yet."
@@ -3184,12 +3244,24 @@ msgid "No courier"
 msgstr "No courier"
 
 #: templates/dashboard/orders.html
+msgid "Overdue: %(t)s"
+msgstr "Overdue: %(t)s"
+
+#: templates/dashboard/orders.html
+msgid "Reason (required): e.g. customer did not answer the phone"
+msgstr "Reason (required): e.g. customer did not answer the phone"
+
+#: templates/dashboard/orders.html
 msgid "Recently closed"
 msgstr "Recently closed"
 
 #: templates/dashboard/orders.html
 msgid "Waiting for card / Click payment."
 msgstr "Waiting for card / Click payment."
+
+#: templates/dashboard/orders.html templates/partials/_order_tracker.html
+msgid "Yes, cancel"
+msgstr "Yes, cancel"
 
 #: templates/dashboard/promotions.html
 msgid "Counted with default settings, only customers with Telegram. Saved carts in total: %(a)s, customers with 3+ orders: %(r)s."
@@ -3372,10 +3444,6 @@ msgid "Staff login page"
 msgstr "Staff login page"
 
 #: templates/dashboard/staff.html
-msgid "Super Admins"
-msgstr "Super Admins"
-
-#: templates/dashboard/staff.html
 msgid "The system generates a one-time temporary password. The employee sets a personal password on first login."
 msgstr "The system generates a one-time temporary password. The employee sets a personal password on first login."
 
@@ -3386,10 +3454,6 @@ msgstr "This password is shown only once and is not stored anywhere — hand it 
 #: templates/dashboard/staff.html
 msgid "Unblock"
 msgstr "Unblock"
-
-#: templates/dashboard/staff.html
-msgid "created with: python manage.py create_superadmin"
-msgstr "created with: python manage.py create_superadmin"
 
 #: templates/dashboard/staff.html
 msgid "last login"
@@ -3542,10 +3606,6 @@ msgstr "Waiting for payment"
 #: templates/partials/_order_tracker.html
 msgid "Why do you want to cancel?"
 msgstr "Why do you want to cancel?"
-
-#: templates/partials/_order_tracker.html
-msgid "Yes, cancel"
-msgstr "Yes, cancel"
 
 #: templates/partials/_resend.html
 msgid "Resend the code"
@@ -3784,8 +3844,8 @@ msgid "Search street or landmark"
 msgstr "Search street or landmark"
 
 #: templates/partials/cart_drawer.html
-msgid "Some dishes are temporarily unavailable at branch “%s”. Remove them or choose another branch."
-msgstr "Some dishes are temporarily unavailable at branch “%s”. Remove them or choose another branch."
+msgid "Some dishes are temporarily unavailable at branch “{branch}”. Remove them or choose another branch."
+msgstr "Some dishes are temporarily unavailable at branch “{branch}”. Remove them or choose another branch."
 
 #: templates/partials/cart_drawer.html
 msgid "Table number"

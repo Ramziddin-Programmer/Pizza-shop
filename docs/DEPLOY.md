@@ -144,3 +144,22 @@ Super Admin hisobida email bo'lishi shart (`create_superadmin --email ...` yoki 
 - **Kuryer boti:** birinchi marta `/start` → login → parol → "📱 Raqamni tasdiqlash" (README → "Kuryerni Telegram botga ulash"). Keyin "🟢 Ishni boshlash" → lokatsiya. Buyurtmalar avtomatik tushib turishi uchun kuryer **jonli lokatsiya** ulashgani ma'qul: GPS `COURIER_ASSIGN_GPS_MAX_AGE_SECONDS` (standart 15 daqiqa) dan eskirsa avtomatik taqsimlashga kirmaydi, `COURIER_STALE_MINUTES` (30 daqiqa) yangilanmasa — avtomatik Offline.
 - **Chek:** har buyurtma kartochkasidagi 🖨 — 80 mm termoprinter uchun chek (QR: mijoz kuzatuvi va kuryer marshruti).
 - **Push:** faqat HTTPS da ishlaydi; iPhone'da — sayt "Ekranga qo'shish" orqali o'rnatilgandan keyin (iOS 16.4+). Telegram Mini App ichida push yo'q (u yerda bot xabar beradi).
+
+## Umumiy server (pizza-shop.eduly.uz — 139.59.132.176)
+
+Bu serverda boshqa loyihalar ham bor, 80/443 portlar **fleetwatch** loyihasining Caddy'si qo'lida (`/root/fleet/Caddyfile`).
+Shuning uchun PizzaShop o'z Caddy'sisiz ishlaydi: `deploy/docker-compose.shared.yml` (har servisga xotira chegarasi) +
+ichki `proxy` (`deploy/Caddyfile.shared`: `/media/` — diskdan, qolgani → web). Umumiy Caddyfile'da bitta blok:
+`pizza-shop.eduly.uz { reverse_proxy pizzashop-proxy:80 }`.
+
+```bash
+# Kod: /opt/pizzashop  (.env — faqat serverda, chmod 600)
+cd /opt/pizzashop
+C="docker compose -f deploy/docker-compose.shared.yml --project-directory ."
+$C ps                     # holat
+$C logs -f --tail 50 web  # loglar (bot, courierbot, scheduler ...)
+$C up -d --build          # yangilash (kod yuklangandan keyin; migrate avtomatik)
+```
+
+Zaxira nusxalar: `/opt/pizzashop/backups/` (har kuni, 14 kun). Kompyuterdagi `start_all.bat` ni ishga tushirmang —
+botlar serverda ishlaydi, bitta token ikki joyda ishlasa Telegram "Conflict" beradi.

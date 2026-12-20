@@ -3,7 +3,7 @@
 #
 #  1) cloudflared tunnel  -> yangi https://....trycloudflare.com havolasini aniqlaydi
 #  2) .env dagi WEBAPP_URL va SITE_URL ni shu havolaga almashtiradi (.env.bak - zaxira)
-#  3) python manage.py runserver   (yangi .env bilan)
+#  3) python manage.py runserver   (yangi .env bilan; sayt ommaviy - DOIM DEBUG=False, .env dagi qiymatdan qat'i nazar)
 #  4) python -m bot                (mijoz boti: menyu tugmasini yangi havolaga o'zi o'rnatadi)
 #  5) python manage.py runcourierbot (alohida KURYER boti - TELEGRAM_COURIER_BOT_TOKEN bo'lsa)
 #  6) python manage.py run_scheduler (fon vazifalari: kuryer taqsimlash, to'lanmaganlarni bekor qilish, tozalash)
@@ -68,6 +68,13 @@ if ($old.Count -gt 0) {
 }
 if (Test-Port $Port) { Stop-WithError "$Port-port band (boshqa dastur ishlatyapti). Uni yoping va qayta urinib ko'ring." }
 
+# ---------- 1b. Baza migratsiyalari (yangi model maydonlari bazaga qo'shiladi) ----------
+Write-Step "Baza migratsiyalari tekshirilmoqda (manage.py migrate)..."
+$Python = Join-Path $Root ".venv\Scripts\python.exe"
+& $Python manage.py migrate --noinput
+if ($LASTEXITCODE -ne 0) { Stop-WithError "migrate xato bilan tugadi - yuqoridagi xabarni o'qing." }
+Write-Host "   Baza yangi." -ForegroundColor Green
+
 # ---------- 2. 1-oyna: Cloudflare tunnel ----------
 Write-Step "1/3  Cloudflare tunnel ishga tushmoqda..."
 Remove-Item $LogFile -ErrorAction SilentlyContinue
@@ -113,8 +120,20 @@ if ($Url) {
 }
 
 # ---------- 4. 2-oyna: Django ----------
+# Tunnel orqali sayt butun internetga ochiq: DEBUG doim o'chiq (aks holda xato sahifalarida URL ro'yxati, sozlamalar
+# va kod ko'rinadi). Jarayon muhitidagi qiymat .env dagidan ustun (load_dotenv uni almashtirmaydi).
+#   SERVE_MEDIA=True        - bitta kompyuterda nginx/Caddy yo'q: /media/ ni Django beradi (serverda - Caddy, deploy/)
+#   CLIENT_IP_HEADER        - Cloudflare mijozning haqiqiy IP sini shu sarlavhada beradi (login bloklash IP bo'yicha)
+#   DJANGO_ALLOWED_HOSTS    - faqat lokal + tunnel domeni (WEBAPP_URL dan avtomatik qo'shiladi), "*" emas
+$ProdEnv = "set DJANGO_DEBUG=False&& set DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost&& set SERVE_MEDIA=True&& set CLIENT_IP_HEADER=HTTP_CF_CONNECTING_IP&&"
+
+Write-Step "Statik fayllar yig'ilmoqda (collectstatic - DEBUG=False da ularni WhiteNoise beradi)..."
+& $Python manage.py collectstatic --noinput -v 0
+if ($LASTEXITCODE -ne 0) { Stop-WithError "collectstatic xato bilan tugadi - yuqoridagi xabarni o'qing." }
+Write-Host "   Tayyor." -ForegroundColor Green
+
 Write-Step "3/3  Django server va Telegram bot ishga tushmoqda..."
-Start-Window "PizzaShop 2 - Django server" "python manage.py runserver 127.0.0.1:$Port"
+Start-Window "PizzaShop 2 - Django server" "$ProdEnv python manage.py runserver 127.0.0.1:$Port --noreload"
 
 $deadline = (Get-Date).AddSeconds(60)
 while (-not (Test-Port $Port) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 700 }

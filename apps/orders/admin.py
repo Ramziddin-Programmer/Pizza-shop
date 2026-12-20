@@ -85,7 +85,8 @@ class OrderAdmin(AuditedAdminMixin, admin.ModelAdmin):
             obj.status = Order.objects.only("status").get(pk=obj.pk).status
             super().save_model(request, obj, form, change)
             if not obj.set_status(new_status, changed_by=request.user, note="Admin panel"):
-                messages.warning(request, f"#{obj.pk}: holat o'zgarmadi — buyurtma allaqachon yakunlangan.")
+                messages.warning(request, f"#{obj.pk}: holat o'zgarmadi — buyurtma yakunlangan yoki holatni orqaga "
+                                          f"qaytarib bo'lmaydi (faqat keyingi bosqichga yoki bekor qilish).")
             return
         super().save_model(request, obj, form, change)
 

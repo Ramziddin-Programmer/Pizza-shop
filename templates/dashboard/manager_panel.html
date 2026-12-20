@@ -110,10 +110,12 @@
     <section class="flex flex-col gap-3">
       <template x-for="o in d.orders" :key="o.id">
         <article class="popup flex flex-wrap items-center justify-between gap-3 p-4"
-                 :class="o.status === 'ready' && o.type === 'delivery' && !o.courier && 'ring-2 ring-amber-400/70'">
+                 :class="minutesSince(o.createdAt) >= d.overdueMinutes ? 'ring-2 ring-red-500/80 bg-red-500/10'
+                         : (o.status === 'ready' && o.type === 'delivery' && !o.courier && 'ring-2 ring-amber-400/70')">
           <div class="min-w-0">
             <p class="font-semibold"><span x-text="'#' + o.id"></span> <a class="opacity-70 hover:opacity-100" :href="'/dashboard/orders/' + o.id + '/receipt/?print=1'" target="_blank" rel="noopener" title="{% translate 'Print receipt' %}" aria-label="{% translate 'Print receipt' %}">🖨</a> · <span class="text-brand-light" x-text="o.statusLabel"></span>
-              <span class="text-xs text-brand-muted" x-text="' · ' + o.typeLabel + ' · ' + minutesSince(o.createdAt) + ' ' + gettext('min')"></span></p>
+              <span class="text-xs" :class="minutesSince(o.createdAt) >= d.overdueMinutes ? 'font-semibold text-red-300' : 'text-brand-muted'"
+                    x-text="' · ' + o.typeLabel + ' · ' + (minutesSince(o.createdAt) >= d.overdueMinutes ? '⏰ ' : '') + minutesSince(o.createdAt) + ' ' + gettext('min')"></span></p>
             <p class="truncate text-sm text-brand-muted" x-text="o.customer + (o.address ? ' · ' + o.address : '')"></p>
           </div>
           <div class="flex flex-wrap items-center gap-2" x-show="o.type === 'delivery'">

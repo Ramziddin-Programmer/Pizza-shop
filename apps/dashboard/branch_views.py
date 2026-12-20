@@ -410,7 +410,6 @@ class StaffManageView(RoleRequiredMixin, TemplateView):
             panel="staff", branch=branch, staff=staff,
             branches=list(branches.values()) if user.is_super_admin else None,
             form=kwargs.get("form") or StaffCreateForm(actor=user, initial=initial),
-            admins=User.objects.filter(role=User.Role.SUPER_ADMIN).order_by("username") if user.is_super_admin else None,
             all_branches=list(branches.values()),
         )
         return ctx

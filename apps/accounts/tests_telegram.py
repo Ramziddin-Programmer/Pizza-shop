@@ -154,7 +154,11 @@ class StatusNotificationTests(TestCase):
         self.assertEqual(edit["message_id"], 10)
         callbacks = [b["callback_data"] for row in edit["reply_markup"]["inline_keyboard"] for b in row]
         self.assertNotIn(f"order:{self.order.pk}:cooking", callbacks)
-        self.assertIn(f"order:{self.order.pk}:on_the_way", callbacks)
+        # State machine: faqat keyingi qadam (Tayyor) va Bekor qilish
+        self.assertIn(f"order:{self.order.pk}:ready", callbacks)
+        self.assertIn(f"order:{self.order.pk}:cancelled", callbacks)
+        self.assertNotIn(f"order:{self.order.pk}:accepted", callbacks)
+        self.assertNotIn(f"order:{self.order.pk}:on_the_way", callbacks)
 
     def test_bot_service_changes_status(self):
         from types import SimpleNamespace

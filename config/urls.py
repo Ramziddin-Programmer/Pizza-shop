@@ -14,7 +14,7 @@ from django.utils.translation import gettext_lazy as _  # noqa: E402
 
 
 class PizzaAdminLoginForm(AdminAuthenticationForm):
-    """/admin/login/: User.username ning verbose_name i "Username" (inglizcha) — kirish oynasida "Login" ko'rinsin."""
+    """Admin kirish oynasi: User.username ning verbose_name i "Username" (inglizcha) — kirish oynasida "Login" ko'rinsin."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -39,7 +39,7 @@ urlpatterns = [
     path("sw.js", service_worker_view, name="service_worker"),
     path("manifest.webmanifest", manifest_view, name="manifest"),
     path("offline/", offline_view, name="offline"),
-    path("admin/", admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),  # standart /admin/ emas — .env DJANGO_ADMIN_URL
     path("i18n/", include("django.conf.urls.i18n")),  # set_language (POST)
 ]
 
@@ -56,8 +56,10 @@ urlpatterns += i18n_patterns(
     prefix_default_language=False,
 )
 
-if settings.DEBUG:
+if settings.SERVE_MEDIA:
     from apps.core.dev_media import serve_media
 
-    # Range qo'llab-quvvatlaydi → dev serverda ham video seeking ishlaydi
+    # Faqat DEBUG yoki SERVE_MEDIA=True (bitta kompyuter + tunnel). Productionda media'ni Caddy / nginx beradi.
+    # Range qo'llab-quvvatlaydi → video seeking ishlaydi
     urlpatterns += [re_path(r"^media/(?P<path>.+)$", serve_media)]
+# Xato sahifalari (DEBUG=False da): templates/404.html va templates/500.html — Django standart handler'lari o'zi topadi

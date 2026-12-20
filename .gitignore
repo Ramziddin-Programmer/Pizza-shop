@@ -2,6 +2,9 @@
 __pycache__/
 *.pyc
 .env
+# .env ning barcha nusxalari (.env.bak, .env.security.bak ...) — sirlar bor; namuna faylidan tashqari
+.env.*
+!.env.example
 db.sqlite3
 media/
 staticfiles/

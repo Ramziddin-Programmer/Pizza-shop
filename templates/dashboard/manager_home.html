@@ -48,6 +48,7 @@
     <article class="mgr-kpi">
       <div class="mgr-kpi-top"><span>{% translate "Active orders" %}</span><span class="mgr-kpi-icon">{% pz_icon "clock" %}</span></div>
       <p class="mgr-kpi-value">{{ d.kpi.active }}</p>
+      {% if d.kpi.overdue %}<p class="mgr-kpi-note"><a href="{% url 'dashboard:orders' %}" class="font-semibold text-red-400 hover:underline">⏰ {% blocktranslate with n=d.kpi.overdue %}{{ n }} overdue — check and close{% endblocktranslate %}</a></p>{% endif %}
       <p class="mgr-kpi-note">{% if d.kpi.awaiting %}<a href="{% url 'dashboard:live_map' %}" class="text-amber-300 hover:underline">{% blocktranslate with n=d.kpi.awaiting %}{{ n }} awaiting payment{% endblocktranslate %}</a>{% else %}{% translate "accepted, cooking, ready, on the way" %}{% endif %}</p>
     </article>
   </section>

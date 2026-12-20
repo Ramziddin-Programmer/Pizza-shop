@@ -123,7 +123,7 @@ Asosiy g'oya: **hamma yozuvlar `services.py` orqali o'tadi.** Saytdagi view, bot
 
 | Rol | Kirgandan keyin | Ruxsatlar | Ruxsat yo'q |
 |---|---|---|---|
-| Super Admin | `/admin/` va `/dashboard/reports/` | Hammasi: taom, narx, rasm, promokod, xodimlar, hisobotlar, Audit Log'ni ko'rish | Audit Log'ni o'zgartirish yoki o'chirish (hech kimga ruxsat yo'q) |
+| Super Admin | Django admin (`DJANGO_ADMIN_URL`) va `/dashboard/reports/` | Hammasi: taom, narx, rasm, promokod, xodimlar, hisobotlar, Audit Log'ni ko'rish | Audit Log'ni o'zgartirish yoki o'chirish (hech kimga ruxsat yo'q) |
 | Menejer | `/dashboard/orders/` | Buyurtmani qabul qilish, holatini o'zgartirish, bekor qilish (sababi bilan), kuryer biriktirish, stop-list | Narx, taom yaratish, xodimlar, hisobotlar |
 | Kuryer | `/courier/` | O'z buyurtmalari va mijoz manzili/telefoni, "Yo'lda" va "Yetkazildi" | Boshqa buyurtmalar, menyu, admin |
 | Mijoz | `/` (yoki kelgan sahifasiga) | Kabinet, buyurtmalar tarixi, manzillar, bonus balansi, jonli kuzatuv | Xodimlar sahifalari |

@@ -176,7 +176,9 @@ def admin_keyboard(order) -> list:
         buttons = [
             {"text": label, "callback_data": f"order:{order.pk}:{status}"}
             for status, label in ADMIN_ACTIONS
-            if status != order.status and not (status == "delivered" and courier_closes(order))
+            # State machine: faqat keyingi mantiqiy holat va "Bekor qilish" (orqaga qaytarish tugmasi yo'q)
+            if (status == "cancelled" or status == order.next_status)
+            and not (status == "delivered" and courier_closes(order))
         ]
         rows += [buttons[i:i + 2] for i in range(0, len(buttons), 2)]
     return rows

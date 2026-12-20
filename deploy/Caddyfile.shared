@@ -1,0 +1,27 @@
+# Ichki proxy (deploy/docker-compose.shared.yml). HTTPS ni serverdagi umumiy Caddy tugatadi va shu yerga uzatadi.
+{
+	admin off
+	auto_https off
+	servers {
+		# Umumiy Caddy (Docker tarmog'i) — ishonchli: u qo'ygan X-Forwarded-For / -Proto saqlanadi.
+		# Mijozning o'zi yuborgan soxta X-Forwarded-For ni umumiy Caddy allaqachon tashlab yuboradi.
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	encode zstd gzip
+
+	# Admin yuklagan rasmlar / video — to'g'ridan-to'g'ri diskdan (Django emas)
+	handle_path /media/* {
+		root * /srv/media
+		header Cache-Control "public, max-age=604800"
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+
+	handle {
+		# "web" emas: umumiy tarmoqda boshqa loyihaning "web" konteyneri ham bor
+		reverse_proxy pizzashop-web:8000
+	}
+}

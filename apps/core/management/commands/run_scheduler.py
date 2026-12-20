@@ -9,6 +9,7 @@ Vazifalar:
   - har 30 soniyada: kuryer vaqtida "Qabul qilaman" bosmagan buyurtmalar keyingi kuryerga o'tadi;
   - har daqiqada: lokatsiyasi uzoq yangilanmagan kuryerlar Offline, jonli lokatsiyasi tugayotganlarga eslatma;
   - har 5 daqiqada: uzoq vaqt to'lanmagan onlayn buyurtmalarni bekor qilish (bonus va promokod qaytadi);
+  - har 10 daqiqada: uzoq vaqt yopilmagan (osilib qolgan) buyurtmalar haqida menejerlarga Telegram ogohlantirish;
   - har kuni: eskirgan sessiyalar va eski push obunalarini tozalash;
   - har daqiqada: bot va kuryer boti tirikmi (heartbeat) — jim qolsa Telegram ogohlantirish (apps/core/monitoring.py);
   - har kuni: shaxsiy ma'lumotlarni saqlash muddati (apps/core/retention.py — eski manzillar, GPS, kirish jurnallari).
@@ -32,6 +33,10 @@ HEARTBEAT = Path(tempfile.gettempdir()) / "scheduler-heartbeat"
 
 def cancel_unpaid():
     call_command("cancel_unpaid_orders", minutes=30, verbosity=0)
+
+
+def alert_stale():
+    call_command("alert_stale_orders", verbosity=0)
 
 
 def assign_waiting_orders():
@@ -91,6 +96,7 @@ def watchdog():
 JOBS = [
     ("watchdog", 60, watchdog),
     ("cancel_unpaid_orders", 5 * 60, cancel_unpaid),
+    ("alert_stale_orders", 10 * 60, alert_stale),
     ("courier_accept_timeouts", 30, courier_accept_timeouts),
     ("assign_waiting", 60, assign_waiting_orders),
     ("courier_presence", 60, courier_presence),

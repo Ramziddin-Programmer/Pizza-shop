@@ -102,9 +102,6 @@
       {% empty %}
         <p class="text-sm text-brand-muted">{% translate "No staff yet." %}</p>
       {% endfor %}
-      {% if admins %}
-        <p class="mt-4 text-xs text-brand-muted">👑 {% translate "Super Admins" %}: {% for a in admins %}{{ a.username }}{% if not forloop.last %}, {% endif %}{% endfor %} · <span class="text-white/40">{% translate "created with: python manage.py create_superadmin" %}</span></p>
-      {% endif %}
     </div>
   </div>
 </section>

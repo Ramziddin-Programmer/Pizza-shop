@@ -65,6 +65,8 @@ def change_order_status(order_id: int, new_status: str, tg_user) -> tuple[bool, 
         return False, f"Buyurtma allaqachon yakunlangan: {order.get_status_display()}"
     if order.status == new_status:
         return False, f"Holat allaqachon: {order.get_status_display()}"
+    if not order.can_move_to(new_status):
+        return False, f"Holatni orqaga qaytarib bo'lmaydi (hozir: {order.get_status_display()})"
     from apps.notifications.telegram import courier_closes
 
     if new_status == Order.Status.DELIVERED and courier_closes(order):

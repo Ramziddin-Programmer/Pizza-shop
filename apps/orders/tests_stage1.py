@@ -309,7 +309,18 @@ class SuperAdminPagesTests(Stage1Base):
         self.client.force_login(self.admin)
         with mock.patch.object(telegram, "is_configured", return_value=True), \
                 mock.patch.object(telegram, "run_in_background") as bg:
-            self.client.post(reverse("dashboard:admin_customers"), {"message": "Rahmat, {name}!"})
+            # 1-qadam: faqat namuna va soni — hech narsa yuborilmaydi
+            res = self.client.post(reverse("dashboard:admin_customers"), {"message": "Rahmat, {name}!"})
+            self.assertFalse(PromoBroadcast.objects.exists())
+            self.assertEqual(res.context["recipients_count"], 1)
+            self.assertIn(f"Rahmat, {self.customer.display_name}!", res.context["preview_text"])
+            # Tasdiqda soni mos kelmasa — yana namuna, yuborilmaydi
+            self.client.post(reverse("dashboard:admin_customers"),
+                             {"message": "Rahmat, {name}!", "action": "send", "confirmed": "yes", "expected": "5"})
+            self.assertFalse(PromoBroadcast.objects.exists())
+            # 2-qadam: tasdiqlandi
+            self.client.post(reverse("dashboard:admin_customers"),
+                             {"message": "Rahmat, {name}!", "action": "send", "confirmed": "yes", "expected": "1"})
         b = PromoBroadcast.objects.get()
         self.assertEqual((b.audience, b.recipients), ("top100", 1))
         bg.assert_called_once()

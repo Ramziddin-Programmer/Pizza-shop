@@ -54,7 +54,7 @@
   {% endif %}
 
   {# Sahifa pastga skroll bo'lganda — yumaloq "Yuqoriga" tugmasi #}
-  <button type="button" x-data="{ show: false }" @scroll.window.throttle.150ms="show = window.scrollY > 600" x-cloak x-show="show"
+  <button type="button" x-data="{ show: false }" @scroll.window.throttle.150ms="show = window.scrollY > 600" x-cloak x-show="show && !$store.cart.open"
           x-transition.opacity.scale.80 @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
           class="scroll-top" aria-label="{% translate 'Scroll to top' %}">
     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>

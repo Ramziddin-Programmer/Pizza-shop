@@ -96,6 +96,10 @@ def branch_dashboard(request, branch: Branch | None) -> dict:
             "orders": count,
             "avg": (revenue / count) if count else Decimal(0),
             "active": valid.filter(status__in=ACTIVE_STATUSES).count(),
+            # Belgilangan vaqtdan oshib ham yopilmagan (osilib qolgan) buyurtmalar — alohida qizil ko'rsatiladi
+            "overdue": valid.filter(
+                status__in=ACTIVE_STATUSES, created_at__lt=timezone.now() - timedelta(minutes=Order.OVERDUE_MINUTES)
+            ).count(),
             "awaiting": orders.filter(status=Order.Status.PENDING_PAYMENT).count(),
             "change": round((revenue - yesterday) / yesterday * 100) if yesterday else None,
             "yesterday": yesterday,

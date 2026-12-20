@@ -129,7 +129,7 @@ python tools/i18n.py status    # nima tarjima qilinmagan
 
 Ruxsatlar serverda tekshiriladi (`apps/accounts/permissions.py`: `RoleRequiredMixin`, `role_required`): kirmagan odam bosh sahifadagi Log in oynasiga qaytariladi, boshqa rol — 403. Har bir rol faqat o'z bosh sahifasiga kiradi (kuryer `/dashboard/admin/analytics/` ga kira olmaydi). Django admin'ga faqat Super Admin kiradi.
 
-**Audit Log.** `/admin/audit/auditlog/` — xodimlarning kirishi, muvaffaqiyatsiz urinishlar, admin'dagi har bir o'zgarish (oldingi → yangi qiymat), buyurtma holati va bekor qilinishi. Yozuvlarni hech kim o'zgartira yoki o'chira olmaydi.
+**Audit Log.** `<admin>/audit/auditlog/` — xodimlarning kirishi, muvaffaqiyatsiz urinishlar, admin'dagi har bir o'zgarish (oldingi → yangi qiymat), buyurtma holati va bekor qilinishi. Yozuvlarni hech kim o'zgartira yoki o'chira olmaydi.
 
 **Parolni tiklash.** DEBUG da xat konsolga chiqadi; productionda `.env` dagi `EMAIL_*` sozlamalari kerak.
 
@@ -209,7 +209,7 @@ Lokal: `python manage.py runserver` endi daphne orqali (WebSocket bilan) ishlayd
 
 - **Yagona qobiq** — `templates/dashboard/panel_base.html`: chap menyu (har sahifada doim turadi; telefonda ☰), tepa panel (sahifa nomi, Light/Dark, Chiqish), xabarlar. Barcha ichki bo'limlar `{% extends "dashboard/panel_base.html" %}` + `{% block panel %}`.
 - **Yagona menyu** — `apps/dashboard/menu.py`: bandlar va qaysi rol ko'rishi. Shu manbadan ham qobiq menyusi, ham Django admin (Super Admin) yon menyusi quriladi. Yangi bo'lim — bitta qator.
-- **Rollar:** Super Admin — bosh sahifasi `/admin/` (Django admin — ma'lumotlar bilan ishlash), ish panellari qobiqda; Menejer — `/dashboard/manager/` (filial statistikasi), faqat o'z filiali; oshpaz — oshxona ekrani (to'liq ekranli KDS, qobiqsiz); ofitsiant / boshqa — o'z bosh sahifasi.
+- **Rollar:** Super Admin — bosh sahifasi Django admin (manzili `.env` → `DJANGO_ADMIN_URL`, standart `/admin/` emas; `/dashboard/admin/` unga yo'naltiradi — ma'lumotlar bilan ishlash), ish panellari qobiqda; Menejer — `/dashboard/manager/` (filial statistikasi), faqat o'z filiali; oshpaz — oshxona ekrani (to'liq ekranli KDS, qobiqsiz); ofitsiant / boshqa — o'z bosh sahifasi.
 - **Stop-list** — `/dashboard/manager/menu/`: menejer taomni o'z filialida to'xtatadi — sababi va muddati bilan (kun oxirigacha / 2 soat / qo'lda qaytarilguncha). Muddati o'tgani avtomatik hisobdan chiqadi. Masalliq tugagani uchun avtomatik to'xtaganlari ombor kirimi bilan qaytadi. Mijoz savatchada va menyuda (manzili / filiali ma'lum bo'lsa) "bu filialda vaqtincha yo'q" ogohlantirishini oldindan ko'radi; yakuniy tekshiruv — serverda.
 
 ## Testlar va CI

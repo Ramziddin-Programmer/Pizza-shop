@@ -1,6 +1,7 @@
 {% load i18n %}{# Savatcha — o'ng tomondan chiqadigan panel: buyurtma turi, manzil (xarita), promokod, keshbek, to'lov #}
 <div x-data x-cloak x-show="$store.cart.open" class="fixed inset-0 z-[80]"
-     x-init="$watch('$store.cart.open', o => o && $store.checkout.refresh())"
+     x-init="document.documentElement.classList.toggle('cart-open', $store.cart.open);
+             $watch('$store.cart.open', o => { document.documentElement.classList.toggle('cart-open', o); o && $store.checkout.refresh() })"
      @keydown.escape.window="!$store.checkout.mapOpen && ($store.cart.open = false)"
      role="dialog" aria-modal="true" aria-label="{% translate 'Cart' %}">
   <div x-show="$store.cart.open" x-transition.opacity class="absolute inset-0 bg-black/70" @click="$store.cart.open = false"></div>
@@ -203,8 +204,9 @@
 
         {# ---------- 3. Taomlar ---------- #}
         <p x-show="$store.checkout.stoppedItems.length" x-cloak class="mb-2 rounded-2xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-          {% translate "Some dishes are temporarily unavailable at branch “%s”. Remove them or choose another branch." as stop_msg %}
-          🚫 <span x-text="interpolate('{{ stop_msg|escapejs }}', [$store.checkout.currentBranch ? $store.checkout.currentBranch.name : ''])"></span>
+          {# {% translate %} matnida "%" bo'lmasin — Django uni "%%" qilib qidiradi va tarjima topilmaydi #}
+          {% translate "Some dishes are temporarily unavailable at branch “{branch}”. Remove them or choose another branch." as stop_msg %}
+          🚫 <span x-text="('{{ stop_msg|escapejs }}').replace('{branch}', $store.checkout.currentBranch ? $store.checkout.currentBranch.name : '')"></span>
         </p>
         <ul class="divide-y divide-white/5">
           <template x-for="item in $store.cart.items" :key="item.key">

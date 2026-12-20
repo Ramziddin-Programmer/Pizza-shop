@@ -65,6 +65,14 @@ def errors_response(errors, status=400):
 
 def lockout_response(request, original_response=None, credentials=None):
     """django-axes: 5 ta xato urinishdan keyin 15 daqiqa blok."""
+    from django.conf import settings
+    from django.http import HttpResponse
+
+    if request.path.startswith("/" + settings.ADMIN_URL):  # Django admin — HTML forma, JSON emas
+        return HttpResponse(
+            _("Too many failed attempts. Please try again in 15 minutes or reset your password."),
+            status=429, content_type="text/plain; charset=utf-8",
+        )
     return errors_response(
         {"form": _("Too many failed attempts. Please try again in 15 minutes or reset your password.")},
         status=429,

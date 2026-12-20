@@ -24,7 +24,7 @@ class UserLanguageMiddleware:
             and lang in self.LANGS
             and user.language != lang
             and response.get("Content-Type", "").startswith("text/html")
-            and not request.path.startswith("/admin/")
+            and not request.path.startswith("/" + settings.ADMIN_URL)
         ):
             # request.user — SimpleLazyObject, shuning uchun model to'g'ridan-to'g'ri olinadi
             get_user_model().objects.filter(pk=user.pk).update(language=lang)

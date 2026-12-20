@@ -539,7 +539,7 @@ document.addEventListener("alpine:init", () => {
       label: t("Super Admin"),
       badge: "bg-brand-grad text-white",
       panel: t("Admin panel"),
-      path: "/admin/",
+      path: "/dashboard/admin/",  // → admin bosh sahifasi (manzili maxfiy, server yo'naltiradi)
       cta: t("Open admin panel"),
       about: t("Full access: dishes, prices, photos, promo codes, staff and financial reports."),
     },

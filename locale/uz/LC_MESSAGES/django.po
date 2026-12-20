@@ -556,7 +556,7 @@ msgstr "Hozircha yo'q"
 msgid "Objects"
 msgstr "Yozuvlar"
 
-#: apps/core/admin_i18n.py
+#: apps/core/admin_i18n.py templates/404.html
 msgid "Page not found"
 msgstr "Sahifa topilmadi"
 
@@ -815,6 +815,10 @@ msgstr "Bepul yetkazish chegarasi saqlandi."
 msgid "Invalid price for %(name)s."
 msgstr "%(name)s uchun narx noto'g'ri."
 
+#: apps/dashboard/admin_views.py templates/dashboard/admin_customers.html
+msgid "No customers connected to Telegram — nobody to send to."
+msgstr "Telegram'ga ulangan mijoz yo'q — yuboradigan odam yo'q."
+
 #: apps/dashboard/admin_views.py
 msgid "Review approved."
 msgstr "Sharh tasdiqlandi."
@@ -843,6 +847,10 @@ msgstr "Telegram bot sozlanmagan (TELEGRAM_BOT_TOKEN)."
 #: apps/dashboard/admin_views.py
 msgid "The message is too long (max 3500 characters)."
 msgstr "Xabar juda uzun (ko'pi bilan 3500 belgi)."
+
+#: apps/dashboard/admin_views.py
+msgid "The number of recipients has changed — check the preview again."
+msgstr "Qabul qiluvchilar soni o'zgardi — namunani qayta tekshiring."
 
 #: apps/dashboard/admin_views.py
 msgid "The zone must be inside Uzbekistan."
@@ -1349,6 +1357,16 @@ msgstr ""
 "Yetkazib berildi”)."
 
 #: apps/dashboard/views.py
+msgid "Order #%(id)s: specify the reason for cancellation."
+msgstr "#%(id)s buyurtma: bekor qilish sababini yozing."
+
+#: apps/dashboard/views.py
+msgid "Order #%(id)s: the status can only move forward to the next step."
+msgstr ""
+"#%(id)s buyurtma: holatni faqat keyingi bosqichga o'tkazish mumkin, orqaga "
+"qaytarib bo'lmaydi."
+
+#: apps/dashboard/views.py
 msgid "Unknown status."
 msgstr "Noma’lum holat."
 
@@ -1662,7 +1680,8 @@ msgstr "#%(id)s oldindan buyurtma %(time)s ga qabul qilindi."
 msgid "Staff accounts cannot place orders. Log in with a customer account."
 msgstr "Xodim hisobidan buyurtma berib bo'lmaydi. Mijoz hisobi bilan kiring."
 
-#: templates/403.html templates/core/legal.html templates/orders/track.html
+#: templates/403.html templates/404.html templates/core/legal.html
+#: templates/orders/track.html
 msgid "Back to the site"
 msgstr "Saytga qaytish"
 
@@ -1677,6 +1696,12 @@ msgid ""
 msgstr ""
 "Bu sahifa sizning rolingiz uchun ochiq emas. Xato deb o'ylasangiz, "
 "administratorga murojaat qiling."
+
+#: templates/404.html
+msgid "The page may have been moved or deleted, or the link has a typo."
+msgstr ""
+"Sahifa ko'chirilgan yoki o'chirilgan bo'lishi mumkin, yoki havolada xato "
+"bor."
 
 #: templates/accounts/emails/password_reset_email.txt
 msgid "Hi, %(name)s!"
@@ -1807,8 +1832,9 @@ msgstr "Tug'ilgan sana"
 msgid "Birthday discount"
 msgstr "Tug'ilgan kun chegirmasi"
 
-#: templates/accounts/profile.html templates/dashboard/admin_zones.html
-#: templates/dashboard/branch_detail.html templates/dashboard/branches.html
+#: templates/accounts/profile.html templates/dashboard/admin_customers.html
+#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html
+#: templates/dashboard/branches.html
 msgid "Cancel"
 msgstr "Bekor qilish"
 
@@ -2578,16 +2604,20 @@ msgid "Welcome, %(role)s!"
 msgstr "Xush kelibsiz, %(role)s!"
 
 #: templates/dashboard/admin_customers.html
+msgid "A sent message cannot be recalled."
+msgstr "Yuborilgan xabarni qaytarib olib bo'lmaydi."
+
+#: templates/dashboard/admin_customers.html
 msgid "By the number of delivered orders, then by amount spent."
 msgstr "Yetkazilgan buyurtmalar soni, so'ng sarflangan summa bo'yicha."
 
 #: templates/dashboard/admin_customers.html
 msgid ""
-"Dear {name}, thank you for being with us! Today −20% for you with code TOP20"
-" 🍕"
+"Dear {name}, thank you for being with us! Today you get 20 percent off with "
+"code TOP20 🍕"
 msgstr ""
 "Hurmatli {name}, biz bilan bo'lganingiz uchun rahmat! Bugun TOP20 kodi bilan"
-" −20% 🍕"
+" sizga −20% chegirma 🍕"
 
 #: templates/dashboard/admin_customers.html
 msgid "Last order"
@@ -2602,16 +2632,36 @@ msgid "No delivered orders yet."
 msgstr "Hali yetkazilgan buyurtma yo'q."
 
 #: templates/dashboard/admin_customers.html
-msgid "Send to all"
-msgstr "Hammaga yuborish"
+msgid "Preview before sending"
+msgstr "Yuborishdan oldin ko'rib chiqish"
+
+#: templates/dashboard/admin_customers.html
+msgid "Preview — this is how %(name)s will see it:"
+msgstr "Namuna — %(name)s xabarni shunday ko'radi:"
+
+#: templates/dashboard/admin_customers.html
+msgid "Send the message to %(n)s customers?"
+msgstr "Xabar %(n)s ta mijozga yuborilsinmi?"
 
 #: templates/dashboard/admin_customers.html
 msgid "Spent"
 msgstr "Sarflagan"
 
 #: templates/dashboard/admin_customers.html
+msgid "The message will be sent to %(n)s customers. Do you agree?"
+msgstr "Xabar %(n)s ta mijozga yuboriladi. Rozimisiz?"
+
+#: templates/dashboard/admin_customers.html
+msgid "Yes, send to %(n)s customers"
+msgstr "Ha, %(n)s ta mijozga yuborish"
+
+#: templates/dashboard/admin_customers.html
 msgid "{name} is replaced with the customer's name."
 msgstr "{name} o'rniga mijoz ismi qo'yiladi."
+
+#: templates/dashboard/admin_panel.html
+msgid "%(n)s overdue"
+msgstr "%(n)s ta kechikkan"
 
 #: templates/dashboard/admin_panel.html
 msgid "%(n)s reviews to approve"
@@ -3456,6 +3506,10 @@ msgid "%(n)s awaiting payment"
 msgstr "%(n)s ta to'lov kutilmoqda"
 
 #: templates/dashboard/manager_home.html
+msgid "%(n)s overdue — check and close"
+msgstr "%(n)s ta kechikkan — tekshirib, yoping"
+
+#: templates/dashboard/manager_home.html
 msgid "Payment"
 msgstr "To'lov"
 
@@ -3551,8 +3605,20 @@ msgid "Assign"
 msgstr "Biriktirish"
 
 #: templates/dashboard/orders.html
-msgid "Cancel this order?"
-msgstr "Buyurtma bekor qilinsinmi?"
+msgid "Back"
+msgstr "Orqaga"
+
+#: templates/dashboard/orders.html
+msgid "Cancel order"
+msgstr "Bekor qilish"
+
+#: templates/dashboard/orders.html
+msgid "Cancel order #%(id)s? The customer will be notified."
+msgstr "#%(id)s buyurtmani bekor qilasizmi? Mijozga xabar boradi."
+
+#: templates/dashboard/orders.html
+msgid "Cancellation reason"
+msgstr "Bekor qilish sababi"
 
 #: templates/dashboard/orders.html
 msgid "No active orders yet."
@@ -3563,12 +3629,24 @@ msgid "No courier"
 msgstr "Kuryersiz"
 
 #: templates/dashboard/orders.html
+msgid "Overdue: %(t)s"
+msgstr "Kechikdi: %(t)s"
+
+#: templates/dashboard/orders.html
+msgid "Reason (required): e.g. customer did not answer the phone"
+msgstr "Sabab (majburiy): masalan, mijoz telefonni ko'tarmadi"
+
+#: templates/dashboard/orders.html
 msgid "Recently closed"
 msgstr "Yaqinda yakunlanganlar"
 
 #: templates/dashboard/orders.html
 msgid "Waiting for card / Click payment."
 msgstr "Karta / Click to'lovi kutilmoqda."
+
+#: templates/dashboard/orders.html templates/partials/_order_tracker.html
+msgid "Yes, cancel"
+msgstr "Ha, bekor qilish"
 
 #: templates/dashboard/promotions.html
 msgid ""
@@ -3779,10 +3857,6 @@ msgid "Staff login page"
 msgstr "Xodimlar kirish sahifasi"
 
 #: templates/dashboard/staff.html
-msgid "Super Admins"
-msgstr "Super Adminlar"
-
-#: templates/dashboard/staff.html
 msgid ""
 "The system generates a one-time temporary password. The employee sets a "
 "personal password on first login."
@@ -3801,10 +3875,6 @@ msgstr ""
 #: templates/dashboard/staff.html
 msgid "Unblock"
 msgstr "Blokdan chiqarish"
-
-#: templates/dashboard/staff.html
-msgid "created with: python manage.py create_superadmin"
-msgstr "yaratish: python manage.py create_superadmin"
 
 #: templates/dashboard/staff.html
 msgid "last login"
@@ -3970,10 +4040,6 @@ msgstr "To'lov kutilmoqda"
 #: templates/partials/_order_tracker.html
 msgid "Why do you want to cancel?"
 msgstr "Nega bekor qilmoqchisiz?"
-
-#: templates/partials/_order_tracker.html
-msgid "Yes, cancel"
-msgstr "Ha, bekor qilish"
 
 #: templates/partials/_resend.html
 msgid "Resend the code"
@@ -4243,11 +4309,11 @@ msgstr "Ko'cha yoki mo'ljalni qidiring"
 
 #: templates/partials/cart_drawer.html
 msgid ""
-"Some dishes are temporarily unavailable at branch “%s”. Remove them or "
-"choose another branch."
+"Some dishes are temporarily unavailable at branch “{branch}”. Remove them or"
+" choose another branch."
 msgstr ""
-"Ba'zi taomlar “%s” filialida vaqtincha yo'q. Ularni olib tashlang yoki "
-"boshqa filialni tanlang."
+"Ba'zi taomlar “{branch}” filialida vaqtincha yo'q. Ularni olib tashlang yoki"
+" boshqa filialni tanlang."
 
 #: templates/partials/cart_drawer.html
 msgid "Table number"

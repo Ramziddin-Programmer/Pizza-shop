@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{# DEBUG=False da har qanday topilmagan sahifa. Ichki ma'lumot (URL ro'yxati, so'ralgan yo'l) ko'rsatilmaydi. #}
+{% block title %}{% translate "Page not found" %} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-[480px] py-16 text-center md:py-24">
+  <p class="text-[72px] font-extrabold leading-none text-brand-light">404</p>
+  <h1 class="mt-4 text-[28px] font-extrabold">{% translate "Page not found" %}</h1>
+  <p class="mt-3 text-sm text-brand-muted">{% translate "The page may have been moved or deleted, or the link has a typo." %}</p>
+  <a href="{% url 'core:home' %}" class="btn-grad mt-8 h-12">{% translate "Back to the site" %}</a>
+</section>
+{% endblock %}

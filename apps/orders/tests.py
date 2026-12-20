@@ -354,9 +354,15 @@ class StaffPanelTests(CheckoutBase):
     def test_manager_cancels_order(self):
         order = place_order(self.data(), self.customer, now=WED_13)
         self.client.force_login(self.manager)
+        # Sababsiz bekor qilinmaydi
         self.client.post(reverse("dashboard:orders"), {"order": order.pk, "action": "status", "status": "cancelled"})
         order.refresh_from_db()
+        self.assertEqual(order.status, "accepted")
+        self.client.post(reverse("dashboard:orders"), {"order": order.pk, "action": "status", "status": "cancelled",
+                                                       "reason": "Mijoz javob bermadi"})
+        order.refresh_from_db()
         self.assertEqual(order.status, "cancelled")
+        self.assertIn("Mijoz javob bermadi", order.status_history.order_by("-pk").first().note)
         res = self.client.get(reverse("dashboard:orders"))
         self.assertContains(res, "Recently closed" if translation.get_language() == "en" else f"#{order.pk}")
 

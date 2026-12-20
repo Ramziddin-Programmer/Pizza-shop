@@ -125,6 +125,8 @@ def analytics_data(now=None) -> dict:
             "ordersToday": orders_today,
             "avgCheck": float(revenue_today / orders_today) if orders_today else 0,
             "activeNow": valid.exclude(status=Order.Status.DELIVERED).count(),
+            "overdueNow": valid.exclude(status=Order.Status.DELIVERED).filter(
+                created_at__lt=timezone.now() - timedelta(minutes=Order.OVERDUE_MINUTES)).count(),
             "customers": User.objects.filter(role=User.Role.CUSTOMER).count(),
         },
         "days": {
@@ -282,22 +284,51 @@ class CustomersView(SuperAdminView):
         )
         return ctx
 
-    def post(self, request, *args, **kwargs):
-        text = (request.POST.get("message") or "").strip()
+    def _validate(self, text: str) -> str | None:
         if not text:
-            messages.error(request, _("Write the message text."))
-        elif len(text) > 3500:
-            messages.error(request, _("The message is too long (max 3500 characters)."))
-        elif not telegram.is_configured():
-            messages.error(request, _("Telegram bot is not configured (TELEGRAM_BOT_TOKEN)."))
-        else:
-            b = PromoBroadcast.objects.create(
-                audience=PromoBroadcast.Audience.TOP, message=text, created_by=request.user,
-                recipients=telegram.broadcast_recipients(PromoBroadcast.Audience.TOP).count(),
-            )
-            log_action(AuditLog.Action.CREATE, b, note=f"Top-100: {b.recipients} ta qabul qiluvchi")
-            telegram.run_in_background(telegram.run_broadcast, b.pk)
-            messages.success(request, _("Sending to %(n)s customers has started. Refresh the page to see the result.") % {"n": b.recipients})
+            return _("Write the message text.")
+        if len(text) > 3500:
+            return _("The message is too long (max 3500 characters).")
+        if not telegram.is_configured():
+            return _("Telegram bot is not configured (TELEGRAM_BOT_TOKEN).")
+        return None
+
+    def _preview(self, request, text: str):
+        """1-qadam: kimga va qanday ko'rinishda boradi — namuna va "N ta mijozga yuboriladi, rozimisiz?"."""
+        recipients = list(telegram.broadcast_recipients(PromoBroadcast.Audience.TOP))
+        sample = recipients[0] if recipients else None
+        return self.render_to_response(self.get_context_data(
+            draft=text, recipients_count=len(recipients),
+            # Telegram'da HTML sifatida ko'rinadi (personalize matnni escape qiladi) — shablonda |safe bilan
+            preview_text=telegram.personalize(text, sample) if sample else None,
+            preview_name=sample.display_name if sample else "",
+        ))
+
+    def post(self, request, *args, **kwargs):
+        """
+        Ikki qadam: "Ko'rib chiqish" (namuna + soni) → "Ha, N ta mijozga yuborish". Tasdiqsiz yuborilmaydi;
+        tasdiqlash paytida qabul qiluvchilar soni o'zgargan bo'lsa — namuna qayta ko'rsatiladi.
+        """
+        text = (request.POST.get("message") or "").strip()
+        error = self._validate(text)
+        if error:
+            messages.error(request, error)
+            return self.render_to_response(self.get_context_data(draft=text))
+        if request.POST.get("action") != "send" or request.POST.get("confirmed") != "yes":
+            return self._preview(request, text)
+        recipients = telegram.broadcast_recipients(PromoBroadcast.Audience.TOP).count()
+        if str(recipients) != request.POST.get("expected"):
+            messages.warning(request, _("The number of recipients has changed — check the preview again."))
+            return self._preview(request, text)
+        if not recipients:
+            messages.error(request, _("No customers connected to Telegram — nobody to send to."))
+            return redirect("dashboard:admin_customers")
+        b = PromoBroadcast.objects.create(
+            audience=PromoBroadcast.Audience.TOP, message=text, created_by=request.user, recipients=recipients,
+        )
+        log_action(AuditLog.Action.CREATE, b, note=f"Top-100: {b.recipients} ta qabul qiluvchi")
+        telegram.run_in_background(telegram.run_broadcast, b.pk)
+        messages.success(request, _("Sending to %(n)s customers has started. Refresh the page to see the result.") % {"n": b.recipients})
         return redirect("dashboard:admin_customers")
 
 

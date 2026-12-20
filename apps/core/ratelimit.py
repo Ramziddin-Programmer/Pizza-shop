@@ -46,6 +46,20 @@ def trusted_client_ip(request) -> str:
     return (request.META.get("REMOTE_ADDR") or "unknown")[:45]
 
 
+def axes_username(request, credentials=None) -> str | None:
+    """
+    django-axes uchun login nomi. Sayt kirish oynasi uni "identifier" maydonida, Django admin esa "username" da
+    yuboradi. Faqat AXES_USERNAME_FORM_FIELD ga qaralsa admin urinishlarida login None bo'lib qolardi va blok
+    to'g'ri parolni to'xtatmasdi (parolni taxmin qilish davom etaverardi).
+    """
+    for source in (credentials or {}, getattr(request, "POST", {}) or {}):
+        for key in ("identifier", "username"):
+            value = source.get(key)
+            if value:
+                return str(value).strip().lower()[:254]
+    return None
+
+
 def hit(key: str, limit: int, window: int) -> bool:
     """Hisoblagichni oshiradi. True — ruxsat, False — limit tugagan."""
     if not getattr(settings, "RATELIMIT_ENABLED", True):

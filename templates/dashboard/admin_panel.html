@@ -27,7 +27,7 @@
     <div class="popup p-5">
       <p class="text-xs text-brand-muted">{% translate "Orders today" %}</p>
       <p class="mt-1 text-2xl font-extrabold">{{ k.ordersToday }}</p>
-      <p class="text-[11px] text-white/40">{% translate "Active now" %}: {{ k.activeNow }}</p>
+      <p class="text-[11px] text-white/40">{% translate "Active now" %}: {{ k.activeNow }}{% if k.overdueNow %} · <a href="{% url 'dashboard:orders' %}" class="font-semibold text-red-400 hover:underline">⏰ {% blocktranslate with n=k.overdueNow %}{{ n }} overdue{% endblocktranslate %}</a>{% endif %}</p>
     </div>
     <div class="popup p-5">
       <p class="text-xs text-brand-muted">{% translate "Average check" %}</p>

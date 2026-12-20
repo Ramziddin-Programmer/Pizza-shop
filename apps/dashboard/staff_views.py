@@ -601,6 +601,7 @@ def manager_payload(branch=None, user=None) -> dict:
     return {
         "ok": True,
         "branch": {"id": branch.pk, "name": branch.name, **branch.coords} if branch else None,
+        "overdueMinutes": Order.OVERDUE_MINUTES,  # shundan oshgan buyurtma — qizil
         "couriers": couriers,
         "orders": [
             {"id": o.pk, "status": o.status, "statusLabel": o.get_status_display(), "type": o.delivery_type,

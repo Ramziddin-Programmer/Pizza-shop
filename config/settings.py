@@ -32,6 +32,17 @@ if _webapp_host and _webapp_host not in ALLOWED_HOSTS and _webapp_host != "examp
 # Productionda (DEBUG=False) faqat aniq domenlar: "*" Host sarlavhasini soxtalashtirishga (parol tiklash havolasi) yo'l ochadi.
 if DEBUG:
     ALLOWED_HOSTS = ["*"]
+elif "*" in ALLOWED_HOSTS:
+    # .env da DJANGO_ALLOWED_HOSTS=* qolib ketgan bo'lsa ham productionda hamma domen ochilib qolmasin
+    ALLOWED_HOSTS = [h for h in ALLOWED_HOSTS if h != "*"] or ["127.0.0.1", "localhost"]
+
+# Django admin manzili: standart /admin/ emas (botlar avval shuni sinaydi). .env → DJANGO_ADMIN_URL, masalan
+# "pz-boshqaruv-7f3a9c" — tasodifiy qism qo'shing va hech qayerda (robots.txt, menyu) oshkor qilmang.
+ADMIN_URL = (os.getenv("DJANGO_ADMIN_URL", "").strip().strip("/") or "boshqaruv") + "/"
+# Media (/media/) fayllarini Django o'zi beradimi. Productionda — YO'Q: Caddy / nginx beradi (deploy/Caddyfile).
+# Faqat bitta kompyuterda Cloudflare tunnel orqali ishlatishda (tools/start_all.ps1) va DEBUG da yoqiladi.
+SERVE_MEDIA = DEBUG or env_bool("SERVE_MEDIA", False)
+
 CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h not in ("127.0.0.1", "localhost", "*")]
 if _webapp_host and _webapp_host != "example.com":
     CSRF_TRUSTED_ORIGINS.append(f"https://{_webapp_host}")
@@ -217,6 +228,8 @@ AXES_FAILURE_LIMIT = 5                      # 5 ta xato urinish
 AXES_COOLOFF_TIME = 0.25                    # → 15 daqiqa blok (soatda)
 AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
 AXES_USERNAME_FORM_FIELD = "identifier"
+# Sayt ("identifier") va Django admin ("username") kirish oynalari — ikkalasida ham login hisobga olinadi
+AXES_USERNAME_CALLABLE = "apps.core.ratelimit.axes_username"
 AXES_RESET_ON_SUCCESS = True
 AXES_LOCKOUT_CALLABLE = "apps.accounts.views.lockout_response"
 # Blok "login + haqiqiy IP" bo'yicha: begona odam xodimning loginini bilsa ham, faqat O'ZINI bloklaydi.

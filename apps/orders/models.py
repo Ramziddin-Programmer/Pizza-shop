@@ -183,6 +183,16 @@ class Order(TimeStampedModel):
     PICKUP_FLOW = [Status.ACCEPTED, Status.COOKING, Status.READY, Status.DELIVERED]
     # Yakunlangan holatlar: bulardan boshqa holatga o'tib bo'lmaydi
     CLOSED_STATUSES = (Status.DELIVERED, Status.CANCELLED)
+    # Holatlar tartibi (state machine): faqat oldinga yurish mumkin, orqaga qaytib bo'lmaydi.
+    # "Bekor qilindi" — har qanday ochiq holatdan; yopilgan buyurtma qayta ochilmaydi.
+    STATUS_RANK = {
+        Status.PENDING_PAYMENT: 0, Status.ACCEPTED: 1, Status.COOKING: 2,
+        Status.READY: 3, Status.ON_THE_WAY: 4, Status.DELIVERED: 5,
+    }
+    # Shu daqiqadan oshgan ochiq buyurtma panellarda qizil bilan ajratiladi
+    OVERDUE_MINUTES = 60
+    # Shu soatdan oshib ham yopilmagan buyurtma haqida menejerlar Telegram orqali ogohlantiriladi (run_scheduler)
+    STALE_ALERT_HOURS = 3
 
     class Source(models.TextChoices):
         WEBSITE = "website", "Sayt"
@@ -272,6 +282,8 @@ class Order(TimeStampedModel):
     payment_status = models.CharField("To'lov holati", max_length=10, choices=PaymentStatus.choices, default=PaymentStatus.UNPAID)
     # Karta / Click: mijoz "To'ladim" bosgan vaqt va to'lovni tasdiqlagan xodim
     payment_claimed_at = models.DateTimeField("Mijoz to'laganini bildirdi", null=True, blank=True)
+    # Osilib qolgan buyurtma haqida menejerlar ogohlantirilgan vaqt (har buyurtma — bir marta; alert_stale_orders)
+    stale_alerted_at = models.DateTimeField("Kechikish haqida ogohlantirildi", null=True, blank=True, editable=False)
     payment_confirmed_by = user_fk(related_name="+", verbose_name="To'lovni tasdiqladi")
     # Naqd: kuryer yig'gan pul kassaga topshirilganmi (Menejer qabul qiladi)
     cash_handed_over = models.BooleanField("Naqd pul kassaga topshirildi", default=False, db_index=True)
@@ -350,6 +362,40 @@ class Order(TimeStampedModel):
     def is_active(self) -> bool:
         return self.status not in (self.Status.DELIVERED, self.Status.CANCELLED)
 
+    def can_move_to(self, new_status: str, current: str | None = None) -> bool:
+        """
+        Holat o'tishiga ruxsat bormi (state machine). Faqat oldinga: Qabul qilindi → Tayyorlanmoqda → Tayyor →
+        (Yo'lda) → Yetkazildi; qadam tashlab o'tish mumkin (masalan, kuryer "Oldim" — Tayyorlanmoqda → Tayyor),
+        orqaga — yo'q. Olib ketish / stol buyurtmasida "Yo'lda" bo'lmaydi. Bekor qilish — istalgan ochiq holatdan.
+        """
+        current = current or self.status
+        if current in self.CLOSED_STATUSES or new_status == current:
+            return False
+        if new_status == self.Status.CANCELLED:
+            return True
+        if new_status not in self.status_flow or current not in self.STATUS_RANK:
+            return False
+        return self.STATUS_RANK[new_status] > self.STATUS_RANK[current]
+
+    @property
+    def next_status(self) -> str | None:
+        """Keyingi mantiqiy holat (tugmalar uchun); yopilgan buyurtmada — None."""
+        if self.status == self.Status.PENDING_PAYMENT:
+            return self.Status.ACCEPTED
+        flow = self.status_flow
+        if self.status not in flow or self.status == flow[-1]:
+            return None
+        return flow[flow.index(self.status) + 1]
+
+    @property
+    def age_minutes(self) -> int:
+        return max(0, int((timezone.now() - self.created_at).total_seconds() // 60)) if self.created_at else 0
+
+    @property
+    def is_overdue(self) -> bool:
+        """Ochiq buyurtma OVERDUE_MINUTES dan beri yopilmagan — panelda qizil."""
+        return self.is_active and self.age_minutes >= self.OVERDUE_MINUTES
+
     # Mijoz buyurtmani o'zi bekor qila oladigan holatlar: oshxona hali boshlamagan
     CUSTOMER_CANCELLABLE = (Status.PENDING_PAYMENT, Status.ACCEPTED)
 
@@ -369,7 +415,8 @@ class Order(TimeStampedModel):
         (apps.notifications.telegram.notify_status_change) — qayerdan o'zgartirilganidan qat'i nazar:
         Telegram guruhi, menejer paneli yoki Django admin.
 
-        Qaytaradi: True — holat o'zgardi; False — o'zgarmadi (allaqachon shu holatda yoki buyurtma yopilgan).
+        Qaytaradi: True — holat o'zgardi; False — o'zgarmadi (allaqachon shu holatda, buyurtma yopilgan yoki
+        o'tish taqiqlangan — holat orqaga qaytmaydi, qarang: can_move_to).
         Yopilgan (Yetkazildi / Bekor qilindi) buyurtma qayta ochilmaydi: aks holda bekor qilishda qaytarilgan bonus
         qayta yechilmay qolardi. Qator qulflanadi — ikki xodim bir vaqtda bosganda pul amallari ikki marta bajarilmaydi.
         """
@@ -381,7 +428,8 @@ class Order(TimeStampedModel):
                 .only("status", "stock_deducted", "payment_status").get(pk=self.pk)
             )
             self.stock_deducted, self.payment_status = fresh.stock_deducted, fresh.payment_status
-            if fresh.status == new_status or fresh.status in self.CLOSED_STATUSES:
+            # Yopilgan buyurtma qayta ochilmaydi, holat orqaga qaytmaydi (can_move_to)
+            if not self.can_move_to(new_status, current=fresh.status):
                 self.status = fresh.status
                 return False
             old_status = fresh.status

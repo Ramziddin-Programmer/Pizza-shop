@@ -54,9 +54,10 @@ class OrdersBoardView(RoleRequiredMixin, TemplateView):
             .prefetch_related("items")[:100]
         )
         for o in orders:
+            # State machine: faqat keyingi mantiqiy holat (+ alohida "Bekor qilish" — sabab bilan)
             o.board_actions = [
                 (s, label) for s, label in BOARD_ACTIONS
-                if s != o.status and not (s == Order.Status.DELIVERED and telegram.courier_closes(o))
+                if s == self.board_next(o) and s != Order.Status.CANCELLED
             ]
         ctx["orders"] = orders
         ctx["finished"] = (
@@ -68,6 +69,16 @@ class OrdersBoardView(RoleRequiredMixin, TemplateView):
         couriers = scope_users(User.objects.filter(role=User.Role.COURIER, is_active=True), self.request, branch)
         ctx["couriers"] = couriers.order_by("-is_online", "first_name")
         return ctx
+
+    @staticmethod
+    def board_next(order):
+        """Doskadagi "keyingi qadam" tugmasi: to'lov kutilayotganda — "To'lov keldi" formasi, yetkazishni — kuryer yopadi."""
+        if order.status == Order.Status.PENDING_PAYMENT:
+            return None  # "✅ To'lov keldi" formasi orqali
+        nxt = order.next_status
+        if nxt == Order.Status.DELIVERED and telegram.courier_closes(order):
+            return None
+        return nxt
 
     def _back(self, request):
         from django.urls import reverse
@@ -106,15 +117,21 @@ class OrdersBoardView(RoleRequiredMixin, TemplateView):
 
     def change_status(self, request, order):
         new_status = request.POST.get("status")
+        reason = (request.POST.get("reason") or "").strip()[:200]
         if new_status not in dict(BOARD_ACTIONS):
             messages.error(request, _("Unknown status."))
         elif not order.is_active:
             messages.error(request, _("Order #%(id)s is already closed.") % {"id": order.pk})
+        elif new_status == Order.Status.CANCELLED and not reason:
+            messages.error(request, _("Order #%(id)s: specify the reason for cancellation.") % {"id": order.pk})
+        elif new_status != Order.Status.CANCELLED and new_status != self.board_next(order):
+            messages.error(request, _("Order #%(id)s: the status can only move forward to the next step.") % {"id": order.pk})
         elif new_status == Order.Status.DELIVERED and telegram.courier_closes(order):
             messages.error(request, _("Only the courier can close a delivery order (“✅ Delivered” in the courier panel)."))
         elif new_status == Order.Status.ON_THE_WAY and order.delivery_type == Order.DeliveryType.DELIVERY and not order.courier_id:
             messages.error(request, _("Assign a courier to order #%(id)s first.") % {"id": order.pk})
-        elif not order.set_status(new_status, changed_by=request.user, note=_("Orders board")):
+        elif not order.set_status(new_status, changed_by=request.user,
+                                  note=f'{_("Orders board")}: {reason}' if reason else _("Orders board")):
             # Shu orada boshqa xodim yopib qo'ygan (set_status qatorni qulflab qayta tekshiradi)
             messages.error(request, _("Order #%(id)s is already closed.") % {"id": order.pk})
         else:

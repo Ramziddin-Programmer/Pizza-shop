@@ -168,7 +168,8 @@ def robots_txt_view(request):
     from django.http import HttpResponse
     from django.urls import reverse
 
-    private = ["/admin/", "/dashboard/", "/staff/", "/api/", "/auth/", "/profile/", "/orders/", "/webapp/"]
+    # Admin manzili (settings.ADMIN_URL) bu yerda ataylab yo'q — robots.txt uni oshkor qilib qo'ymasin
+    private = ["/dashboard/", "/staff/", "/api/", "/auth/", "/profile/", "/orders/", "/webapp/"]
     lines = ["User-agent: *"]
     for path in private:
         lines.append(f"Disallow: {path}")

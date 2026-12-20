@@ -176,7 +176,16 @@
     @apply border-transparent bg-brand-grad text-white shadow-glow-sm;
   }
   .qty-btn {
-    @apply flex h-6 w-6 items-center justify-center rounded-full text-sm leading-none transition duration-300;
+    @apply relative flex h-6 w-6 items-center justify-center rounded-full text-sm leading-none transition duration-300;
+  }
+  /* Telefon / planshet (barmoq): tugma kattaroq (36 px) va bosiladigan maydon 44×44 px — ko'rinmas kengaytma */
+  @media (pointer: coarse) {
+    .qty-btn { @apply h-9 w-9 text-base; }
+    .qty-btn::before { content: ""; position: absolute; inset: -4px; }
+  }
+  /* Kichik matnli tugmalar (xamir turi, yarim-yarim): sensorli ekranda kamida 44 px balandlik */
+  @media (pointer: coarse) {
+    .tap-target { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   }
   .qty-minus {
     @apply qty-btn border border-brand-muted text-brand-muted hover:border-brand-light hover:text-brand-light;
@@ -228,7 +237,7 @@
 
   /* Log in / Sign up modal */
   .auth-input {
-    @apply h-12 w-full rounded-2xl border border-white/10 bg-black/25 px-4 text-[15px] text-white outline-none
+    @apply h-12 w-full rounded-2xl border border-white/10 bg-black/25 px-4 text-base text-white outline-none
       transition duration-300 placeholder:text-white/25 hover:border-white/20
       focus:border-brand focus:bg-black/35 focus:ring-4 focus:ring-brand/15;
   }
@@ -483,7 +492,8 @@
 
   /* "Yuqoriga" tugmasi */
   .scroll-top {
-    @apply fixed bottom-6 right-6 z-[80] flex h-12 w-12 items-center justify-center rounded-full bg-brand-grad shadow-glow transition hover:-translate-y-1;
+    /* Savatcha (z-80) va oynalar (z-90+) ostida qoladi */
+    @apply fixed bottom-6 right-6 z-[70] flex h-12 w-12 items-center justify-center rounded-full bg-brand-grad shadow-glow transition hover:-translate-y-1;
   }
 
   /* Tugmalardagi yaltirab o'tuvchi shimmer */
@@ -852,3 +862,19 @@ html.theme-light .media-dark .text-brand-muted { color: #d4d4d4; }
 html.theme-light .media-dark .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
 html.theme-light .media-dark .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
 html.theme-light .media-dark .range { background-color: rgba(255, 255, 255, 0.2); }
+
+/* iPhone Safari 16 px dan kichik shriftli maydonga bosilganda sahifani avtomatik kattalashtiradi (zoom) —
+   telefonda barcha matn maydonlari kamida 16 px (text-sm kabi utility'lardan ustun) */
+@media (max-width: 767px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Savatcha ochiq — orqadagi sahifa skroll bo'lmaydi (boshqa oynalarning body.style.overflow'iga bog'liq emas) */
+html.cart-open,
+html.cart-open body {
+  overflow: hidden;
+}

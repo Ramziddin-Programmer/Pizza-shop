@@ -139,6 +139,9 @@ class CourierChainTests(CheckoutBase):
 
     def test_pickup_order_can_still_be_closed_by_staff(self):
         order = place_order(self.data(orderType="pickup", location=None), self.customer, now=WED_13)
+        # Holatlar ketma-ket: Tayyor bo'lgach xodim "Yetkazildi" bilan yopadi
+        self.assertNotIn(f"order:{order.pk}:delivered", json.dumps(telegram.admin_keyboard(order)))
+        order.set_status(Order.Status.READY)
         self.assertIn(f"order:{order.pk}:delivered", json.dumps(telegram.admin_keyboard(order)))
 
 
