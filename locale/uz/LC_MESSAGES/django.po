@@ -2404,6 +2404,10 @@ msgid "No data yet."
 msgstr "Hozircha ma'lumot yo'q."
 
 #: templates/dashboard/admin_panel.html
+msgid "No orders yet today"
+msgstr "Bugun hali buyurtma yo'q"
+
+#: templates/dashboard/admin_panel.html
 msgid "Orders today by hour"
 msgstr "Bugungi buyurtmalar (soatlar bo'yicha)"
 

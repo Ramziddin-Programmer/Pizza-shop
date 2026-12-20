@@ -140,7 +140,7 @@
            @keydown.escape="query = ''" placeholder="{% translate 'Search: pepperoni, cheese, mushrooms…' %}" aria-label="{% translate 'Search the menu' %}">
   </div>
 
-  <div class="-mx-5 mt-6 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
+  <div class="scroll-fade-x -mx-5 mt-6 overflow-x-auto px-5 pr-10 [scrollbar-width:none] md:mx-0 md:px-0">
     <div class="flex min-w-max justify-between gap-2 md:min-w-0" role="tablist" aria-label="{% translate 'Categories' %}">
       <button type="button" role="tab" class="category-tab" :class="active === 'all' && 'is-active'" :aria-selected="active === 'all'" @click="select('all')">{% translate "Show all" %}</button>
       {% for c in categories %}

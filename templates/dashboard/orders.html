@@ -33,7 +33,7 @@
             {% csrf_token %}<input type="hidden" name="order" value="{{ order.pk }}">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}
             <input type="hidden" name="action" value="confirm_payment">
             <span class="flex-1 text-xs text-sky-100">💳 {% translate "Waiting for card / Click payment." %}{% if order.payment_claimed_at %} <b>{% translate "Customer says: paid" %}</b>{% endif %}</span>
-            <button class="btn-grad h-9 !px-4 text-xs">✅ {% translate "Payment received" %}</button>
+            <button class="btn-grad min-h-[44px] h-11 !px-4 text-xs">✅ {% translate "Payment received" %}</button>
           </form>
         {% endif %}
         {% if order.delivery_type == "delivery" %}
@@ -43,7 +43,7 @@
               <option value="">— {% translate "No courier" %} —</option>
               {% for c in couriers %}<option value="{{ c.pk }}" {% if order.courier_id == c.pk %}selected{% endif %}>{{ c.display_name }}</option>{% endfor %}
             </select>
-            <button class="btn-grad h-10 !px-5 text-sm">{% translate "Assign" %}</button>
+            <button class="btn-grad min-h-[44px] h-11 !px-5 text-sm">{% translate "Assign" %}</button>
           </form>
           {% if order.courier %}<p class="mt-2 text-xs text-brand-muted">🛵 {{ order.courier.display_name }}</p>{% endif %}
         {% endif %}
@@ -52,9 +52,9 @@
           <form method="post" class="flex flex-wrap gap-2" x-show="!cancelling">
             {% csrf_token %}<input type="hidden" name="order" value="{{ order.pk }}">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}<input type="hidden" name="action" value="status">
             {% for value, label in order.board_actions %}
-              <button name="status" value="{{ value }}" class="btn-outline h-9 !px-4 text-xs">{{ label }}</button>
+              <button name="status" value="{{ value }}" class="btn-outline min-h-[44px] h-11 !px-4 text-xs">{{ label }}</button>
             {% endfor %}
-            <button type="button" class="btn-outline !border-red-400/50 !text-red-200 h-9 !px-4 text-xs" @click="cancelling = true">❌ {% translate "Cancel order" %}</button>
+            <button type="button" class="btn-outline !border-red-400/50 !text-red-200 min-h-[44px] h-11 !px-4 text-xs" @click="cancelling = true">❌ {% translate "Cancel order" %}</button>
           </form>
           <form method="post" x-show="cancelling" x-cloak class="rounded-2xl border border-red-400/40 bg-red-500/10 p-3">
             {% csrf_token %}<input type="hidden" name="order" value="{{ order.pk }}">{% if branch %}<input type="hidden" name="branch" value="{{ branch.pk }}">{% endif %}<input type="hidden" name="action" value="status"><input type="hidden" name="status" value="cancelled">
@@ -62,8 +62,8 @@
             <input name="reason" required maxlength="200" class="auth-input mt-2 !h-10 w-full text-sm"
                    placeholder="{% translate 'Reason (required): e.g. customer did not answer the phone' %}" aria-label="{% translate 'Cancellation reason' %}">
             <div class="mt-2 flex flex-wrap gap-2">
-              <button class="btn-outline !border-red-400/60 !text-red-100 h-9 !px-4 text-xs">✅ {% translate "Yes, cancel" %}</button>
-              <button type="button" class="btn-outline h-9 !px-4 text-xs" @click="cancelling = false">{% translate "Back" %}</button>
+              <button class="btn-outline !border-red-400/60 !text-red-100 min-h-[44px] h-11 !px-4 text-xs">✅ {% translate "Yes, cancel" %}</button>
+              <button type="button" class="btn-outline min-h-[44px] h-11 !px-4 text-xs" @click="cancelling = false">{% translate "Back" %}</button>
             </div>
           </form>
         </div>

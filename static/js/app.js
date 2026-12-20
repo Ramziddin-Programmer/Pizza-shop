@@ -1854,7 +1854,8 @@ document.addEventListener("alpine:init", () => {
   window.loadLeaflet = loadLeaflet; // Super Admin: zonalar xaritasi
 
   const NOMINATIM = "https://nominatim.openstreetmap.org";
-  const langParam = () => document.documentElement.lang || "uz";
+  // OSM da o'zbekcha nom bo'lmasa — lotin (inglizcha) nom, kirillcha mahalliy nom emas ("улица К.Ниезий" o'rniga)
+  const langParam = () => { const l = document.documentElement.lang || "uz"; return l === "uz" ? "uz,en" : l; };
 
   Alpine.data("mapPicker", () => ({
     map: null,

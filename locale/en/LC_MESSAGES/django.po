@@ -2404,6 +2404,10 @@ msgid "No data yet."
 msgstr "No data yet."
 
 #: templates/dashboard/admin_panel.html
+msgid "No orders yet today"
+msgstr "No orders yet today"
+
+#: templates/dashboard/admin_panel.html
 msgid "Orders today by hour"
 msgstr "Orders today by hour"
 

@@ -135,6 +135,7 @@ def analytics_data(now=None) -> dict:
             "orders": [by_day[d]["count"] if d in by_day else 0 for d in days],
         },
         "hours": {"labels": [f"{h:02d}" for h in range(24)], "orders": [hours[h] for h in range(24)]},
+        "today_orders": sum(hours.values()),  # 0 bo'lsa — bo'sh grafik o'rniga "Bugun hali buyurtma yo'q"
         "topProducts": {
             "labels": [p["product_name"] for p in top_products],
             "qty": [p["qty"] for p in top_products],
@@ -231,9 +232,19 @@ class ZonesView(SuperAdminView):
             form=form,
             editing=kwargs.get("editing", instance),
             site_settings=site,
-            restaurant={"lat": float(site.restaurant_lat), "lng": float(site.restaurant_lng)},
+            restaurant=self._map_center(site),
         )
         return ctx
+
+    @staticmethod
+    def _map_center(site) -> dict:
+        """Xarita markazi — filial (buyurtmalar shu yerda), filial bo'lmasa — sozlamalardagi oshxona nuqtasi."""
+        from apps.branches.models import Branch
+
+        branch = Branch.objects.filter(latitude__isnull=False, longitude__isnull=False).order_by("-is_active", "pk").first()
+        if branch is not None:
+            return branch.coords
+        return {"lat": float(site.restaurant_lat), "lng": float(site.restaurant_lng)}
 
     def post(self, request, *args, **kwargs):
         action = request.POST.get("action")

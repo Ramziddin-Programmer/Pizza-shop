@@ -50,7 +50,7 @@
 @layer components {
   /* To'q sariq gradient tugma */
   .btn-grad {
-    @apply inline-flex items-center justify-center rounded-full bg-brand-grad px-8 font-medium text-white
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full bg-brand-grad px-8 font-medium text-white
       shadow-glow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-glow active:translate-y-0
       disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none;
   }
@@ -877,4 +877,17 @@ html.theme-light .media-dark .range { background-color: rgba(255, 255, 255, 0.2)
 html.cart-open,
 html.cart-open body {
   overflow: hidden;
+}
+
+/* Yorug' rejim: oq fonda to'q sariq matn kontrasti 3.6:1 edi (WCAG talabi 4.5:1) — quyuqroq tus (#C2410C ≈ 5.2:1).
+   Qorong'i fonli bloklar (AI kartasi, gradient tugmalar, media) ichida asl rang qoladi. */
+html.theme-light :is(.text-brand-light, .text-brand, .btn-outline):not(:is(.ai-card, .media-dark, .bg-brand-grad, .btn-grad) *) { color: #c2410c; }
+html.theme-light :is(.hover\:text-brand-light, .hover\:text-brand):hover:not(:is(.ai-card, .media-dark, .bg-brand-grad, .btn-grad) *) { color: #9a3412; }
+
+/* Kategoriyalar telefonda ekrandan chiqib ketadi — o'ng chetdagi so'nish "yonga suring" degan ishora */
+@media (max-width: 767px) {
+  .scroll-fade-x {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
 }
