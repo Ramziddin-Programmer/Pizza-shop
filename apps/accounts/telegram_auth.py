@@ -133,6 +133,12 @@ def _update_profile(user: User, tg: dict) -> None:
 
 
 
+SITE_ACCOUNT_PHONE_MESSAGE = (
+    "Bu telefon raqami saytdagi profilga tegishli. Saytga parolingiz bilan kiring va "
+    "\"Telegram orqali kirish\" tugmasini bosing — profillar ulanadi."
+)
+
+
 def link_telegram_user(tg: dict, phone: str | None = None, current: User | None = None) -> User:
     """Foydalanuvchi va uning buyurtmalari — bitta tranzaksiyada."""
     from apps.core.db import atomic_all
@@ -174,10 +180,12 @@ def _link_telegram_user(tg: dict, phone: str | None = None, current: User | None
             # Raqam 180+ kun nofaol: operator uni yangi odamga bergan — eski profil arxivlanadi, yangisi toza
             recycle_phone(owner)
             owner = None
-        # Sayt profili shu telefon raqami bilan bo'lsa — Telegram kontakti (Telegram raqamni tasdiqlagan) unga ulanadi:
-        # mijozning sayt va bot buyurtmalari, savatchasi bitta profilda (egasining qarori, 2026-12-20).
-        # Eslatma: saytda telefon SMS bilan tasdiqlanmagan bo'lsa, begona odam boshqaning raqami bilan profil ochib
-        # qo'ygan bo'lishi mumkin — xavfsizroq yo'l: saytdagi ro'yxatdan o'tishda SMS kod (PHONE_VERIFICATION_REQUIRED).
+        # Sayt profili shu raqam bilan va raqami tasdiqlangan (SMS kod yoki "Telegram orqali kirish") bo'lsa — Telegram
+        # kontakti (Telegram raqamni tasdiqlagan) unga ulanadi: sayt va bot buyurtmalari, savatchasi bitta profilda.
+        # Raqami tasdiqlanmagan parolli profilga ulanmaydi: begona odam boshqaning raqami bilan ro'yxatdan o'tgan
+        # bo'lishi mumkin. Bunday mijoz saytga paroli bilan kirib "Telegram orqali kirish" ni bossa — profillar birlashadi.
+        if owner and owner.pk != getattr(user, "pk", None) and owner.has_usable_password() and not owner.phone_verified_at:
+            raise TelegramAuthError(SITE_ACCOUNT_PHONE_MESSAGE)
         if owner and user and owner.pk != user.pk:
             if owner.telegram_id and owner.telegram_id != tg_id:
                 raise TelegramAuthError("Bu telefon raqami boshqa Telegram akkauntiga bog'langan.")

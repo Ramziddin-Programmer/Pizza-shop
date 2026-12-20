@@ -59,6 +59,8 @@ def i18n_links(request):
             "telegramWebapp": reverse("accounts:telegram_webapp"),
             "telegramWidget": reverse("accounts:telegram_widget"),
             "telegramContact": reverse("accounts:telegram_contact"),
+            "telegramLinkStart": reverse("accounts:telegram_link_start"),
+            "telegramLinkPoll": reverse("accounts:telegram_link_poll"),
             "google": reverse("accounts:google_login"),
         },
         # "Google bilan kirish" — ochiq OAuth Client ID (maxfiy emas); bo'sh bo'lsa tugma "tez orada"

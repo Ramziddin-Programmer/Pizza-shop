@@ -20,7 +20,9 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
-from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
+
+from apps.core.ratelimit import ratelimit
 
 from .backends import normalize_phone
 from .models import User
@@ -437,3 +439,64 @@ def link_email_view(request):
         update_session_auth_hash(request, result)
         messages.success(request, _("Email linked. You can now log in on the website with %(email)s.") % {"email": result.email})
     return redirect("accounts:profile")
+
+
+# ---------------------------------------------------------------- Telegram orqali kirish (bot havolasi)
+
+def _bot_username() -> str:
+    from django.core.cache import cache
+
+    from apps.notifications import telegram
+
+    username = cache.get("tg:bot_username")
+    if username is None:
+        try:
+            username = (telegram.call("getMe", {}).get("result") or {}).get("username") or ""
+        except telegram.TelegramError:
+            username = ""
+        cache.set("tg:bot_username", username, timeout=24 * 3600 if username else 60)
+    return username
+
+
+@require_POST
+@ratelimit("tg-link", limit=10, window=60)
+def telegram_link_start_view(request):
+    """Bir martalik havola: t.me/<bot>?start=login_<token> — mijoz botda raqamini ulashadi, sayt o'zi kiradi."""
+    from . import telegram_link
+
+    username = _bot_username()
+    if not username:
+        return errors_response({"form": _("Telegram login is temporarily unavailable. Please use your phone number.")}, status=503)
+    token = telegram_link.start(request)
+    return JsonResponse({"ok": True, "url": f"https://t.me/{username}?start={telegram_link.PREFIX}{token}",
+                         "expiresIn": telegram_link.TTL})
+
+
+@require_GET
+def telegram_link_poll_view(request):
+    """Sayt har 2 soniyada so'raydi: bot tomonida raqam ulashildimi — bo'lsa, shu sessiyada kirish."""
+    from . import telegram_link
+
+    user = telegram_link.consume(request)
+    if user is None:
+        token = request.session.get(telegram_link.SESSION_KEY)
+        return JsonResponse({"ok": True, "done": False, "expired": not (token and telegram_link.is_pending(token))})
+    if not user.is_active or user.is_employee:
+        return errors_response({"form": _("Your account is disabled.")}, status=403)
+    current = request.user
+    if (current.is_authenticated and current.is_customer and current.pk != user.pk and current.telegram_id is None):
+        # Saytga paroli bilan kirib turgan mijoz Telegram'ni tasdiqladi — ikkala profil uniki: Telegram profili
+        # (buyurtmalar, savatcha, keshbek) sayt profiliga qo'shiladi
+        from .merge import merge_into
+
+        tg_phone = user.phone  # Telegram tasdiqlagan raqam
+        user = merge_into(user, current)
+        if not user.phone_verified_at and user.phone and user.phone == tg_phone:
+            from django.utils import timezone
+
+            user.phone_verified_at = timezone.now()
+            user.save(update_fields=["phone_verified_at"])
+    login(request, user, backend="apps.accounts.backends.IdentifierBackend")
+    request.session.set_expiry(None)
+    return JsonResponse({"ok": True, "done": True, "user": user_payload(user),
+                         "redirect": redirect_for(request, user, request.GET.get("next"))})

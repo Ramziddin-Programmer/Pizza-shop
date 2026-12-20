@@ -587,7 +587,7 @@ def manager_payload(branch=None, user=None) -> dict:
         orders_qs, couriers_qs = orders_qs.none(), couriers_qs.none()
     active = list(
         orders_qs.filter(status__in=(Order.Status.ACCEPTED, Order.Status.COOKING, Order.Status.READY, Order.Status.ON_THE_WAY))
-        .select_related("branch").prefetch_related("courier").order_by("created_at")
+        .select_related("branch", "user").prefetch_related("courier").order_by("created_at")
     )
     awaiting = list(orders_qs.filter(status=Order.Status.PENDING_PAYMENT).order_by("created_at")[:30])
     on_route = {}
@@ -632,6 +632,8 @@ def manager_payload(branch=None, user=None) -> dict:
              "typeLabel": o.get_delivery_type_display(), "customer": o.customer_name, "address": o.address_text,
              "total": float(o.total), "courier": o.courier_id, "courierName": o.courier.display_name if o.courier_id and o.courier else None,
              "phone": o.phone, "pickedUp": bool(o.picked_up_at), "arrived": bool(o.arrived_at),
+             # Raqam Telegram yoki kod bilan tasdiqlanmagan — menejer qabul qilishdan oldin qo'ng'iroq qilib tekshiradi
+             "phoneUnverified": not (o.user_id and o.user.phone_verified_at and o.user.phone == o.phone),
              "payment": o.payment_method, "paymentLabel": o.get_payment_method_display(),
              "branchName": o.branch.name if o.branch_id else "",
              "lat": float(o.latitude) if o.latitude is not None else None,

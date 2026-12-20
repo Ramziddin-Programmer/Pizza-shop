@@ -2,6 +2,7 @@
 from asgiref.sync import sync_to_async
 from django.db.models import Q
 
+from apps.accounts import telegram_link  # noqa: F401 (handlerlar uchun: PREFIX)
 from apps.accounts.models import BonusTransaction, User
 from apps.accounts.telegram_auth import TelegramAuthError, link_telegram_user  # noqa: F401 (TelegramAuthError — handlerlar uchun)
 from apps.core.models import SiteSettings
@@ -30,6 +31,27 @@ def get_user(telegram_id: int) -> User | None:
 def register(tg_user, phone: str | None = None) -> User:
     """/start yoki kontakt ulashilganda: profilni topadi / yaratadi / telefon bo'yicha sayt profiliga bog'laydi."""
     return link_telegram_user(tg_dict(tg_user), phone=phone)
+
+
+@sync_to_async
+def link_pending(token: str) -> bool:
+    return telegram_link.is_pending(token)
+
+
+@sync_to_async
+def complete_site_login(token: str, user: User) -> bool:
+    user.refresh_from_db()
+    return telegram_link.complete(token, user)
+
+
+@sync_to_async
+def remember_site_login(tg_id: int, token: str) -> None:
+    telegram_link.remember_for_telegram(tg_id, token)
+
+
+@sync_to_async
+def pop_site_login(tg_id: int) -> str | None:
+    return telegram_link.pop_for_telegram(tg_id)
 
 
 @sync_to_async

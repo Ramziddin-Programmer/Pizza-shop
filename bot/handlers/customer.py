@@ -4,9 +4,9 @@ Kuryer funksiyalari bu yerda yo'q - ular alohida kuryer botida (bot/courier_bot.
 """
 from aiogram import F, Router
 from aiogram.enums import ChatType
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton, Message, ReplyKeyboardMarkup
 
 from bot import config, courier_services, services, texts
 from bot.keyboards import main_menu, webapp_inline
@@ -15,10 +15,29 @@ router = Router(name="customer")
 router.message.filter(F.chat.type == ChatType.PRIVATE)
 
 
+SITE_LOGIN_DONE = "✅ Tayyor! Saytga qayting — siz avtomatik kirdingiz.\nBuyurtma holati haqidagi xabarlar shu botga keladi."
+
+
 @router.message(CommandStart())
-async def start(message: Message, state: FSMContext):
+async def start(message: Message, state: FSMContext, command: CommandObject | None = None):
     await state.clear()  # ochiq chat / lokatsiya kutish rejimidan chiqish
     user = await services.register(message.from_user)
+    args = (command.args or "") if command else ""
+    if args.startswith(services.telegram_link.PREFIX):
+        # Saytdagi "Telegram orqali kirish": raqam tasdiqlangan bo'lsa — darhol, aks holda raqamni ulashish so'raladi
+        token = args[len(services.telegram_link.PREFIX):]
+        if not await services.link_pending(token):
+            await message.answer("⌛ Havola eskirgan. Saytda «Telegram orqali kirish» tugmasini qayta bosing.",
+                                 reply_markup=main_menu(bool(user.phone)))
+            return
+        if await services.complete_site_login(token, user):
+            await message.answer(SITE_LOGIN_DONE, reply_markup=main_menu(True))
+            return
+        await services.remember_site_login(message.from_user.id, token)
+        keyboard = ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text="📱 Raqamni ulashish", request_contact=True)]],
+                                       resize_keyboard=True, one_time_keyboard=True)
+        await message.answer("Saytga kirish uchun pastdagi <b>«📱 Raqamni ulashish»</b> tugmasini bosing.", reply_markup=keyboard)
+        return
     site = await services.site_settings()
     text = texts.welcome(message.from_user.first_name or user.display_name, site.name, bool(user.phone), bool(config.webapp_url()))
     await message.answer(text, reply_markup=main_menu(bool(user.phone)))
@@ -34,6 +53,10 @@ async def contact(message: Message):
         user = await services.register(message.from_user, phone=c.phone_number)
     except services.TelegramAuthError as e:
         await message.answer(f"❗ {e}")
+        return
+    token = await services.pop_site_login(message.from_user.id)
+    if token and await services.complete_site_login(token, user):
+        await message.answer(SITE_LOGIN_DONE, reply_markup=main_menu(True))
         return
     await message.answer(
         f"✅ Rahmat! <b>{user.phone}</b> raqami profilingizga bog'landi.\n"

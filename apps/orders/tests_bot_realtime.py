@@ -619,3 +619,30 @@ class EskizTestModeTests(CheckoutBase):
         with mock.patch.dict("os.environ", {"DATABASE_URL": ""}):
             lite = cfg.database("DATABASE_URL", "db.sqlite3")
         self.assertEqual(lite["ENGINE"], "django.db.backends.sqlite3")
+
+
+class SiteTelegramLoginBotTests(BotTestBase):
+    """Saytdagi "Telegram orqali kirish": /start login_<token> → raqam ulashiladi → token tayyor (sayt kiradi)."""
+
+    share_contact = CourierBotTests.share_contact
+
+    def test_new_customer_shares_contact_and_site_token_completes(self):
+        from apps.accounts import telegram_link
+
+        token = "tok123"
+        from django.core.cache import cache
+
+        cache.set(f"tglink:{token}", {"user": None}, timeout=600)
+        tg = 777001
+        self.message(tg, f"/start login_{token}", courier_bot=False)
+        self.assertTrue(self.session.sent(tg)[-1].reply_markup.keyboard[0][0].request_contact)
+        self.assertTrue(telegram_link.is_pending(token))
+        self.share_contact(tg, "998907770011", courier_bot=False)
+        self.assertIn("Saytga qayting", self.last_text(tg))
+        user = User.objects.get(telegram_id=tg)
+        self.assertEqual(cache.get(f"tglink:{token}"), {"user": user.pk})
+
+    def test_expired_link(self):
+        tg = 777002
+        self.message(tg, "/start login_nope", courier_bot=False)
+        self.assertIn("eskirgan", self.last_text(tg))

@@ -874,6 +874,49 @@ document.addEventListener("alpine:init", () => {
       }, 1000);
     },
 
+    // --- Mijoz: "Telegram orqali kirish" — botda raqam ulashiladi, sayt har 2 s da tekshiradi va o'zi kiradi ---
+    tg: { waiting: false, url: "", _poll: null, _until: 0 },
+    async telegramLogin() {
+      this.errors = {};
+      // Oyna bosish paytida ochiladi (aks holda brauzer bloklaydi), havola esa keyin qo'yiladi
+      const win = window.Telegram?.WebApp?.initData ? null : window.open("", "_blank");
+      this.loading = true;
+      const res = await postJSON(AUTH_STATE.urls.telegramLinkStart, {});
+      this.loading = false;
+      if (!res.ok) {
+        win?.close();
+        return this.showErrors(res.data);
+      }
+      this.tg.url = res.data.url;
+      if (win) win.location.href = res.data.url;
+      else if (window.Telegram?.WebApp?.openTelegramLink) window.Telegram.WebApp.openTelegramLink(res.data.url);
+      else location.href = res.data.url;
+      this.tg.waiting = true;
+      this.tg._until = Date.now() + (res.data.expiresIn || 600) * 1000;
+      clearInterval(this.tg._poll);
+      this.tg._poll = setInterval(() => this.pollTelegram(), 2000);
+    },
+    async pollTelegram() {
+      if (!this.tg.waiting) return clearInterval(this.tg._poll);
+      if (Date.now() > this.tg._until) return this.cancelTelegram();
+      if (document.hidden) return;
+      const res = await fetch(AUTH_STATE.urls.telegramLinkPoll, { headers: { Accept: "application/json" }, credentials: "same-origin" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        this.cancelTelegram();
+        return this.showErrors(data);
+      }
+      if (data.expired) return this.cancelTelegram();
+      if (data.done) {
+        this.cancelTelegram();
+        this.finish(data.user, { redirect: data.redirect });
+      }
+    },
+    cancelTelegram() {
+      clearInterval(this.tg._poll);
+      this.tg.waiting = false;
+    },
+
     // --- Mijoz: 1-bosqich ---
     async submitPhone() {
       this.errors = {};

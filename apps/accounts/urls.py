@@ -16,6 +16,8 @@ urlpatterns = [
     path("auth/telegram/widget/", views.telegram_widget_login_view, name="telegram_widget"),
     path("auth/google/", views.google_login_view, name="google_login"),
     path("auth/telegram/contact/", views.telegram_contact_view, name="telegram_contact"),
+    path("auth/telegram/link/start/", views.telegram_link_start_view, name="telegram_link_start"),
+    path("auth/telegram/link/poll/", views.telegram_link_poll_view, name="telegram_link_poll"),
     # Telefonni SMS kod bilan tasdiqlash (buyurtma berishdan oldin)
     path("auth/otp/send/", otp_views.otp_send_view, name="otp_send"),
     path("auth/otp/verify/", otp_views.otp_verify_view, name="otp_verify"),
