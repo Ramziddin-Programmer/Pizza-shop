@@ -88,7 +88,7 @@ msgstr "Female"
 msgid "Male"
 msgstr "Male"
 
-#: apps/accounts/models.py
+#: apps/accounts/models.py apps/dashboard/staff_views.py
 msgid "Manager"
 msgstr "Manager"
 
@@ -268,7 +268,7 @@ msgstr "%(name)s works at another branch."
 msgid "Order #%(id)s already has a courier."
 msgstr "Order #%(id)s already has a courier."
 
-#: apps/branches/services.py apps/dashboard/views.py
+#: apps/branches/services.py apps/dashboard/staff_views.py apps/dashboard/views.py
 msgid "Order #%(id)s is already closed."
 msgstr "Order #%(id)s is already closed."
 
@@ -1153,6 +1153,10 @@ msgid "Only the Super Admin can edit recipes."
 msgstr "Only the Super Admin can edit recipes."
 
 #: apps/dashboard/staff_views.py
+msgid "Order #%(id)s cancelled."
+msgstr "Order #%(id)s cancelled."
+
+#: apps/dashboard/staff_views.py
 msgid "Order #%(id)s is not waiting for payment."
 msgstr "Order #%(id)s is not waiting for payment."
 
@@ -1179,6 +1183,10 @@ msgstr "Payment confirmed"
 #: apps/dashboard/staff_views.py apps/dashboard/views.py
 msgid "Payment for order #%(id)s confirmed."
 msgstr "Payment for order #%(id)s confirmed."
+
+#: apps/dashboard/staff_views.py
+msgid "Please write the reason for cancellation."
+msgstr "Please write the reason for cancellation."
 
 #: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html
 msgid "Promotion 2+1"
@@ -2775,6 +2783,10 @@ msgstr "Accept"
 msgid "Can't take it"
 msgstr "Can't take it"
 
+#: templates/dashboard/courier.html templates/dashboard/manager_panel.html templates/dashboard/orders.html
+msgid "Cancel order"
+msgstr "Cancel order"
+
 #: templates/dashboard/courier.html
 msgid "Card today"
 msgstr "Card today"
@@ -3222,10 +3234,6 @@ msgstr "Assign"
 #: templates/dashboard/orders.html
 msgid "Back"
 msgstr "Back"
-
-#: templates/dashboard/orders.html
-msgid "Cancel order"
-msgstr "Cancel order"
 
 #: templates/dashboard/orders.html
 msgid "Cancel order #%(id)s? The customer will be notified."

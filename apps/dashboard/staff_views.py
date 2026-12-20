@@ -509,6 +509,25 @@ def perform_courier_step(user, order, action, tip=None, code=None) -> str | None
     return None
 
 
+def staff_cancel_order(user, order, reason) -> str | None:
+    """
+    Kuryer yoki menejer buyurtmani bekor qiladi — sababi majburiy (3–200 belgi). Sabab holatlar tarixiga yoziladi,
+    filial xodimlariga Telegram xabar boradi; bonus/promo qaytarish va mijozga xabar — set_status ichida.
+    Xato bo'lsa — matn, muvaffaqiyatli bo'lsa — None.
+    """
+    reason = " ".join(str(reason or "").split())[:200]
+    if len(reason) < 3:
+        return _("Please write the reason for cancellation.")
+    if not order.is_active:
+        return _("Order #%(id)s is already closed.") % {"id": order.pk}
+    who = _("Courier") if user.role == User.Role.COURIER else _("Manager")
+    if not order.set_status(Order.Status.CANCELLED, changed_by=user, note=f"{who} {user.display_name}: {reason}"):
+        return _("Order #%(id)s: this action is no longer available.") % {"id": order.pk}
+    telegram.notify_branch_staff(
+        order.branch_id, f"❌ Buyurtma <b>#{order.pk}</b> bekor qilindi — {who.lower()} {user.display_name}. Sabab: {reason}")
+    return None
+
+
 @require_POST
 @role_required(User.Role.COURIER)
 def courier_action(request):
@@ -523,6 +542,11 @@ def courier_action(request):
     order = Order.objects.filter(pk=_int_id(data.get("order")), courier=user).first()
     if order is None:
         return _err(_("Order not found."), 404)
+    if action == "cancel":
+        error = staff_cancel_order(user, order, data.get("reason"))
+        if error:
+            return _err(error, 409)
+        return JsonResponse({**courier_payload(user), "message": _("Order #%(id)s cancelled.") % {"id": order.pk}})
     error = perform_courier_step(user, order, action, data.get("tip"), code=data.get("code"))
     if error:
         return _err(error, 409)
@@ -679,11 +703,16 @@ def manager_action(request):
     action = data.get("action")
     site = SiteSettings.load()
     branch = branch_for(request)
-    if action in ("assign", "confirm_payment"):
+    if action in ("assign", "confirm_payment", "cancel"):
         order = Order.objects.filter(pk=_int_id(data.get("order"))).first()
         if order is None or not can_access_order(request.user, order):
             return _err(_("Order not found."), 404)
-        if action == "confirm_payment":
+        if action == "cancel":
+            error = staff_cancel_order(request.user, order, data.get("reason"))
+            if error:
+                return _err(error, 409)
+            message = _("Order #%(id)s cancelled.") % {"id": order.pk}
+        elif action == "confirm_payment":
             error = confirm_payment(order, request.user)
             if error:
                 return _err(error, 409)

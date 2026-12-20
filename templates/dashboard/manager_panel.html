@@ -132,6 +132,7 @@
                     x-text="o.courier ? gettext('Reassign') : gettext('Assign to courier')"></button>
             <span x-show="!onlineCouriers.length" class="text-xs text-amber-300">{% translate "No online couriers" %}</span>
           </div>
+          <button type="button" class="min-h-[44px] rounded-xl border border-red-500/50 px-4 text-sm font-semibold text-red-300 hover:bg-red-500/10" @click="cancelOrder(o)" :disabled="busy === o.id">✖ {% translate "Cancel order" %}</button>
         </article>
       </template>
       <p x-show="!d.orders.length" class="popup p-6 text-center text-brand-muted">{% translate "No active orders." %}</p>

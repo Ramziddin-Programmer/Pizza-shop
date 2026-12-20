@@ -88,7 +88,7 @@ msgstr "Ayol"
 msgid "Male"
 msgstr "Erkak"
 
-#: apps/accounts/models.py
+#: apps/accounts/models.py apps/dashboard/staff_views.py
 msgid "Manager"
 msgstr "Menejer"
 
@@ -268,7 +268,7 @@ msgstr "%(name)s boshqa filialda ishlaydi."
 msgid "Order #%(id)s already has a courier."
 msgstr "#%(id)s buyurtmaga kuryer allaqachon biriktirilgan."
 
-#: apps/branches/services.py apps/dashboard/views.py
+#: apps/branches/services.py apps/dashboard/staff_views.py apps/dashboard/views.py
 msgid "Order #%(id)s is already closed."
 msgstr "#%(id)s buyurtma allaqachon yakunlangan."
 
@@ -1153,6 +1153,10 @@ msgid "Only the Super Admin can edit recipes."
 msgstr "Retseptlarni faqat Super Admin o'zgartiradi."
 
 #: apps/dashboard/staff_views.py
+msgid "Order #%(id)s cancelled."
+msgstr "#%(id)s buyurtma bekor qilindi."
+
+#: apps/dashboard/staff_views.py
 msgid "Order #%(id)s is not waiting for payment."
 msgstr "#%(id)s buyurtma to'lov kutmayapti."
 
@@ -1179,6 +1183,10 @@ msgstr "To'lov tasdiqlandi"
 #: apps/dashboard/staff_views.py apps/dashboard/views.py
 msgid "Payment for order #%(id)s confirmed."
 msgstr "#%(id)s buyurtma to'lovi tasdiqlandi."
+
+#: apps/dashboard/staff_views.py
+msgid "Please write the reason for cancellation."
+msgstr "Bekor qilish sababini yozing."
 
 #: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html
 msgid "Promotion 2+1"
@@ -2775,6 +2783,10 @@ msgstr "Qabul qilish"
 msgid "Can't take it"
 msgstr "Ololmayman"
 
+#: templates/dashboard/courier.html templates/dashboard/manager_panel.html templates/dashboard/orders.html
+msgid "Cancel order"
+msgstr "Bekor qilish"
+
 #: templates/dashboard/courier.html
 msgid "Card today"
 msgstr "Bugun karta"
@@ -3222,10 +3234,6 @@ msgstr "Biriktirish"
 #: templates/dashboard/orders.html
 msgid "Back"
 msgstr "Orqaga"
-
-#: templates/dashboard/orders.html
-msgid "Cancel order"
-msgstr "Bekor qilish"
 
 #: templates/dashboard/orders.html
 msgid "Cancel order #%(id)s? The customer will be notified."

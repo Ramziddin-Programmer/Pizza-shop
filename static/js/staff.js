@@ -77,6 +77,14 @@
   }
 
   /** Umumiy: WebSocket + zaxira polling + amal yuborish */
+  // Xodim buyurtmani bekor qiladi: sababi majburiy (server ham tekshiradi)
+  function askCancel(panel, o) {
+    const reason = prompt(tf("Why are you cancelling order #%s? (required)", o.id));
+    if (reason === null) return;
+    if (reason.trim().length < 3) return Alpine.store("toast").show(t("Please write the reason for cancellation."));
+    panel.act({ action: "cancel", order: o.id, reason: reason.trim() }, o.id);
+  }
+
   function livePanel(urls, initial, intervalMs) {
     return {
       d: initial || null,
@@ -463,6 +471,9 @@
         this._fitted = false;
         this.act({ action, order: o.id, tip: this.tips[o.id] || 0, code: this.codes[o.id] || "" }, o.id);
       },
+      cancelOrder(o) {
+        askCancel(this, o);
+      },
       decline(o) {
         if (!confirm(tf("Pass order #%s to another courier?", o.id))) return;
         this.act({ action: "decline", order: o.id }, o.id);
@@ -480,6 +491,9 @@
 
     /* ================= Menejer ================= */
     Alpine.data("managerPanel", (urls, initial) => ({
+      cancelOrder(o) {
+        askCancel(this, o);
+      },
       ...livePanel(urls, initial, 8000),
       ...courierLayer(),
       seenReady: null,

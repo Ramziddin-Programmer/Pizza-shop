@@ -295,3 +295,40 @@ class RussianCourierBotTests(BotTestBase):
 
     def test_uzbek_courier_is_untouched(self):
         self.assertEqual(courier_i18n.translate("📦 Oldim", courier_i18n.courier_lang(COURIER_TG)), "📦 Oldim")
+
+
+class StaffCancelTests(FlowBase):
+    """Kuryer va menejer buyurtmani bekor qila oladi — faqat sababi bilan."""
+
+    def post(self, name, body):
+        return self.client.post(reverse(name), body, content_type="application/json")
+
+    def test_courier_cancels_own_order_with_reason(self):
+        order = self.order()
+        self.client.force_login(order.courier)
+        res = self.post("dashboard:courier_action", {"action": "cancel", "order": order.pk, "reason": " "})
+        self.assertEqual(res.status_code, 409)  # sababsiz — yo'q
+        res = self.post("dashboard:courier_action", {"action": "cancel", "order": order.pk, "reason": "Mijoz telefonni olmayapti"})
+        self.assertEqual(res.status_code, 200)
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.Status.CANCELLED)
+        self.assertIn("Mijoz telefonni olmayapti", order.status_history.order_by("-pk").first().note)
+        self.assertIn("Mijoz telefonni olmayapti", self.staff.call_args[0][1])
+
+    def test_courier_cannot_cancel_other_couriers_order(self):
+        order = self.order()
+        other = self.b if order.courier == self.a else self.a
+        self.client.force_login(other)
+        res = self.post("dashboard:courier_action", {"action": "cancel", "order": order.pk, "reason": "Boshqa sabab"})
+        self.assertEqual(res.status_code, 404)
+
+    def test_manager_cancels_with_reason(self):
+        order = self.order()
+        manager = User.objects.create_user("mgr", password="x", role=User.Role.MANAGER, branch=self.branch)
+        self.client.force_login(manager)
+        res = self.post("dashboard:manager_action", {"action": "cancel", "order": order.pk, "reason": "Masalliq tugadi"})
+        self.assertEqual(res.status_code, 200)
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.Status.CANCELLED)
+        res = self.post("dashboard:manager_action", {"action": "cancel", "order": order.pk, "reason": "Yana bir bor"})
+        self.assertEqual(res.status_code, 409)  # yopilgan buyurtma

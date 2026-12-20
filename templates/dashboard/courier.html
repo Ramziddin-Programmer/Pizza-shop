@@ -150,6 +150,7 @@
             </label>
 
             <button type="button" x-show="!o.awaitingAccept" class="courier-step mt-3" :class="'is-' + o.step" @click="step(o)" :disabled="busy === o.id" x-text="buttonLabel(o)"></button>
+            <button type="button" class="mt-2 min-h-[44px] w-full rounded-xl border border-red-500/50 px-4 text-sm font-semibold text-red-300 hover:bg-red-500/10" @click="cancelOrder(o)" :disabled="busy === o.id">✖ {% translate "Cancel order" %}</button>
           </article>
         </template>
         <p x-show="!d.orders.length" class="py-16 text-center text-brand-muted" x-text="d.online ? gettext('No orders yet. We will beep when a new one arrives 🔔') : gettext('Turn on Online to receive orders.')"></p>

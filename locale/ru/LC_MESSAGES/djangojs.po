@@ -369,6 +369,14 @@ msgid "Picked up — start the route"
 msgstr "Забран — отправляйтесь в путь"
 
 #: static/js/staff.js
+msgid "Please write the reason for cancellation."
+msgstr "Укажите причину отмены."
+
+#: static/js/staff.js
+msgid "Why are you cancelling order #%s? (required)"
+msgstr "Почему вы отменяете заказ #%s? (обязательно)"
+
+#: static/js/staff.js
 msgid "✅ Delivered"
 msgstr "✅ Доставил"
 
