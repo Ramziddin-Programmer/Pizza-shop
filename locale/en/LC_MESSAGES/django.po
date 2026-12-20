@@ -1260,7 +1260,7 @@ msgstr "You can change only your own branch's happy hours."
 msgid "Enjoy your meal!"
 msgstr "Enjoy your meal!"
 
-#: apps/notifications/push.py templates/orders/track.html
+#: apps/notifications/push.py templates/orders/track.html templates/partials/active_order_bar.html
 msgid "Order #%(id)s"
 msgstr "Order #%(id)s"
 
@@ -3610,6 +3610,14 @@ msgstr "Why do you want to cancel?"
 #: templates/partials/_resend.html
 msgid "Resend the code"
 msgstr "Resend the code"
+
+#: templates/partials/active_order_bar.html
+msgid "Code for the courier"
+msgstr "Code for the courier"
+
+#: templates/partials/active_order_bar.html
+msgid "Track"
+msgstr "Track"
 
 #: templates/partials/ai_recommendation.html
 msgid "AI recommendation"

@@ -1558,6 +1558,29 @@ document.addEventListener("alpine:init", () => {
   /* ---------------- Jonli buyurtma kuzatuvi (Yandex Eats uslubida progress-bar) ----------------
    * Faol buyurtma har 5 soniyada serverdan so'raladi (sahifa yashirin bo'lsa — to'xtaydi).
    */
+  // Har sahifa pastidagi ochiq buyurtma paneli: holatini 30 s da yangilaydi, yopilsa (yetkazildi/bekor) yashiradi
+  Alpine.data("activeOrder", (url) => ({
+    active: true,
+    label: "",
+    _timer: null,
+    init() {
+      this.label = this.$el.querySelector("[x-text]")?.textContent.trim() || "";
+      const tick = async () => {
+        if (document.hidden) return;
+        try {
+          const res = await fetch(url, { headers: { Accept: "application/json" } });
+          if (!res.ok) return;
+          const o = (await res.json()).order;
+          this.label = o.statusLabel;
+          this.active = o.active;
+          if (!o.active) clearInterval(this._timer);
+        } catch (e) { /* tarmoq uzilsa — keyingi safar */ }
+      };
+      this._timer = setInterval(tick, 30000);
+    },
+    destroy() { clearInterval(this._timer); },
+  }));
+
   Alpine.data("orderTracker", (initial) => ({
     o: initial,
     _timer: null,

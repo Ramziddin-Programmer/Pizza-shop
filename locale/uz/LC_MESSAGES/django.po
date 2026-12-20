@@ -25,12 +25,8 @@ msgid "This email is already linked to another Google account."
 msgstr "Bu email boshqa Google hisobiga bog'langan."
 
 #: apps/accounts/google_auth.py
-msgid ""
-"This email is already registered. Log in with your password first, then sign"
-" in with Google to link it."
-msgstr ""
-"Bu email allaqachon ro'yxatdan o'tgan. Avval parolingiz bilan kiring, so'ng "
-"ulash uchun Google bilan kiring."
+msgid "This email is already registered. Log in with your password first, then sign in with Google to link it."
+msgstr "Bu email allaqachon ro'yxatdan o'tgan. Avval parolingiz bilan kiring, so'ng ulash uchun Google bilan kiring."
 
 #: apps/accounts/google_auth.py
 msgid "Your Google account email is not verified."
@@ -57,11 +53,8 @@ msgid "That account is already linked to another Telegram."
 msgstr "Bu hisob boshqa Telegram'ga bog'langan."
 
 #: apps/accounts/merge.py
-msgid ""
-"This email is registered. Enter the password of that account to merge them."
-msgstr ""
-"Bu email ro'yxatdan o'tgan. Hisoblarni birlashtirish uchun o'sha hisobning "
-"parolini kiriting."
+msgid "This email is registered. Enter the password of that account to merge them."
+msgstr "Bu email ro'yxatdan o'tgan. Hisoblarni birlashtirish uchun o'sha hisobning parolini kiriting."
 
 #: apps/accounts/merge.py
 msgid "Too many attempts. Please try again in 15 minutes."
@@ -79,15 +72,11 @@ msgstr "Oshpaz"
 msgid "Cook assistant"
 msgstr "Oshpaz yordamchisi"
 
-#: apps/accounts/models.py apps/dashboard/staff_views.py
-#: templates/dashboard/courier.html templates/dashboard/orders.html
-#: templates/partials/_order_tracker.html
+#: apps/accounts/models.py apps/dashboard/staff_views.py templates/dashboard/courier.html templates/dashboard/orders.html templates/partials/_order_tracker.html
 msgid "Courier"
 msgstr "Kuryer"
 
-#: apps/accounts/models.py templates/admin/index.html
-#: templates/dashboard/admin_customers.html
-#: templates/dashboard/manager_home.html
+#: apps/accounts/models.py templates/admin/index.html templates/dashboard/admin_customers.html templates/dashboard/manager_home.html
 msgid "Customer"
 msgstr "Mijoz"
 
@@ -129,8 +118,7 @@ msgstr "Yangi kodni so'rashdan oldin biroz kuting."
 
 #: apps/accounts/otp.py
 msgid "Request limit reached (%(n)s/%(n)s per hour). Please try again later."
-msgstr ""
-"So'rovlar limiti tugadi (%(n)s/%(n)s soatiga). Keyinroq urinib ko'ring"
+msgstr "So'rovlar limiti tugadi (%(n)s/%(n)s soatiga). Keyinroq urinib ko'ring"
 
 #: apps/accounts/otp.py
 msgid "The code has expired. Request a new one."
@@ -156,8 +144,7 @@ msgstr "Jinsingizni tanlang"
 msgid "Enter your date of birth"
 msgstr "Tug'ilgan sanangizni kiriting"
 
-#: apps/accounts/phone_views.py apps/accounts/views.py apps/core/events.py
-#: apps/orders/services.py
+#: apps/accounts/phone_views.py apps/accounts/views.py apps/core/events.py apps/orders/services.py
 msgid "Enter your name"
 msgstr "Ismingizni kiriting"
 
@@ -173,8 +160,7 @@ msgstr "Yangi kod so'rang."
 msgid "This is already your phone number."
 msgstr "Bu allaqachon sizning raqamingiz."
 
-#: apps/accounts/phone_views.py apps/accounts/views.py
-#: apps/dashboard/branch_views.py
+#: apps/accounts/phone_views.py apps/accounts/views.py apps/dashboard/branch_views.py
 msgid "This phone number is already registered."
 msgstr "Bu telefon raqam allaqachon ro'yxatdan o'tgan."
 
@@ -211,24 +197,16 @@ msgid "Incorrect login or password."
 msgstr "Login yoki parol noto'g'ri."
 
 #: apps/accounts/views.py
-msgid ""
-"Only Uzbekistan numbers (+998) are supported. Enter your phone in the order "
-"form."
-msgstr ""
-"Faqat O‘zbekiston raqamlari (+998) qabul qilinadi. Telefonni buyurtma "
-"formasiga yozing."
+msgid "Only Uzbekistan numbers (+998) are supported. Enter your phone in the order form."
+msgstr "Faqat O‘zbekiston raqamlari (+998) qabul qilinadi. Telefonni buyurtma formasiga yozing."
 
 #: apps/accounts/views.py
 msgid "Open the app from the Telegram bot."
 msgstr "Ilovani Telegram bot orqali oching."
 
 #: apps/accounts/views.py
-msgid ""
-"Password reset by email is not available. Ask the Super Admin to reset your "
-"password."
-msgstr ""
-"Email orqali parolni tiklash ishlamaydi. Parolni tiklashni Super Admindan "
-"so'rang."
+msgid "Password reset by email is not available. Ask the Super Admin to reset your password."
+msgstr "Email orqali parolni tiklash ishlamaydi. Parolni tiklashni Super Admindan so'rang."
 
 #: apps/accounts/views.py
 msgid "Please share your own phone number."
@@ -255,19 +233,14 @@ msgid "This email is already registered. Log in instead."
 msgstr "Bu email allaqachon ro'yxatdan o'tgan. Tizimga kiring."
 
 #: apps/accounts/views.py
-msgid ""
-"Too many failed attempts. Please try again in 15 minutes or reset your "
-"password."
-msgstr ""
-"Juda ko'p noto'g'ri urinish. 15 daqiqadan keyin qayta urinib ko'ring yoki "
-"parolni tiklang."
+msgid "Too many failed attempts. Please try again in 15 minutes or reset your password."
+msgstr "Juda ko'p noto'g'ri urinish. 15 daqiqadan keyin qayta urinib ko'ring yoki parolni tiklang."
 
 #: apps/accounts/views.py apps/core/ratelimit.py
 msgid "Too many requests. Please wait a minute and try again."
 msgstr "So'rovlar juda ko'p. Bir daqiqa kutib, qayta urinib ko'ring."
 
-#: apps/accounts/views.py apps/core/events.py apps/dashboard/branch_views.py
-#: apps/orders/services.py
+#: apps/accounts/views.py apps/core/events.py apps/dashboard/branch_views.py apps/orders/services.py
 msgid "Use the format +998 90 123 45 67"
 msgstr "Formati: +998 90 123 45 67"
 
@@ -285,8 +258,7 @@ msgstr "%(name)s boshqa buyurtma bilan band."
 
 #: apps/branches/services.py
 msgid "%(name)s is offline — orders can be assigned only to online couriers."
-msgstr ""
-"%(name)s offline — buyurtmani faqat online kuryerga biriktirish mumkin."
+msgstr "%(name)s offline — buyurtmani faqat online kuryerga biriktirish mumkin."
 
 #: apps/branches/services.py
 msgid "%(name)s works at another branch."
@@ -309,51 +281,32 @@ msgid "You have already picked up order #%(id)s — it cannot be declined."
 msgstr "#%(id)s buyurtmani allaqachon olgansiz — endi rad etib bo'lmaydi."
 
 #: apps/catalog/inventory.py
-msgid ""
-"Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s” "
-"(ingredients ran out)."
-msgstr ""
-"Kechirasiz, “%(branch)s” filialida %(dishes)s vaqtincha yo'q (masalliq "
-"tugadi)."
+msgid "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s” (ingredients ran out)."
+msgstr "Kechirasiz, “%(branch)s” filialida %(dishes)s vaqtincha yo'q (masalliq tugadi)."
 
 #: apps/catalog/inventory.py
 msgid "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s”."
 msgstr "Kechirasiz, %(dishes)s “%(branch)s” filialida vaqtincha mavjud emas."
 
 #: apps/catalog/inventory.py
-msgid ""
-"Sorry, branch “%(branch)s” does not have enough ingredients for %(dishes)s "
-"right now. "
-msgstr ""
-"Kechirasiz, “%(branch)s” filialida hozir %(dishes)s uchun masalliq yetarli "
-"emas. Sonini kamaytiring yoki boshqa taom tanlang."
+msgid "Sorry, branch “%(branch)s” does not have enough ingredients for %(dishes)s right now. "
+msgstr "Kechirasiz, “%(branch)s” filialida hozir %(dishes)s uchun masalliq yetarli emas. Sonini kamaytiring yoki boshqa taom tanlang."
 
 #: apps/catalog/recommend.py
 msgid "Based on your taste, we picked “%(pick)s” for you!"
 msgstr "Ta'mingizga qarab siz uchun “%(pick)s” ni tanladik!"
 
 #: apps/catalog/recommend.py
-msgid ""
-"Market hit 🔥 “%(pick)s” is our customers' favourite this month. Try it — you"
-" will love it!"
-msgstr ""
-"Bozor xiti 🔥 “%(pick)s” — shu oy mijozlarimizning eng sevimli pitsasi. Tatib"
-" ko'ring — albatta yoqadi!"
+msgid "Market hit 🔥 “%(pick)s” is our customers' favourite this month. Try it — you will love it!"
+msgstr "Bozor xiti 🔥 “%(pick)s” — shu oy mijozlarimizning eng sevimli pitsasi. Tatib ko'ring — albatta yoqadi!"
 
 #: apps/catalog/recommend.py
-msgid ""
-"You love “%(fav)s” and %(tags)s flavours — according to our analysis, our "
-"“%(pick)s” pizza will definitely suit you too!"
-msgstr ""
-"Siz “%(fav)s” va %(tags)s ta'mlarni yoqtirasiz — tahlilimizga ko'ra, "
-"“%(pick)s” pitsamiz ham sizga albatta yoqadi!"
+msgid "You love “%(fav)s” and %(tags)s flavours — according to our analysis, our “%(pick)s” pizza will definitely suit you too!"
+msgstr "Siz “%(fav)s” va %(tags)s ta'mlarni yoqtirasiz — tahlilimizga ko'ra, “%(pick)s” pitsamiz ham sizga albatta yoqadi!"
 
 #: apps/catalog/recommend.py
-msgid ""
-"You often order “%(fav)s” — we think “%(pick)s” will be your next favourite!"
-msgstr ""
-"Siz ko'pincha “%(fav)s” buyurtma qilasiz — bizningcha, “%(pick)s” keyingi "
-"sevimli pitsangiz bo'ladi!"
+msgid "You often order “%(fav)s” — we think “%(pick)s” will be your next favourite!"
+msgstr "Siz ko'pincha “%(fav)s” buyurtma qilasiz — bizningcha, “%(pick)s” keyingi sevimli pitsangiz bo'ladi!"
 
 #: apps/catalog/recommend.py apps/orders/customer.py
 msgid "cm"
@@ -428,20 +381,12 @@ msgid "Added."
 msgstr "Qo'shildi."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
-"All of the following related items will be deleted:"
-msgstr ""
-"%(object_name)s \"%(escaped_object)s\" ni o'chirishni xohlaysizmi? Quyidagi "
-"bog'liq yozuvlar ham o'chiriladi:"
+msgid "Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? All of the following related items will be deleted:"
+msgstr "%(object_name)s \"%(escaped_object)s\" ni o'chirishni xohlaysizmi? Quyidagi bog'liq yozuvlar ham o'chiriladi:"
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Are you sure you want to delete the selected %(objects_name)s? All of the "
-"following objects and their related items will be deleted:"
-msgstr ""
-"Tanlangan %(objects_name)sni o'chirishni xohlaysizmi? Quyidagi yozuvlar va "
-"ularga bog'liq ma'lumotlar o'chiriladi:"
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "Tanlangan %(objects_name)sni o'chirishni xohlaysizmi? Quyidagi yozuvlar va ularga bog'liq ma'lumotlar o'chiriladi:"
 
 #: apps/core/admin_i18n.py templates/catalog/product_detail.html
 msgid "Breadcrumbs"
@@ -517,16 +462,11 @@ msgstr "Sonini yashirish"
 
 #: apps/core/admin_i18n.py
 msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
-msgstr ""
-"Bir nechtasini tanlash uchun “Ctrl” (Mac'da “Command”) tugmasini bosib "
-"turing."
+msgstr "Bir nechtasini tanlash uchun “Ctrl” (Mac'da “Command”) tugmasini bosib turing."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Items must be selected in order to perform actions on them. No items have "
-"been changed."
-msgstr ""
-"Amal bajarish uchun avval yozuvlarni tanlang. Hech narsa o'zgartirilmadi."
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "Amal bajarish uchun avval yozuvlarni tanlang. Hech narsa o'zgartirilmadi."
 
 #: apps/core/admin_i18n.py
 msgid "Log in again"
@@ -565,12 +505,8 @@ msgid "Password change"
 msgstr "Parolni o'zgartirish"
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Please enter your old password, for security’s sake, and then enter your new"
-" password twice so we can verify you typed it in correctly."
-msgstr ""
-"Xavfsizlik uchun avval eski parolni, so'ng yangi parolni ikki marta "
-"kiriting."
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Xavfsizlik uchun avval eski parolni, so'ng yangi parolni ikki marta kiriting."
 
 #: apps/core/admin_i18n.py
 msgid "Save and add another"
@@ -608,8 +544,7 @@ msgstr "Sahifadagi barcha yozuvlarni tanlash"
 msgid "Select this object for an action - {}"
 msgstr "Amal uchun tanlash — {}"
 
-#: apps/core/admin_i18n.py templates/core/home.html
-#: templates/partials/footer.html
+#: apps/core/admin_i18n.py templates/core/home.html templates/partials/footer.html
 msgid "Show all"
 msgstr "Hammasi"
 
@@ -642,41 +577,24 @@ msgid "The {name} “{obj}” was added successfully."
 msgstr "{name} “{obj}” muvaffaqiyatli qo'shildi."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was added successfully. You may add another {name} below."
-msgstr ""
-"{name} “{obj}” muvaffaqiyatli qo'shildi. Quyida yana {name} qo'shishingiz "
-"mumkin."
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} “{obj}” muvaffaqiyatli qo'shildi. Quyida yana {name} qo'shishingiz mumkin."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was added successfully. You may edit it again below."
-msgstr ""
-"{name} “{obj}” muvaffaqiyatli qo'shildi. Uni quyida yana tahrirlashingiz "
-"mumkin."
+msgid "The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr "{name} “{obj}” muvaffaqiyatli qo'shildi. Uni quyida yana tahrirlashingiz mumkin."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was changed successfully. You may add another {name} "
-"below."
-msgstr ""
-"{name} “{obj}” muvaffaqiyatli o'zgartirildi. Quyida yana {name} "
-"qo'shishingiz mumkin."
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "{name} “{obj}” muvaffaqiyatli o'zgartirildi. Quyida yana {name} qo'shishingiz mumkin."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was changed successfully. You may edit it again below."
-msgstr ""
-"{name} “{obj}” muvaffaqiyatli o'zgartirildi. Uni quyida yana tahrirlashingiz"
-" mumkin."
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” muvaffaqiyatli o'zgartirildi. Uni quyida yana tahrirlashingiz mumkin."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"This object doesn’t have a change history. It probably wasn’t added via this"
-" admin site."
-msgstr ""
-"Bu yozuvning o'zgarishlar tarixi yo'q (ehtimol u admin panel orqali "
-"qo'shilmagan)."
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "Bu yozuvning o'zgarishlar tarixi yo'q (ehtimol u admin panel orqali qo'shilmagan)."
 
 #: apps/core/admin_i18n.py
 msgid "Toggle sorting"
@@ -774,8 +692,7 @@ msgstr "guruh"
 msgid "groups"
 msgstr "Guruhlar"
 
-#: apps/dashboard/admin_views.py templates/dashboard/admin_zones.html
-#: templates/dashboard/branch_detail.html templates/dashboard/branches.html
+#: apps/dashboard/admin_views.py templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "Active"
 msgstr "Faol"
 
@@ -832,15 +749,10 @@ msgid "Review hidden."
 msgstr "Sharh yashirildi."
 
 #: apps/dashboard/admin_views.py apps/dashboard/views.py
-msgid ""
-"Sending to %(n)s customers has started. Refresh the page to see the result."
-msgstr ""
-"%(n)s ta mijozga yuborish boshlandi. Natijani ko'rish uchun sahifani "
-"yangilang."
+msgid "Sending to %(n)s customers has started. Refresh the page to see the result."
+msgstr "%(n)s ta mijozga yuborish boshlandi. Natijani ko'rish uchun sahifani yangilang."
 
-#: apps/dashboard/admin_views.py apps/dashboard/views.py
-#: templates/dashboard/admin_customers.html
-#: templates/dashboard/promotions.html
+#: apps/dashboard/admin_views.py apps/dashboard/views.py templates/dashboard/admin_customers.html templates/dashboard/promotions.html
 msgid "Telegram bot is not configured (TELEGRAM_BOT_TOKEN)."
 msgstr "Telegram bot sozlanmagan (TELEGRAM_BOT_TOKEN)."
 
@@ -896,10 +808,7 @@ msgstr "Faol (buyurtma qabul qiladi)"
 msgid "Address"
 msgstr "Manzil"
 
-#: apps/dashboard/branch_views.py apps/dashboard/forms.py
-#: templates/admin/index.html templates/dashboard/_branch_switch.html
-#: templates/dashboard/finance.html templates/dashboard/staff.html
-#: templates/partials/cart_drawer.html
+#: apps/dashboard/branch_views.py apps/dashboard/forms.py templates/admin/index.html templates/dashboard/_branch_switch.html templates/dashboard/finance.html templates/dashboard/staff.html templates/partials/cart_drawer.html
 msgid "Branch"
 msgstr "Filial"
 
@@ -959,8 +868,7 @@ msgstr "Familiya"
 msgid "Latitude"
 msgstr "Kenglik"
 
-#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html
-#: templates/dashboard/staff.html templates/partials/auth_modal.html
+#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html templates/dashboard/staff.html templates/partials/auth_modal.html
 msgid "Login"
 msgstr "Login"
 
@@ -980,8 +888,7 @@ msgstr "Ochilish vaqti"
 msgid "Order"
 msgstr "Buyurtma"
 
-#: apps/dashboard/branch_views.py templates/dashboard/admin_customers.html
-#: templates/dashboard/branch_detail.html
+#: apps/dashboard/branch_views.py templates/dashboard/admin_customers.html templates/dashboard/branch_detail.html
 msgid "Phone"
 msgstr "Telefon"
 
@@ -993,8 +900,7 @@ msgstr "Telefon (ixtiyoriy)"
 msgid "Photo deleted."
 msgstr "Rasm o'chirildi."
 
-#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html
-#: templates/dashboard/staff.html
+#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html templates/dashboard/staff.html
 msgid "Position"
 msgstr "Lavozim"
 
@@ -1018,12 +924,9 @@ msgstr "Bu login band."
 msgid "Write the position name."
 msgstr "Lavozim nomini yozing."
 
-#: apps/dashboard/branch_views.py apps/dashboard/manager_views.py
-#: apps/dashboard/staff_views.py templates/dashboard/_branch_switch.html
-#: templates/dashboard/manager_home.html
+#: apps/dashboard/branch_views.py apps/dashboard/manager_views.py apps/dashboard/staff_views.py templates/dashboard/_branch_switch.html templates/dashboard/manager_home.html
 msgid "You are not assigned to a branch yet — ask the Super Admin."
-msgstr ""
-"Siz hali filialga biriktirilmagansiz — Super Admin'ga murojaat qiling."
+msgstr "Siz hali filialga biriktirilmagansiz — Super Admin'ga murojaat qiling."
 
 #: apps/dashboard/branch_views.py
 msgid "e.g. Cashier, Cleaner"
@@ -1045,9 +948,7 @@ msgstr "«%(login)s» yangilandi."
 msgid "Abandoned cart: untouched for at least N hours"
 msgstr "Tashlab ketilgan savatcha: kamida N soat o'zgarmagan"
 
-#: apps/dashboard/forms.py apps/dashboard/manager_views.py
-#: templates/dashboard/_branch_switch.html
-#: templates/dashboard/branch_detail.html templates/dashboard/promotions.html
+#: apps/dashboard/forms.py apps/dashboard/manager_views.py templates/dashboard/_branch_switch.html templates/dashboard/branch_detail.html templates/dashboard/promotions.html
 msgid "All branches"
 msgstr "Barcha filiallar"
 
@@ -1111,8 +1012,7 @@ msgstr "Amal qilish tugashi (sana)"
 msgid "Who receives it"
 msgstr "Kimga yuboriladi"
 
-#: apps/dashboard/manager_views.py apps/dashboard/menu.py
-#: templates/admin/nav_sidebar.html
+#: apps/dashboard/manager_views.py apps/dashboard/menu.py templates/admin/nav_sidebar.html
 msgid "Dashboard"
 msgstr "Bosh panel"
 
@@ -1125,14 +1025,10 @@ msgid "“%(name)s” is on the stop-list in this branch."
 msgstr "“%(name)s” bu filialda stop-listga qo'yildi."
 
 #: apps/dashboard/manager_views.py
-msgid ""
-"“%(name)s” is stopped because ingredients ran out — restock them in "
-"Inventory."
-msgstr ""
-"“%(name)s” masalliq tugagani uchun to'xtagan — Ombor bo'limida kirim qiling."
+msgid "“%(name)s” is stopped because ingredients ran out — restock them in Inventory."
+msgstr "“%(name)s” masalliq tugagani uchun to'xtagan — Ombor bo'limida kirim qiling."
 
-#: apps/dashboard/menu.py templates/admin/base_site.html
-#: templates/dashboard/admin_panel.html
+#: apps/dashboard/menu.py templates/admin/base_site.html templates/dashboard/admin_panel.html
 msgid "Analytics"
 msgstr "Analitika"
 
@@ -1144,8 +1040,7 @@ msgstr "Audit jurnali"
 msgid "Branches"
 msgstr "Filiallar"
 
-#: apps/dashboard/menu.py templates/dashboard/branches.html
-#: templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+#: apps/dashboard/menu.py templates/dashboard/branches.html templates/dashboard/couriers.html templates/dashboard/manager_panel.html
 msgid "Couriers"
 msgstr "Kuryerlar"
 
@@ -1161,14 +1056,11 @@ msgstr "Moliya"
 msgid "Inventory"
 msgstr "Ombor"
 
-#: apps/dashboard/menu.py templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html
-#: templates/dashboard/manager_panel.html
+#: apps/dashboard/menu.py templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/manager_panel.html
 msgid "Kitchen screen"
 msgstr "Oshxona ekrani"
 
-#: apps/dashboard/menu.py templates/dashboard/couriers.html
-#: templates/dashboard/manager_panel.html
+#: apps/dashboard/menu.py templates/dashboard/couriers.html templates/dashboard/manager_panel.html
 msgid "Live map"
 msgstr "Jonli xarita"
 
@@ -1176,14 +1068,11 @@ msgstr "Jonli xarita"
 msgid "Management"
 msgstr "Boshqaruv"
 
-#: apps/dashboard/menu.py templates/dashboard/admin_products.html
-#: templates/dashboard/branch_menu.html
+#: apps/dashboard/menu.py templates/dashboard/admin_products.html templates/dashboard/branch_menu.html
 msgid "Menu & prices"
 msgstr "Menyu va narxlar"
 
-#: apps/dashboard/menu.py apps/dashboard/views.py
-#: templates/dashboard/branch_detail.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html templates/dashboard/orders.html
+#: apps/dashboard/menu.py apps/dashboard/views.py templates/dashboard/branch_detail.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/orders.html
 msgid "Orders board"
 msgstr "Buyurtmalar doskasi"
 
@@ -1191,13 +1080,11 @@ msgstr "Buyurtmalar doskasi"
 msgid "Promotions"
 msgstr "Aksiyalar"
 
-#: apps/dashboard/menu.py templates/catalog/product_detail.html
-#: templates/dashboard/admin_reviews.html
+#: apps/dashboard/menu.py templates/catalog/product_detail.html templates/dashboard/admin_reviews.html
 msgid "Reviews"
 msgstr "Sharhlar"
 
-#: apps/dashboard/menu.py templates/accounts/staff_login.html
-#: templates/dashboard/couriers.html templates/dashboard/staff.html
+#: apps/dashboard/menu.py templates/accounts/staff_login.html templates/dashboard/couriers.html templates/dashboard/staff.html
 msgid "Staff"
 msgstr "Xodimlar"
 
@@ -1243,11 +1130,9 @@ msgstr "#%(id)s buyurtma kuryeri yangilandi"
 
 #: apps/dashboard/staff_views.py
 msgid "GPS signal is too weak. Go outside or turn on high-accuracy location."
-msgstr ""
-"GPS signali juda kuchsiz. Ochiq joyga chiqing yoki yuqori aniqlikni yoqing."
+msgstr "GPS signali juda kuchsiz. Ochiq joyga chiqing yoki yuqori aniqlikni yoqing."
 
-#: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html
-#: templates/dashboard/promotions.html
+#: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html templates/dashboard/promotions.html
 msgid "Happy hours"
 msgstr "Baxtli soatlar"
 
@@ -1309,8 +1194,7 @@ msgstr "Retsept saqlandi: %(row)s"
 
 #: apps/dashboard/staff_views.py
 msgid "Too many wrong codes. Ask the manager to close order #%(id)s."
-msgstr ""
-"Kod juda ko'p marta xato kiritildi. #%(id)s buyurtmani menejer yopadi."
+msgstr "Kod juda ko'p marta xato kiritildi. #%(id)s buyurtmani menejer yopadi."
 
 #: apps/dashboard/staff_views.py
 msgid "Turn on location (GPS) first — without it you cannot start work."
@@ -1349,12 +1233,8 @@ msgid "Happy hours “%(title)s” created"
 msgstr "«%(title)s» baxtli soatlari yaratildi"
 
 #: apps/dashboard/views.py
-msgid ""
-"Only the courier can close a delivery order (“✅ Delivered” in the courier "
-"panel)."
-msgstr ""
-"Yetkazib berish buyurtmasini faqat kuryer yopadi (kuryer panelidagi “✅ "
-"Yetkazib berildi”)."
+msgid "Only the courier can close a delivery order (“✅ Delivered” in the courier panel)."
+msgstr "Yetkazib berish buyurtmasini faqat kuryer yopadi (kuryer panelidagi “✅ Yetkazib berildi”)."
 
 #: apps/dashboard/views.py
 msgid "Order #%(id)s: specify the reason for cancellation."
@@ -1362,9 +1242,7 @@ msgstr "#%(id)s buyurtma: bekor qilish sababini yozing."
 
 #: apps/dashboard/views.py
 msgid "Order #%(id)s: the status can only move forward to the next step."
-msgstr ""
-"#%(id)s buyurtma: holatni faqat keyingi bosqichga o'tkazish mumkin, orqaga "
-"qaytarib bo'lmaydi."
+msgstr "#%(id)s buyurtma: holatni faqat keyingi bosqichga o'tkazish mumkin, orqaga qaytarib bo'lmaydi."
 
 #: apps/dashboard/views.py
 msgid "Unknown status."
@@ -1382,7 +1260,7 @@ msgstr "Faqat o'z filialingizning Baxtli soatlarini o'zgartira olasiz."
 msgid "Enjoy your meal!"
 msgstr "Yoqimli ishtaha!"
 
-#: apps/notifications/push.py templates/orders/track.html
+#: apps/notifications/push.py templates/orders/track.html templates/partials/active_order_bar.html
 msgid "Order #%(id)s"
 msgstr "Buyurtma #%(id)s"
 
@@ -1402,8 +1280,7 @@ msgstr "Tayyor — olib ketishingiz mumkin"
 msgid "The courier is on the way"
 msgstr "Kuryer yo'lda"
 
-#: apps/notifications/push.py apps/orders/customer.py
-#: templates/orders/pay.html
+#: apps/notifications/push.py apps/orders/customer.py templates/orders/pay.html
 msgid "The order was cancelled."
 msgstr "Buyurtma bekor qilindi."
 
@@ -1452,12 +1329,8 @@ msgid "The account could not be deleted. Please contact us."
 msgstr "Profilni o'chirib bo'lmadi. Iltimos, biz bilan bog'laning."
 
 #: apps/orders/customer.py
-msgid ""
-"The kitchen has already started cooking or the order is paid — please call "
-"us to cancel it."
-msgstr ""
-"Oshxona tayyorlashni boshlagan yoki buyurtma to'langan — bekor qilish uchun "
-"bizga qo'ng'iroq qiling."
+msgid "The kitchen has already started cooking or the order is paid — please call us to cancel it."
+msgstr "Oshxona tayyorlashni boshlagan yoki buyurtma to'langan — bekor qilish uchun bizga qo'ng'iroq qiling."
 
 #: apps/orders/customer.py
 msgid "These dishes are no longer available."
@@ -1476,12 +1349,8 @@ msgid "You have already rated this order."
 msgstr "Siz bu buyurtmani allaqachon baholagansiz."
 
 #: apps/orders/customer.py templates/accounts/profile.html
-msgid ""
-"You have an active order. You can delete your account after it is delivered "
-"or cancelled."
-msgstr ""
-"Sizda faol buyurtma bor. Profilni u yetkazilgan yoki bekor qilingandan keyin"
-" o'chirishingiz mumkin."
+msgid "You have an active order. You can delete your account after it is delivered or cancelled."
+msgstr "Sizda faol buyurtma bor. Profilni u yetkazilgan yoki bekor qilingandan keyin o'chirishingiz mumkin."
 
 #: apps/orders/customer.py
 msgid "Your account and personal data have been deleted."
@@ -1489,9 +1358,7 @@ msgstr "Profilingiz va shaxsiy ma'lumotlaringiz o'chirildi."
 
 #: apps/orders/customer.py
 msgid "Your birth date is already set. Contact us to change it."
-msgstr ""
-"Tug'ilgan sanangiz allaqachon kiritilgan. O'zgartirish uchun biz bilan "
-"bog'laning."
+msgstr "Tug'ilgan sanangiz allaqachon kiritilgan. O'zgartirish uchun biz bilan bog'laning."
 
 #: apps/orders/customer.py
 msgid "thin dough"
@@ -1570,25 +1437,16 @@ msgid "Quantity must be between 1 and 50"
 msgstr "Soni 1 dan 50 gacha bo'lishi kerak"
 
 #: apps/orders/services.py
-msgid ""
-"Some dishes in your cart are no longer available. Please update your cart."
+msgid "Some dishes in your cart are no longer available. Please update your cart."
 msgstr "Savatchadagi ba'zi taomlar hozir mavjud emas. Savatchani yangilang."
 
 #: apps/orders/services.py
-msgid ""
-"Sorry, this address is outside our delivery zones. Choose another address or"
-" takeaway."
-msgstr ""
-"Kechirasiz, bu manzil yetkazish zonalarimizdan tashqarida. Boshqa manzil "
-"yoki olib ketishni tanlang."
+msgid "Sorry, this address is outside our delivery zones. Choose another address or takeaway."
+msgstr "Kechirasiz, bu manzil yetkazish zonalarimizdan tashqarida. Boshqa manzil yoki olib ketishni tanlang."
 
 #: apps/orders/services.py
-msgid ""
-"Sorry, we do not deliver this far (%(km)s km). Choose a closer address or "
-"takeaway."
-msgstr ""
-"Kechirasiz, bu masofaga (%(km)s km) yetkazib bermaymiz. Yaqinroq manzil yoki"
-" olib ketishni tanlang."
+msgid "Sorry, we do not deliver this far (%(km)s km). Choose a closer address or takeaway."
+msgstr "Kechirasiz, bu masofaga (%(km)s km) yetkazib bermaymiz. Yaqinroq manzil yoki olib ketishni tanlang."
 
 #: apps/orders/services.py
 msgid "Takeaway discount −%(p)s%%"
@@ -1603,12 +1461,8 @@ msgid "The free pizza is not available yet."
 msgstr "Bepul pitsa hali mavjud emas."
 
 #: apps/orders/services.py
-msgid ""
-"The nearest branch “%(closed)s” is closed at that time (working hours: "
-"%(hours)s). "
-msgstr ""
-"Eng yaqin “%(closed)s” filiali bu vaqtda yopiq (ish vaqti: %(hours)s). "
-"Buyurtmangiz ochiq “%(open)s” filialidan yetkaziladi."
+msgid "The nearest branch “%(closed)s” is closed at that time (working hours: %(hours)s). "
+msgstr "Eng yaqin “%(closed)s” filiali bu vaqtda yopiq (ish vaqti: %(hours)s). Buyurtmangiz ochiq “%(open)s” filialidan yetkaziladi."
 
 #: apps/orders/services.py
 msgid "The selected branch is not available. Please choose another branch."
@@ -1623,12 +1477,8 @@ msgid "This pizza cannot be chosen as a gift."
 msgstr "Bu pitsani sovg'a sifatida tanlab bo'lmaydi."
 
 #: apps/orders/services.py
-msgid ""
-"This table is already booked by another guest for that time. Please choose "
-"another table or time."
-msgstr ""
-"Bu stol shu vaqtga boshqa mijoz tomonidan band qilingan. Boshqa stol yoki "
-"vaqtni tanlang."
+msgid "This table is already booked by another guest for that time. Please choose another table or time."
+msgstr "Bu stol shu vaqtga boshqa mijoz tomonidan band qilingan. Boshqa stol yoki vaqtni tanlang."
 
 #: apps/orders/services.py
 msgid "Too many items in the cart"
@@ -1639,10 +1489,8 @@ msgid "We are closed at that time. Working hours: %(hours)s"
 msgstr "Bu vaqtda yopiqmiz. Ish vaqti: %(hours)s"
 
 #: apps/orders/services.py
-msgid ""
-"We are closed now. Choose a time for a pre-order. Working hours: %(hours)s"
-msgstr ""
-"Hozir yopiqmiz. Oldindan buyurtma uchun vaqt tanlang. Ish vaqti: %(hours)s"
+msgid "We are closed now. Choose a time for a pre-order. Working hours: %(hours)s"
+msgstr "Hozir yopiqmiz. Oldindan buyurtma uchun vaqt tanlang. Ish vaqti: %(hours)s"
 
 #: apps/orders/services.py templates/partials/cart_drawer.html
 msgid "Your cart is empty"
@@ -1665,12 +1513,8 @@ msgid "Order #%(id)s accepted! We will call you shortly."
 msgstr "#%(id)s buyurtma qabul qilindi! Tez orada qo'ng'iroq qilamiz."
 
 #: apps/orders/views.py
-msgid ""
-"Order #%(id)s created. Pay by card / Click — the order goes to the kitchen "
-"after the payment is confirmed."
-msgstr ""
-"#%(id)s buyurtma yaratildi. Karta / Click orqali to'lang — to'lov "
-"tasdiqlangach buyurtma oshxonaga tushadi."
+msgid "Order #%(id)s created. Pay by card / Click — the order goes to the kitchen after the payment is confirmed."
+msgstr "#%(id)s buyurtma yaratildi. Karta / Click orqali to'lang — to'lov tasdiqlangach buyurtma oshxonaga tushadi."
 
 #: apps/orders/views.py
 msgid "Pre-order #%(id)s accepted for %(time)s."
@@ -1680,8 +1524,7 @@ msgstr "#%(id)s oldindan buyurtma %(time)s ga qabul qilindi."
 msgid "Staff accounts cannot place orders. Log in with a customer account."
 msgstr "Xodim hisobidan buyurtma berib bo'lmaydi. Mijoz hisobi bilan kiring."
 
-#: templates/403.html templates/404.html templates/core/legal.html
-#: templates/orders/track.html
+#: templates/403.html templates/404.html templates/core/legal.html templates/orders/track.html
 msgid "Back to the site"
 msgstr "Saytga qaytish"
 
@@ -1690,38 +1533,24 @@ msgid "No access"
 msgstr "Ruxsat yo'q"
 
 #: templates/403.html
-msgid ""
-"This page is not available for your role. If you think this is a mistake, "
-"contact the administrator."
-msgstr ""
-"Bu sahifa sizning rolingiz uchun ochiq emas. Xato deb o'ylasangiz, "
-"administratorga murojaat qiling."
+msgid "This page is not available for your role. If you think this is a mistake, contact the administrator."
+msgstr "Bu sahifa sizning rolingiz uchun ochiq emas. Xato deb o'ylasangiz, administratorga murojaat qiling."
 
 #: templates/404.html
 msgid "The page may have been moved or deleted, or the link has a typo."
-msgstr ""
-"Sahifa ko'chirilgan yoki o'chirilgan bo'lishi mumkin, yoki havolada xato "
-"bor."
+msgstr "Sahifa ko'chirilgan yoki o'chirilgan bo'lishi mumkin, yoki havolada xato bor."
 
 #: templates/accounts/emails/password_reset_email.txt
 msgid "Hi, %(name)s!"
 msgstr "Salom, %(name)s!"
 
 #: templates/accounts/emails/password_reset_email.txt
-msgid ""
-"The link is valid for 1 hour. If you did not request this, just ignore this "
-"email: your password will not change."
-msgstr ""
-"Havola 1 soat amal qiladi. Agar siz so'ramagan bo'lsangiz, bu xatga e'tibor "
-"bermang: parolingiz o'zgarmaydi."
+msgid "The link is valid for 1 hour. If you did not request this, just ignore this email: your password will not change."
+msgstr "Havola 1 soat amal qiladi. Agar siz so'ramagan bo'lsangiz, bu xatga e'tibor bermang: parolingiz o'zgarmaydi."
 
 #: templates/accounts/emails/password_reset_email.txt
-msgid ""
-"We received a request to reset the password for your PizzaShop account. Open"
-" the link below to set a new password:"
-msgstr ""
-"PizzaShop hisobingiz parolini tiklash bo'yicha so'rov oldik. Yangi parol "
-"o'rnatish uchun quyidagi havolani oching:"
+msgid "We received a request to reset the password for your PizzaShop account. Open the link below to set a new password:"
+msgstr "PizzaShop hisobingiz parolini tiklash bo'yicha so'rov oldik. Yangi parol o'rnatish uchun quyidagi havolani oching:"
 
 #: templates/accounts/emails/password_reset_subject.txt
 msgid "%(site_name)s: reset your password"
@@ -1731,11 +1560,7 @@ msgstr "%(site_name)s: parolni tiklash"
 msgid "Current password"
 msgstr "Joriy parol"
 
-#: templates/accounts/password_change.html templates/accounts/profile.html
-#: templates/admin/base_site.html templates/dashboard/_welcome.html
-#: templates/dashboard/admin_panel.html templates/dashboard/courier.html
-#: templates/dashboard/kitchen.html templates/dashboard/panel_base.html
-#: templates/partials/navbar.html
+#: templates/accounts/password_change.html templates/accounts/profile.html templates/admin/base_site.html templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/panel_base.html templates/partials/navbar.html
 msgid "Log out"
 msgstr "Chiqish"
 
@@ -1747,8 +1572,7 @@ msgstr "Yangi parol"
 msgid "Repeat the new password"
 msgstr "Yangi parolni takrorlang"
 
-#: templates/accounts/password_change.html
-#: templates/accounts/password_reset_confirm.html
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html
 msgid "Save new password"
 msgstr "Yangi parolni saqlash"
 
@@ -1756,9 +1580,7 @@ msgstr "Yangi parolni saqlash"
 msgid "Set a new personal password"
 msgstr "Yangi shaxsiy parol o'rnating"
 
-#: templates/accounts/password_change.html
-#: templates/accounts/password_reset_confirm.html
-#: templates/accounts/staff_login.html templates/partials/_eye_toggle.html
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html templates/accounts/staff_login.html templates/partials/_eye_toggle.html
 msgid "Show password"
 msgstr "Parolni ko'rsatish"
 
@@ -1766,24 +1588,15 @@ msgstr "Parolni ko'rsatish"
 msgid "Temporary password"
 msgstr "Vaqtinchalik parol"
 
-#: templates/accounts/password_change.html
-#: templates/accounts/password_reset_confirm.html
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html
 msgid "Use at least 8 characters. Avoid common words and only numbers."
-msgstr ""
-"Kamida 8 ta belgi. Oddiy so'zlar va faqat raqamlardan iborat paroldan "
-"foydalanmang."
+msgstr "Kamida 8 ta belgi. Oddiy so'zlar va faqat raqamlardan iborat paroldan foydalanmang."
 
 #: templates/accounts/password_change.html
-msgid ""
-"You logged in with a one-time temporary password. Set your own password to "
-"continue — nobody else (not even the Super Admin) will be able to see it."
-msgstr ""
-"Siz bir martalik vaqtinchalik parol bilan kirdingiz. Davom etish uchun o'z "
-"parolingizni o'rnating — uni hech kim (hatto Super Admin ham) ko'ra olmaydi."
+msgid "You logged in with a one-time temporary password. Set your own password to continue — nobody else (not even the Super Admin) will be able to see it."
+msgstr "Siz bir martalik vaqtinchalik parol bilan kirdingiz. Davom etish uchun o'z parolingizni o'rnating — uni hech kim (hatto Super Admin ham) ko'ra olmaydi."
 
-#: templates/accounts/password_reset_complete.html
-#: templates/accounts/staff_login.html templates/partials/auth_modal.html
-#: templates/partials/navbar.html
+#: templates/accounts/password_reset_complete.html templates/accounts/staff_login.html templates/partials/auth_modal.html templates/partials/navbar.html
 msgid "Log in"
 msgstr "Kirish"
 
@@ -1804,19 +1617,14 @@ msgid "Set a new password"
 msgstr "Yangi parol o'rnating"
 
 #: templates/accounts/password_reset_confirm.html
-msgid ""
-"The reset link was already used or is more than 1 hour old. Request a new "
-"one from the login window."
-msgstr ""
-"Bu havola allaqachon ishlatilgan yoki 1 soatdan ko'proq vaqt o'tgan. Kirish "
-"oynasidan yangisini so'rang."
+msgid "The reset link was already used or is more than 1 hour old. Request a new one from the login window."
+msgstr "Bu havola allaqachon ishlatilgan yoki 1 soatdan ko'proq vaqt o'tgan. Kirish oynasidan yangisini so'rang."
 
 #: templates/accounts/password_reset_confirm.html
 msgid "This link has expired"
 msgstr "Havola muddati tugagan"
 
-#: templates/accounts/profile.html templates/catalog/product_detail.html
-#: templates/partials/ai_recommendation.html
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/partials/ai_recommendation.html
 msgid "Add to cart"
 msgstr "Savatchaga"
 
@@ -1832,9 +1640,7 @@ msgstr "Tug'ilgan sana"
 msgid "Birthday discount"
 msgstr "Tug'ilgan kun chegirmasi"
 
-#: templates/accounts/profile.html templates/dashboard/admin_customers.html
-#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html
-#: templates/dashboard/branches.html
+#: templates/accounts/profile.html templates/dashboard/admin_customers.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "Cancel"
 msgstr "Bekor qilish"
 
@@ -1870,8 +1676,7 @@ msgstr "Batafsil"
 msgid "Every %(n)sth pizza is free"
 msgstr "Har %(n)s-pitsa bepul"
 
-#: templates/accounts/profile.html templates/catalog/product_detail.html
-#: templates/partials/pizza_card.html
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/partials/pizza_card.html
 msgid "Favorites"
 msgstr "Sevimlilar"
 
@@ -1889,8 +1694,7 @@ msgstr "Menyuga o'tish"
 
 #: templates/accounts/profile.html
 msgid "Happy birthday! −%(p)s%% is applied to your orders now."
-msgstr ""
-"Tug'ilgan kuningiz bilan! Hozir buyurtmalaringizga −%(p)s%% qo'llanadi."
+msgstr "Tug'ilgan kuningiz bilan! Hozir buyurtmalaringizga −%(p)s%% qo'llanadi."
 
 #: templates/accounts/profile.html
 msgid "I understand that my account will be deleted permanently."
@@ -1937,26 +1741,18 @@ msgid "Open tracking"
 msgstr "Kuzatishni ochish"
 
 #: templates/accounts/profile.html
-msgid ""
-"Optional. If you already have a website account with this email, enter its "
-"password — your Telegram and website accounts (orders, cashback) will be "
-"merged."
-msgstr ""
-"Ixtiyoriy. Agar bu email bilan saytda hisobingiz bo'lsa, uning parolini "
-"kiriting — Telegram va sayt hisoblaringiz (buyurtmalar, keshbek) "
-"birlashtiriladi."
+msgid "Optional. If you already have a website account with this email, enter its password — your Telegram and website accounts (orders, cashback) will be merged."
+msgstr "Ixtiyoriy. Agar bu email bilan saytda hisobingiz bo'lsa, uning parolini kiriting — Telegram va sayt hisoblaringiz (buyurtmalar, keshbek) birlashtiriladi."
 
 #: templates/accounts/profile.html
 msgid "Order history"
 msgstr "Buyurtmalar tarixi"
 
-#: templates/accounts/profile.html templates/accounts/staff_login.html
-#: templates/dashboard/courier.html templates/partials/auth_modal.html
+#: templates/accounts/profile.html templates/accounts/staff_login.html templates/dashboard/courier.html templates/partials/auth_modal.html
 msgid "Password"
 msgstr "Parol"
 
-#: templates/accounts/profile.html templates/partials/auth_modal.html
-#: templates/partials/cart_drawer.html
+#: templates/accounts/profile.html templates/partials/auth_modal.html templates/partials/cart_drawer.html
 msgid "Phone number"
 msgstr "Telefon raqami"
 
@@ -1976,9 +1772,7 @@ msgstr "Parolni takrorlang"
 msgid "Same as last time"
 msgstr "O'tgan safargidek"
 
-#: templates/accounts/profile.html templates/dashboard/admin_products.html
-#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html
-#: templates/dashboard/inventory.html templates/dashboard/staff.html
+#: templates/accounts/profile.html templates/dashboard/admin_products.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/inventory.html templates/dashboard/staff.html
 msgid "Save"
 msgstr "Saqlash"
 
@@ -2011,37 +1805,18 @@ msgid "Your cashback balance of %(sum)s so'm will be lost."
 msgstr "%(sum)s so'm keshbek balansingiz yo'qoladi."
 
 #: templates/accounts/profile.html
-msgid ""
-"Your friend orders via your link — after their first order is delivered, "
-"cashback is credited to both of you."
-msgstr ""
-"Do'stingiz havolangiz orqali buyurtma beradi — uning birinchi buyurtmasi "
-"yetkazilgach, ikkalangizga keshbek tushadi."
+msgid "Your friend orders via your link — after their first order is delivered, cashback is credited to both of you."
+msgstr "Do'stingiz havolangiz orqali buyurtma beradi — uning birinchi buyurtmasi yetkazilgach, ikkalangizga keshbek tushadi."
 
 #: templates/accounts/profile.html
-msgid ""
-"Your name, phone, saved addresses, favorites, reviews and cashback balance "
-"will be deleted permanently. Your past orders remain in our accounting "
-"without your name, phone or address. This cannot be undone."
-msgstr ""
-"Ismingiz, telefoningiz, saqlangan manzillar, sevimlilar, sharhlar va keshbek"
-" balansi butunlay o'chiriladi. Oldingi buyurtmalaringiz hisob-kitobda "
-"ismingiz, telefoningiz va manzilingizsiz qoladi. Buni qaytarib bo'lmaydi."
+msgid "Your name, phone, saved addresses, favorites, reviews and cashback balance will be deleted permanently. Your past orders remain in our accounting without your name, phone or address. This cannot be undone."
+msgstr "Ismingiz, telefoningiz, saqlangan manzillar, sevimlilar, sharhlar va keshbek balansi butunlay o'chiriladi. Oldingi buyurtmalaringiz hisob-kitobda ismingiz, telefoningiz va manzilingizsiz qoladi. Buni qaytarib bo'lmaydi."
 
 #: templates/accounts/profile.html
-msgid ""
-"Your orders, cashback and Telegram bot stay linked to your profile — only "
-"the number changes."
-msgstr ""
-"Buyurtmalar, keshbek va Telegram bot profilingizda qoladi — faqat raqam "
-"almashadi."
+msgid "Your orders, cashback and Telegram bot stay linked to your profile — only the number changes."
+msgstr "Buyurtmalar, keshbek va Telegram bot profilingizda qoladi — faqat raqam almashadi."
 
-#: templates/accounts/profile.html templates/catalog/product_detail.html
-#: templates/dashboard/admin_panel.html templates/dashboard/admin_zones.html
-#: templates/dashboard/courier.html templates/dashboard/finance.html
-#: templates/dashboard/manager_home.html templates/dashboard/orders.html
-#: templates/dashboard/receipt.html templates/orders/pay.html
-#: templates/orders/track.html templates/partials/pizza_card.html
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/dashboard/admin_panel.html templates/dashboard/admin_zones.html templates/dashboard/courier.html templates/dashboard/finance.html templates/dashboard/manager_home.html templates/dashboard/orders.html templates/dashboard/receipt.html templates/orders/pay.html templates/orders/track.html templates/partials/pizza_card.html
 msgid "so'm"
 msgstr "so'm"
 
@@ -2050,14 +1825,8 @@ msgid "−%(p)s%% on orders within ±%(d)s days of your birthday."
 msgstr "Tug'ilgan kuningizdan ±%(d)s kun ichida buyurtmalarga −%(p)s%%."
 
 #: templates/accounts/staff_login.html
-msgid ""
-"After 5 wrong passwords the login is blocked for 15 minutes. Forgot your "
-"password? Ask your manager or Super Admin to reset it — you will get a one-"
-"time temporary password."
-msgstr ""
-"5 marta noto'g'ri paroldan keyin kirish 15 daqiqaga bloklanadi. Parolni "
-"unutdingizmi? Menejer yoki Super Admin'dan uni tiklashni so'rang — sizga bir"
-" martalik vaqtinchalik parol beriladi."
+msgid "After 5 wrong passwords the login is blocked for 15 minutes. Forgot your password? Ask your manager or Super Admin to reset it — you will get a one-time temporary password."
+msgstr "5 marta noto'g'ri paroldan keyin kirish 15 daqiqaga bloklanadi. Parolni unutdingizmi? Menejer yoki Super Admin'dan uni tiklashni so'rang — sizga bir martalik vaqtinchalik parol beriladi."
 
 #: templates/accounts/staff_login.html
 msgid "Control panel login"
@@ -2068,20 +1837,12 @@ msgid "Email"
 msgstr "Email"
 
 #: templates/accounts/staff_login.html
-msgid ""
-"For Super Admin, managers, couriers and kitchen staff. Customers order from "
-"the main site."
-msgstr ""
-"Super Admin, menejerlar, kuryerlar va oshxona xodimlari uchun. Mijozlar "
-"asosiy saytdan buyurtma beradi."
+msgid "For Super Admin, managers, couriers and kitchen staff. Customers order from the main site."
+msgstr "Super Admin, menejerlar, kuryerlar va oshxona xodimlari uchun. Mijozlar asosiy saytdan buyurtma beradi."
 
 #: templates/accounts/staff_login.html
-msgid ""
-"If this email belongs to an account, we have sent a reset link to it. The "
-"link is valid for 1 hour."
-msgstr ""
-"Agar bu email biror hisobga tegishli bo'lsa, unga tiklash havolasi "
-"yuborildi. Havola 1 soat amal qiladi."
+msgid "If this email belongs to an account, we have sent a reset link to it. The link is valid for 1 hour."
+msgstr "Agar bu email biror hisobga tegishli bo'lsa, unga tiklash havolasi yuborildi. Havola 1 soat amal qiladi."
 
 #: templates/accounts/staff_login.html
 msgid "Login, email or phone"
@@ -2112,19 +1873,14 @@ msgid "Super Admin? Get a password reset link by email"
 msgstr "Super Adminmisiz? Parolni tiklash havolasini email orqali oling"
 
 #: templates/accounts/staff_login.html
-msgid ""
-"You are currently signed in as %(name)s. Signing in below will switch the "
-"account."
-msgstr ""
-"Hozir siz %(name)s sifatida kirgansiz. Quyida kirsangiz, hisob almashadi."
+msgid "You are currently signed in as %(name)s. Signing in below will switch the account."
+msgstr "Hozir siz %(name)s sifatida kirgansiz. Quyida kirsangiz, hisob almashadi."
 
 #: templates/admin/base_site.html templates/dashboard/panel_base.html
 msgid "Change password"
 msgstr "Parolni o'zgartirish"
 
-#: templates/admin/base_site.html templates/catalog/product_detail.html
-#: templates/core/home.html templates/dashboard/panel_base.html
-#: templates/partials/footer.html templates/partials/navbar.html
+#: templates/admin/base_site.html templates/catalog/product_detail.html templates/core/home.html templates/dashboard/panel_base.html templates/partials/footer.html templates/partials/navbar.html
 msgid "Menu"
 msgstr "Menyu"
 
@@ -2160,8 +1916,7 @@ msgstr "Barcha bo'limlar"
 msgid "Amount"
 msgstr "Summa"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Average check"
 msgstr "O'rtacha chek"
 
@@ -2185,9 +1940,7 @@ msgstr "Hali buyurtma yo'q"
 msgid "No sales yet"
 msgstr "Hali sotuv yo'q"
 
-#: templates/admin/index.html templates/dashboard/admin_customers.html
-#: templates/dashboard/admin_panel.html templates/dashboard/courier.html
-#: templates/dashboard/finance.html templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_customers.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/finance.html templates/dashboard/manager_home.html
 msgid "Orders"
 msgstr "Buyurtmalar"
 
@@ -2195,8 +1948,7 @@ msgstr "Buyurtmalar"
 msgid "Orders excluding cancelled, so'm"
 msgstr "Bekor qilinganlarsiz, so'm"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Orders today"
 msgstr "Bugungi buyurtmalar"
 
@@ -2208,28 +1960,23 @@ msgstr "Tezkor amallar"
 msgid "Recent actions"
 msgstr "So'nggi o'zgarishlar"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Revenue"
 msgstr "Tushum"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Revenue for 14 days"
 msgstr "14 kunlik tushum"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Revenue today"
 msgstr "Bugungi tushum"
 
-#: templates/admin/index.html templates/dashboard/branch_detail.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/branch_detail.html templates/dashboard/manager_home.html
 msgid "Status"
 msgstr "Holat"
 
-#: templates/admin/index.html templates/dashboard/audit.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/audit.html templates/dashboard/manager_home.html
 msgid "Time"
 msgstr "Vaqt"
 
@@ -2245,8 +1992,7 @@ msgstr "Hammasi"
 msgid "Welcome, %(name)s"
 msgstr "Xush kelibsiz, %(name)s"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Yesterday"
 msgstr "Kecha"
 
@@ -2266,10 +2012,7 @@ msgstr "bugun"
 msgid "vs yesterday"
 msgstr "kechagiga nisbatan"
 
-#: templates/admin/nav_sidebar.html templates/core/home.html
-#: templates/dashboard/panel_base.html templates/partials/_card_options.html
-#: templates/partials/auth_modal.html templates/partials/cart_drawer.html
-#: templates/partials/pizza_card.html
+#: templates/admin/nav_sidebar.html templates/core/home.html templates/dashboard/panel_base.html templates/partials/_card_options.html templates/partials/auth_modal.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
 msgid "Close"
 msgstr "Yopish"
 
@@ -2294,9 +2037,7 @@ msgid "Sidebar"
 msgstr "Yon menyu"
 
 #: templates/base.html
-msgid ""
-"Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is "
-"free!"
+msgid "Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is free!"
 msgstr "Mazali pitsa 30 daqiqada yetkaziladi. Kuryer kechiksa, pitsa bepul!"
 
 #: templates/base.html
@@ -2307,14 +2048,11 @@ msgstr "Yuqoriga"
 msgid "The Fastest Pizza Delivery"
 msgstr "Eng tez pitsa yetkazib berish"
 
-#: templates/catalog/product_detail.html
-#: templates/partials/ai_recommendation.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/partials/ai_recommendation.html templates/partials/pizza_card.html
 msgid "Added"
 msgstr "Qo'shildi"
 
-#: templates/catalog/product_detail.html templates/partials/cart_drawer.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
 msgid "Decrease"
 msgstr "Kamaytirish"
 
@@ -2322,8 +2060,7 @@ msgstr "Kamaytirish"
 msgid "Delivery in 30 minutes"
 msgstr "30 daqiqada yetkazamiz"
 
-#: templates/catalog/product_detail.html templates/partials/cart_drawer.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
 msgid "Increase"
 msgstr "Ko'paytirish"
 
@@ -2331,8 +2068,7 @@ msgstr "Ko'paytirish"
 msgid "Ingredients"
 msgstr "Masalliqlar"
 
-#: templates/catalog/product_detail.html templates/dashboard/inventory.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/dashboard/inventory.html templates/partials/pizza_card.html
 msgid "Size"
 msgstr "O'lcham"
 
@@ -2360,8 +2096,7 @@ msgstr "30 daqiqada yetkazib berish bilan buyurtma qiling"
 msgid "reviews: %(n)s"
 msgstr "sharhlar: %(n)s"
 
-#: templates/core/home.html templates/partials/footer.html
-#: templates/partials/navbar.html
+#: templates/core/home.html templates/partials/footer.html templates/partials/navbar.html
 msgid "About us"
 msgstr "Biz haqimizda"
 
@@ -2394,8 +2129,7 @@ msgctxt "hero word 3"
 msgid "Delivery"
 msgstr "yetkazish"
 
-#: templates/core/home.html templates/partials/footer.html
-#: templates/partials/navbar.html
+#: templates/core/home.html templates/partials/footer.html templates/partials/navbar.html
 msgid "Events"
 msgstr "Tadbirlar"
 
@@ -2412,14 +2146,8 @@ msgid "Go to menu"
 msgstr "Menyuga o'tish"
 
 #: templates/core/home.html
-msgid ""
-"In just a couple of years, we have opened 6 outlets in different cities: "
-"Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the future we plan to "
-"develop the network in other major cities of Russia."
-msgstr ""
-"Bir-ikki yil ichida turli shaharlarda 6 ta filial ochdik: Qozon, "
-"Chelyabinsk, Ufa, Samara va Ijevsk. Kelajakda tarmoqni Rossiyaning boshqa "
-"yirik shaharlarida ham rivojlantirishni rejalashtirmoqdamiz."
+msgid "In just a couple of years, we have opened 6 outlets in different cities: Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the future we plan to develop the network in other major cities of Russia."
+msgstr "Bir-ikki yil ichida turli shaharlarda 6 ta filial ochdik: Qozon, Chelyabinsk, Ufa, Samara va Ijevsk. Kelajakda tarmoqni Rossiyaning boshqa yirik shaharlarida ham rivojlantirishni rejalashtirmoqdamiz."
 
 #: templates/core/home.html
 msgid "Leave a request — we will call you back"
@@ -2504,22 +2232,12 @@ msgid "The Fastest"
 msgstr "Eng tez"
 
 #: templates/core/home.html
-msgid ""
-"The kitchen of each outlet is at least 400–500 square meters, with hundreds "
-"of employees working smoothly to receive, prepare, pack and deliver customer"
-" orders on time."
-msgstr ""
-"Har bir filial oshxonasi kamida 400–500 kv. metr. Yuzlab xodimlar "
-"buyurtmalarni o'z vaqtida qabul qilish, tayyorlash, qadoqlash va yetkazish "
-"uchun uyg'un ishlaydi."
+msgid "The kitchen of each outlet is at least 400–500 square meters, with hundreds of employees working smoothly to receive, prepare, pack and deliver customer orders on time."
+msgstr "Har bir filial oshxonasi kamida 400–500 kv. metr. Yuzlab xodimlar buyurtmalarni o'z vaqtida qabul qilish, tayyorlash, qadoqlash va yetkazish uchun uyg'un ishlaydi."
 
 #: templates/core/home.html
-msgid ""
-"There are regular events in our pizzeria that let you eat delicious food for"
-" a lower price!"
-msgstr ""
-"Pitseriyamizda muntazam aksiyalar o'tkaziladi: mazali taomlarni arzonroq "
-"narxda tatib ko'ring!"
+msgid "There are regular events in our pizzeria that let you eat delicious food for a lower price!"
+msgstr "Pitseriyamizda muntazam aksiyalar o'tkaziladi: mazali taomlarni arzonroq narxda tatib ko'ring!"
 
 #: templates/core/home.html templates/partials/footer.html
 msgid "To order"
@@ -2538,14 +2256,10 @@ msgid "Watch cooking process video"
 msgstr "Tayyorlash jarayoni videosini ko'rish"
 
 #: templates/core/home.html
-msgid ""
-"We will deliver juicy pizza for your family in 30 minutes. If the courier is"
-" late,"
-msgstr ""
-"Oilangiz uchun mazali pitsani 30 daqiqada yetkazamiz. Kuryer kechiksa,"
+msgid "We will deliver juicy pizza for your family in 30 minutes. If the courier is late,"
+msgstr "Oilangiz uchun mazali pitsani 30 daqiqada yetkazamiz. Kuryer kechiksa,"
 
-#: templates/core/home.html templates/partials/auth_modal.html
-#: templates/partials/cart_drawer.html
+#: templates/core/home.html templates/partials/auth_modal.html templates/partials/cart_drawer.html
 msgid "Your name"
 msgstr "Ismingiz"
 
@@ -2565,8 +2279,7 @@ msgstr "Ommaviy oferta"
 msgid "Version %(v)s · updated %(d)s"
 msgstr "Versiya %(v)s · yangilangan: %(d)s"
 
-#: templates/dashboard/_branch_switch.html
-#: templates/dashboard/branch_detail.html templates/dashboard/branches.html
+#: templates/dashboard/_branch_switch.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "inactive"
 msgstr "faol emas"
 
@@ -2574,8 +2287,7 @@ msgstr "faol emas"
 msgid "Table #%(n)s, guests: %(g)s"
 msgstr "%(n)s-stol, mehmonlar: %(g)s"
 
-#: templates/dashboard/_order_location.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/_order_location.html templates/partials/cart_drawer.html
 msgid "Takeaway"
 msgstr "Olib ketish"
 
@@ -2583,9 +2295,7 @@ msgstr "Olib ketish"
 msgid "Approve"
 msgstr "Tasdiqlash"
 
-#: templates/dashboard/_review_card.html templates/dashboard/admin_zones.html
-#: templates/dashboard/branches.html templates/dashboard/inventory.html
-#: templates/dashboard/promotions.html templates/dashboard/staff.html
+#: templates/dashboard/_review_card.html templates/dashboard/admin_zones.html templates/dashboard/branches.html templates/dashboard/inventory.html templates/dashboard/promotions.html templates/dashboard/staff.html
 msgid "Delete"
 msgstr "O'chirish"
 
@@ -2597,9 +2307,7 @@ msgstr "Sharh o'chirilsinmi?"
 msgid "Hide"
 msgstr "Yashirish"
 
-#: templates/dashboard/_welcome.html templates/dashboard/admin_panel.html
-#: templates/dashboard/courier.html templates/dashboard/manager_home.html
-#: templates/dashboard/staff_home.html
+#: templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/manager_home.html templates/dashboard/staff_home.html
 msgid "Welcome, %(role)s!"
 msgstr "Xush kelibsiz, %(role)s!"
 
@@ -2612,12 +2320,8 @@ msgid "By the number of delivered orders, then by amount spent."
 msgstr "Yetkazilgan buyurtmalar soni, so'ng sarflangan summa bo'yicha."
 
 #: templates/dashboard/admin_customers.html
-msgid ""
-"Dear {name}, thank you for being with us! Today you get 20 percent off with "
-"code TOP20 🍕"
-msgstr ""
-"Hurmatli {name}, biz bilan bo'lganingiz uchun rahmat! Bugun TOP20 kodi bilan"
-" sizga −20% chegirma 🍕"
+msgid "Dear {name}, thank you for being with us! Today you get 20 percent off with code TOP20 🍕"
+msgstr "Hurmatli {name}, biz bilan bo'lganingiz uchun rahmat! Bugun TOP20 kodi bilan sizga −20% chegirma 🍕"
 
 #: templates/dashboard/admin_customers.html
 msgid "Last order"
@@ -2716,12 +2420,8 @@ msgid "In stock"
 msgstr "Mavjud"
 
 #: templates/dashboard/admin_products.html
-msgid ""
-"Prices, photos and availability. Names and descriptions are edited in the "
-"Django admin."
-msgstr ""
-"Narxlar, rasmlar va mavjudlik. Nomlar va tavsiflar Django admin'da "
-"tahrirlanadi."
+msgid "Prices, photos and availability. Names and descriptions are edited in the Django admin."
+msgstr "Narxlar, rasmlar va mavjudlik. Nomlar va tavsiflar Django admin'da tahrirlanadi."
 
 #: templates/dashboard/admin_products.html
 msgid "Shown on the site"
@@ -2755,9 +2455,7 @@ msgstr "Tozalash"
 msgid "Delete the zone?"
 msgstr "Zona o'chirilsinmi?"
 
-#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html
-#: templates/dashboard/branches.html templates/dashboard/manager_panel.html
-#: templates/dashboard/staff.html
+#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html templates/dashboard/manager_panel.html templates/dashboard/staff.html
 msgid "Edit"
 msgstr "Tahrirlash"
 
@@ -2778,12 +2476,8 @@ msgid "General threshold, 0 — off. A zone can have its own."
 msgstr "Umumiy chegara, 0 — o'chiq. Har bir zonada alohida bo'lishi mumkin."
 
 #: templates/dashboard/admin_zones.html
-msgid ""
-"If at least one active zone exists, we deliver only inside zones, at the "
-"zone price. Without zones the distance tariffs are used."
-msgstr ""
-"Kamida bitta faol zona bo'lsa, faqat zonalar ichiga, zona narxida "
-"yetkazamiz. Zonalar bo'lmasa — masofa tariflari ishlaydi."
+msgid "If at least one active zone exists, we deliver only inside zones, at the zone price. Without zones the distance tariffs are used."
+msgstr "Kamida bitta faol zona bo'lsa, faqat zonalar ichiga, zona narxida yetkazamiz. Zonalar bo'lmasa — masofa tariflari ishlaydi."
 
 #: templates/dashboard/admin_zones.html
 msgid "New zone"
@@ -2830,13 +2524,8 @@ msgid "Who"
 msgstr "Kim"
 
 #: templates/dashboard/audit.html
-msgid ""
-"Who logged in, who created staff, who reset a password, who changed a price "
-"or an order — with IP and time. Records cannot be edited or deleted."
-msgstr ""
-"Kim kirdi, kim xodim qo'shdi, kim parolni tikladi, kim narx yoki buyurtmani "
-"o'zgartirdi — IP va vaqti bilan. Yozuvlarni tahrirlab yoki o'chirib "
-"bo'lmaydi."
+msgid "Who logged in, who created staff, who reset a password, who changed a price or an order — with IP and time. Records cannot be edited or deleted."
+msgstr "Kim kirdi, kim xodim qo'shdi, kim parolni tikladi, kim narx yoki buyurtmani o'zgartirdi — IP va vaqti bilan. Yozuvlarni tahrirlab yoki o'chirib bo'lmaydi."
 
 #: templates/dashboard/audit.html
 msgid "Who, object, IP…"
@@ -2862,20 +2551,15 @@ msgstr "Filialning barcha xodimlari"
 msgid "All time"
 msgstr "Butun davr"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
-#: templates/dashboard/staff.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/couriers.html templates/dashboard/staff.html
 msgid "Blocked"
 msgstr "Bloklangan"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/finance.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html
 msgid "Card / Click"
 msgstr "Karta / Click"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/finance.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html templates/partials/cart_drawer.html
 msgid "Cash"
 msgstr "Naqd pul"
 
@@ -2895,18 +2579,13 @@ msgstr "Mijozlardan yig'ilgan, hali kassaga topshirilmagan."
 msgid "Couriers of this branch on the map"
 msgstr "Filial kuryerlari xaritada"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/finance.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html
 msgid "Delivered orders"
 msgstr "Yetkazilgan buyurtmalar"
 
 #: templates/dashboard/branch_detail.html
-msgid ""
-"Drag the 📍 marker or click on the map to set the new branch location, then "
-"press Save."
-msgstr ""
-"📍 belgisini suring yoki xaritani bosib filialning yangi joyini tanlang, "
-"so'ng \"Saqlash\" ni bosing."
+msgid "Drag the 📍 marker or click on the map to set the new branch location, then press Save."
+msgstr "📍 belgisini suring yoki xaritani bosib filialning yangi joyini tanlang, so'ng \"Saqlash\" ni bosing."
 
 #: templates/dashboard/branch_detail.html
 msgid "Last login"
@@ -2916,8 +2595,7 @@ msgstr "Oxirgi kirish"
 msgid "Manage staff"
 msgstr "Xodimlarni boshqarish"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/manager_home.html
+#: templates/dashboard/branch_detail.html templates/dashboard/manager_home.html
 msgid "Manager panel"
 msgstr "Menejer paneli"
 
@@ -2925,8 +2603,7 @@ msgstr "Menejer paneli"
 msgid "Name"
 msgstr "Ism"
 
-#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
-#: templates/dashboard/manager_panel.html
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html templates/dashboard/manager_panel.html
 msgid "No couriers yet."
 msgstr "Hali kuryer yo'q."
 
@@ -2938,9 +2615,7 @@ msgstr "Hali buyurtmalar yo'q."
 msgid "No staff yet."
 msgstr "Hali xodim yo'q."
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
-#: templates/dashboard/staff.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/couriers.html templates/dashboard/staff.html
 msgid "Offline"
 msgstr "Offline"
 
@@ -2968,8 +2643,7 @@ msgstr "Jami tushum"
 msgid "temporary password"
 msgstr "vaqtinchalik parol"
 
-#: templates/dashboard/branch_menu.html templates/dashboard/receipt.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/branch_menu.html templates/dashboard/receipt.html templates/partials/cart_drawer.html
 msgid "Dishes"
 msgstr "Taomlar"
 
@@ -2994,14 +2668,8 @@ msgid "Only stopped"
 msgstr "Faqat to'xtatilganlar"
 
 #: templates/dashboard/branch_menu.html
-msgid ""
-"Prices are the same for the whole network and are set by the Super Admin. "
-"Here you can temporarily take a dish off the menu in your branch (stop-list)"
-" and bring it back."
-msgstr ""
-"Narxlar butun tarmoq uchun bir xil, ularni Super Admin belgilaydi. Bu yerda "
-"taomni o'z filialingizda vaqtincha menyudan olib qo'yishingiz (stop-list) va"
-" qaytarishingiz mumkin."
+msgid "Prices are the same for the whole network and are set by the Super Admin. Here you can temporarily take a dish off the menu in your branch (stop-list) and bring it back."
+msgstr "Narxlar butun tarmoq uchun bir xil, ularni Super Admin belgilaydi. Bu yerda taomni o'z filialingizda vaqtincha menyudan olib qo'yishingiz (stop-list) va qaytarishingiz mumkin."
 
 #: templates/dashboard/branch_menu.html
 msgid "Put on the stop-list"
@@ -3068,12 +2736,8 @@ msgid "Delete the branch?"
 msgstr "Filial o'chirilsinmi?"
 
 #: templates/dashboard/branches.html
-msgid ""
-"Delivery orders automatically go to the branch nearest to the customer, and "
-"to the nearest free courier of that branch."
-msgstr ""
-"Yetkazish buyurtmalari avtomatik ravishda mijozga eng yaqin filialga va shu "
-"filialning eng yaqin bo'sh kuryeriga tushadi."
+msgid "Delivery orders automatically go to the branch nearest to the customer, and to the nearest free courier of that branch."
+msgstr "Yetkazish buyurtmalari avtomatik ravishda mijozga eng yaqin filialga va shu filialning eng yaqin bo'sh kuryeriga tushadi."
 
 #: templates/dashboard/branches.html
 msgid "Location on the map — click to place the branch"
@@ -3152,12 +2816,8 @@ msgid "If you do not answer in time, the order goes to another courier."
 msgstr "Vaqtida javob bermasangiz, buyurtma boshqa kuryerga o'tadi."
 
 #: templates/dashboard/courier.html
-msgid ""
-"Location access is blocked. Allow location for this site in the browser "
-"settings (🔒 next to the address), then press the button again."
-msgstr ""
-"Joylashuvga ruxsat berilmagan. Brauzer sozlamalarida (manzil yonidagi 🔒) shu"
-" sayt uchun joylashuvga ruxsat bering va tugmani qayta bosing."
+msgid "Location access is blocked. Allow location for this site in the browser settings (🔒 next to the address), then press the button again."
+msgstr "Joylashuvga ruxsat berilmagan. Brauzer sozlamalarida (manzil yonidagi 🔒) shu sayt uchun joylashuvga ruxsat bering va tugmani qayta bosing."
 
 #: templates/dashboard/courier.html
 msgid "My deliveries"
@@ -3172,15 +2832,10 @@ msgid "No deliveries yet."
 msgstr "Hali yetkazmalar yo'q."
 
 #: templates/dashboard/courier.html
-msgid ""
-"Orders are assigned to the courier nearest to the branch, so the system "
-"needs your location. Without GPS no orders will come to you."
-msgstr ""
-"Buyurtmalar filialga eng yaqin kuryerga beriladi, shuning uchun tizimga "
-"joylashuvingiz kerak. GPS'siz sizga buyurtma tushmaydi."
+msgid "Orders are assigned to the courier nearest to the branch, so the system needs your location. Without GPS no orders will come to you."
+msgstr "Buyurtmalar filialga eng yaqin kuryerga beriladi, shuning uchun tizimga joylashuvingiz kerak. GPS'siz sizga buyurtma tushmaydi."
 
-#: templates/dashboard/courier.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_panel.html
+#: templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_panel.html
 msgid "Print receipt"
 msgstr "Chekni chop etish"
 
@@ -3193,12 +2848,8 @@ msgid "The panel is locked until GPS is on"
 msgstr "GPS yoqilmaguncha panel bloklangan"
 
 #: templates/dashboard/courier.html
-msgid ""
-"This browser cannot share location. Open the panel in Chrome or Safari on "
-"your phone."
-msgstr ""
-"Bu brauzer joylashuvni bera olmaydi. Panelni telefoningizdagi Chrome yoki "
-"Safari'da oching."
+msgid "This browser cannot share location. Open the panel in Chrome or Safari on your phone."
+msgstr "Bu brauzer joylashuvni bera olmaydi. Panelni telefoningizdagi Chrome yoki Safari'da oching."
 
 #: templates/dashboard/courier.html
 msgid "Tip (optional)"
@@ -3234,8 +2885,7 @@ msgstr "Kuryer daromadi"
 
 #: templates/dashboard/courier_detail.html
 msgid "Courier earned = delivery fees + tips from delivered orders."
-msgstr ""
-"Kuryer daromadi = yetkazilgan buyurtmalarning yetkazish haqi + choy puli."
+msgstr "Kuryer daromadi = yetkazilgan buyurtmalarning yetkazish haqi + choy puli."
 
 #: templates/dashboard/courier_detail.html
 msgid "Current shift"
@@ -3254,12 +2904,8 @@ msgid "Hired %(d)s"
 msgstr "Ishga olingan: %(d)s"
 
 #: templates/dashboard/courier_detail.html
-msgid ""
-"No shifts yet. A shift is recorded when the courier presses “Start work” and"
-" ends with “Finish work”."
-msgstr ""
-"Hali smena yo'q. Smena kuryer “Ishni boshlash” ni bosganda boshlanadi va "
-"“Ishni tugatish” bilan yopiladi."
+msgid "No shifts yet. A shift is recorded when the courier presses “Start work” and ends with “Finish work”."
+msgstr "Hali smena yo'q. Smena kuryer “Ishni boshlash” ni bosganda boshlanadi va “Ishni tugatish” bilan yopiladi."
 
 #: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
 msgid "Order total"
@@ -3310,11 +2956,8 @@ msgid "Couriers: %(n)s"
 msgstr "Kuryerlar: %(n)s"
 
 #: templates/dashboard/couriers.html
-msgid ""
-"Hire a courier in the Staff section — they will appear here right away."
-msgstr ""
-"“Xodimlar” bo'limida kuryerni ishga oling — u darhol shu yerda paydo "
-"bo'ladi."
+msgid "Hire a courier in the Staff section — they will appear here right away."
+msgstr "“Xodimlar” bo'limida kuryerni ishga oling — u darhol shu yerda paydo bo'ladi."
 
 #: templates/dashboard/couriers.html
 msgid "No couriers yet"
@@ -3356,18 +2999,13 @@ msgstr "Hali filiallar yo'q."
 msgid "Revenue of delivered orders: cash and card / Click separately."
 msgstr "Yetkazilgan buyurtmalar tushumi: naqd va karta / Click alohida."
 
-#: templates/dashboard/finance.html templates/orders/track.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/finance.html templates/orders/track.html templates/partials/cart_drawer.html
 msgid "Total"
 msgstr "Jami"
 
 #: templates/dashboard/finance.html
-msgid ""
-"When a courier delivers a cash order, the amount is added to their balance. "
-"Accept the money and press the button."
-msgstr ""
-"Kuryer naqd buyurtmani yetkazganda summa uning hisobiga qo'shiladi. Pulni "
-"qabul qilib, tugmani bosing."
+msgid "When a courier delivers a cash order, the amount is added to their balance. Accept the money and press the button."
+msgstr "Kuryer naqd buyurtmani yetkazganda summa uning hisobiga qo'shiladi. Pulni qabul qilib, tugmani bosing."
 
 #: templates/dashboard/finance.html
 msgid "cash orders not handed over"
@@ -3390,32 +3028,16 @@ msgid "Dish"
 msgstr "Taom"
 
 #: templates/dashboard/inventory.html
-msgid ""
-"Each branch has its own stock. When the cook starts an order, the "
-"ingredients of its recipe are written off from that branch (for example, a "
-"pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient "
-"runs out, the dishes that use it go to this branch's stop-list automatically"
-" and come back after restocking."
-msgstr ""
-"Har bir filialning o'z ombori bor. Oshpaz buyurtmani tayyorlay boshlaganda "
-"retseptdagi masalliqlar o'sha filial omboridan ayriladi (masalan, 300 g "
-"pomidorli pitsa ombordan 300 g pomidor kamaytiradi). Masalliq tugasa, uni "
-"ishlatadigan taomlar shu filialda avtomatik stop-listga tushadi va kirimdan "
-"keyin o'zi qaytadi."
+msgid "Each branch has its own stock. When the cook starts an order, the ingredients of its recipe are written off from that branch (for example, a pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient runs out, the dishes that use it go to this branch's stop-list automatically and come back after restocking."
+msgstr "Har bir filialning o'z ombori bor. Oshpaz buyurtmani tayyorlay boshlaganda retseptdagi masalliqlar o'sha filial omboridan ayriladi (masalan, 300 g pomidorli pitsa ombordan 300 g pomidor kamaytiradi). Masalliq tugasa, uni ishlatadigan taomlar shu filialda avtomatik stop-listga tushadi va kirimdan keyin o'zi qaytadi."
 
 #: templates/dashboard/inventory.html
 msgid "Enough"
 msgstr "Yetarli"
 
 #: templates/dashboard/inventory.html
-msgid ""
-"How much of each ingredient one portion of a dish takes. Leave the size "
-"empty — the line applies to all sizes; a line for a specific size takes "
-"priority. Extra toppings are written off by their “extra portion”."
-msgstr ""
-"Taomning bitta porsiyasiga qancha masalliq ketadi. O'lcham bo'sh bo'lsa — "
-"qator barcha o'lchamlarga tegishli; aniq o'lcham uchun qator ustun turadi. "
-"Qo'shimcha masalliqlar “qo'shimcha porsiya” bo'yicha ayriladi."
+msgid "How much of each ingredient one portion of a dish takes. Leave the size empty — the line applies to all sizes; a line for a specific size takes priority. Extra toppings are written off by their “extra portion”."
+msgstr "Taomning bitta porsiyasiga qancha masalliq ketadi. O'lcham bo'sh bo'lsa — qator barcha o'lchamlarga tegishli; aniq o'lcham uchun qator ustun turadi. Qo'shimcha masalliqlar “qo'shimcha porsiya” bo'yicha ayriladi."
 
 #: templates/dashboard/inventory.html
 msgid "Ingredient"
@@ -3522,12 +3144,8 @@ msgid "accepted, cooking, ready, on the way"
 msgstr "qabul qilingan, tayyorlanmoqda, tayyor, yo'lda"
 
 #: templates/dashboard/manager_panel.html
-msgid ""
-"Check the branch card. When the money arrives, confirm — the order goes to "
-"the kitchen and the nearest courier."
-msgstr ""
-"Filial kartasini tekshiring. Pul tushganda tasdiqlang — buyurtma oshxonaga "
-"va eng yaqin kuryerga tushadi."
+msgid "Check the branch card. When the money arrives, confirm — the order goes to the kitchen and the nearest courier."
+msgstr "Filial kartasini tekshiring. Pul tushganda tasdiqlang — buyurtma oshxonaga va eng yaqin kuryerga tushadi."
 
 #: templates/dashboard/manager_panel.html
 msgid "Choose a courier"
@@ -3594,11 +3212,8 @@ msgid "running now"
 msgstr "hozir ishlayapti"
 
 #: templates/dashboard/orders.html
-msgid ""
-"Active orders. When the status changes, the customer gets a Telegram message"
-" from the bot."
-msgstr ""
-"Faol buyurtmalar. Holat o‘zgarganda mijozga botdan Telegram xabari boradi."
+msgid "Active orders. When the status changes, the customer gets a Telegram message from the bot."
+msgstr "Faol buyurtmalar. Holat o‘zgarganda mijozga botdan Telegram xabari boradi."
 
 #: templates/dashboard/orders.html
 msgid "Assign"
@@ -3649,26 +3264,16 @@ msgid "Yes, cancel"
 msgstr "Ha, bekor qilish"
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Counted with default settings, only customers with Telegram. Saved carts in "
-"total: %(a)s, customers with 3+ orders: %(r)s."
-msgstr ""
-"Standart sozlamalar bilan, faqat Telegramga ulangan mijozlar hisoblangan. "
-"Jami saqlangan savatchalar: %(a)s, 3+ buyurtmali mijozlar: %(r)s."
+msgid "Counted with default settings, only customers with Telegram. Saved carts in total: %(a)s, customers with 3+ orders: %(r)s."
+msgstr "Standart sozlamalar bilan, faqat Telegramga ulangan mijozlar hisoblangan. Jami saqlangan savatchalar: %(a)s, 3+ buyurtmali mijozlar: %(r)s."
 
 #: templates/dashboard/promotions.html
 msgid "Create happy hours"
 msgstr "Baxtli soatlarni yaratish"
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Discounts that switch on automatically on the chosen days and hours "
-"(Tashkent time). If several apply, the biggest one wins; takeaway discount "
-"and happy hours do not add up."
-msgstr ""
-"Tanlangan kun va soatlarda avtomatik yoqiladigan chegirmalar (Toshkent "
-"vaqti). Bir nechtasi to'g'ri kelsa, eng kattasi qo'llanadi; olib ketish "
-"chegirmasi va baxtli soatlar qo'shilmaydi."
+msgid "Discounts that switch on automatically on the chosen days and hours (Tashkent time). If several apply, the biggest one wins; takeaway discount and happy hours do not add up."
+msgstr "Tanlangan kun va soatlarda avtomatik yoqiladigan chegirmalar (Toshkent vaqti). Bir nechtasi to'g'ri kelsa, eng kattasi qo'llanadi; olib ketish chegirmasi va baxtli soatlar qo'shilmaydi."
 
 #: templates/dashboard/promotions.html
 msgid "No happy hours yet."
@@ -3679,12 +3284,8 @@ msgid "Nothing sent yet."
 msgstr "Hali hech narsa yuborilmagan."
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Only managers and the super admin can change these. Customers see the result"
-" in the cart."
-msgstr ""
-"Buni faqat menejer va super admin o'zgartira oladi. Mijozlar natijani "
-"savatchada ko'radi."
+msgid "Only managers and the super admin can change these. Customers see the result in the cart."
+msgstr "Buni faqat menejer va super admin o'zgartira oladi. Mijozlar natijani savatchada ko'radi."
 
 #: templates/dashboard/promotions.html
 msgid "Send the message now?"
@@ -3695,12 +3296,8 @@ msgid "Send via Telegram"
 msgstr "Telegram orqali yuborish"
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Sent by the bot to customers who connected Telegram. Use {name} for the "
-"customer's name and {cart} for the dishes left in their cart."
-msgstr ""
-"Bot Telegramga ulangan mijozlarga yuboradi. {name} — mijoz ismi, {cart} — "
-"savatchada qolgan taomlar."
+msgid "Sent by the bot to customers who connected Telegram. Use {name} for the customer's name and {cart} for the dishes left in their cart."
+msgstr "Bot Telegramga ulangan mijozlarga yuboradi. {name} — mijoz ismi, {cart} — savatchada qolgan taomlar."
 
 #: templates/dashboard/promotions.html
 msgid "Set by the Super Admin"
@@ -3786,8 +3383,7 @@ msgstr "Stol"
 msgid "Thank you! Enjoy your meal!"
 msgstr "Rahmat! Yoqimli ishtaha!"
 
-#: templates/dashboard/receipt.html templates/orders/pay.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/receipt.html templates/orders/pay.html templates/partials/cart_drawer.html
 msgid "Track the order"
 msgstr "Buyurtmani kuzatish"
 
@@ -3805,20 +3401,15 @@ msgstr "Nusxa olish"
 
 #: templates/dashboard/staff.html
 msgid "Couriers, cooks, waiters and other staff of your branch."
-msgstr ""
-"Filialingizning kuryerlari, oshpazlari, ofitsiantlari va boshqa xodimlari."
+msgstr "Filialingizning kuryerlari, oshpazlari, ofitsiantlari va boshqa xodimlari."
 
 #: templates/dashboard/staff.html
 msgid "Create"
 msgstr "Yaratish"
 
 #: templates/dashboard/staff.html
-msgid ""
-"Create managers and staff for any branch. Choose a branch to see its full "
-"staff list."
-msgstr ""
-"Istalgan filial uchun menejer va xodim yarating. To'liq ro'yxatni ko'rish "
-"uchun filialni tanlang."
+msgid "Create managers and staff for any branch. Choose a branch to see its full staff list."
+msgstr "Istalgan filial uchun menejer va xodim yarating. To'liq ro'yxatni ko'rish uchun filialni tanlang."
 
 #: templates/dashboard/staff.html
 msgid "Delete the account?"
@@ -3845,32 +3436,20 @@ msgid "Reset password"
 msgstr "Parolni tiklash"
 
 #: templates/dashboard/staff.html
-msgid ""
-"Reset the password? The employee will get a new one-time password and old "
-"sessions will be closed."
-msgstr ""
-"Parol tiklansinmi? Xodimga yangi bir martalik parol beriladi va eski "
-"sessiyalar yopiladi."
+msgid "Reset the password? The employee will get a new one-time password and old sessions will be closed."
+msgstr "Parol tiklansinmi? Xodimga yangi bir martalik parol beriladi va eski sessiyalar yopiladi."
 
 #: templates/dashboard/staff.html
 msgid "Staff login page"
 msgstr "Xodimlar kirish sahifasi"
 
 #: templates/dashboard/staff.html
-msgid ""
-"The system generates a one-time temporary password. The employee sets a "
-"personal password on first login."
-msgstr ""
-"Tizim bir martalik vaqtinchalik parol yaratadi. Xodim birinchi kirishda "
-"shaxsiy parol o'rnatadi."
+msgid "The system generates a one-time temporary password. The employee sets a personal password on first login."
+msgstr "Tizim bir martalik vaqtinchalik parol yaratadi. Xodim birinchi kirishda shaxsiy parol o'rnatadi."
 
 #: templates/dashboard/staff.html
-msgid ""
-"This password is shown only once and is not stored anywhere — hand it to the"
-" employee now. On first login they must set their own password."
-msgstr ""
-"Bu parol faqat bir marta ko'rsatiladi va hech qayerda saqlanmaydi — uni "
-"hozir xodimga bering. Birinchi kirishda u o'z parolini o'rnatishi shart."
+msgid "This password is shown only once and is not stored anywhere — hand it to the employee now. On first login they must set their own password."
+msgstr "Bu parol faqat bir marta ko'rsatiladi va hech qayerda saqlanmaydi — uni hozir xodimga bering. Birinchi kirishda u o'z parolini o'rnatishi shart."
 
 #: templates/dashboard/staff.html
 msgid "Unblock"
@@ -3897,12 +3476,8 @@ msgid "Amount to pay"
 msgstr "To'lanadigan summa"
 
 #: templates/orders/pay.html
-msgid ""
-"Card details for this branch are not set yet. Our operator will call you to "
-"arrange the payment."
-msgstr ""
-"Bu filial uchun karta ma'lumotlari hali kiritilmagan. Operatorimiz to'lov "
-"uchun sizga qo'ng'iroq qiladi."
+msgid "Card details for this branch are not set yet. Our operator will call you to arrange the payment."
+msgstr "Bu filial uchun karta ma'lumotlari hali kiritilmagan. Operatorimiz to'lov uchun sizga qo'ng'iroq qiladi."
 
 #: templates/orders/pay.html
 msgid "I have paid"
@@ -3929,17 +3504,12 @@ msgid "Payment for order #%(id)s"
 msgstr "#%(id)s buyurtma to'lovi"
 
 #: templates/orders/pay.html
-msgid ""
-"Press after the transfer — the manager will check the card and confirm."
+msgid "Press after the transfer — the manager will check the card and confirm."
 msgstr "O'tkazmadan keyin bosing — menejer kartani tekshirib tasdiqlaydi."
 
 #: templates/orders/pay.html
-msgid ""
-"Thank you! The manager is checking the payment. As soon as it is confirmed, "
-"the order goes to the kitchen."
-msgstr ""
-"Rahmat! Menejer to'lovni tekshirmoqda. Tasdiqlanishi bilan buyurtma "
-"oshxonaga tushadi."
+msgid "Thank you! The manager is checking the payment. As soon as it is confirmed, the order goes to the kitchen."
+msgstr "Rahmat! Menejer to'lovni tekshirmoqda. Tasdiqlanishi bilan buyurtma oshxonaga tushadi."
 
 #: templates/orders/pay.html
 msgid "Transfer to the card"
@@ -3970,12 +3540,8 @@ msgid "Questions about the order?"
 msgstr "Buyurtma bo'yicha savol bormi?"
 
 #: templates/orders/track.html
-msgid ""
-"Tell this code to the courier when you receive the order. Do not share it "
-"before that."
-msgstr ""
-"Buyurtmani qo'lingizga olganingizda bu kodni kuryerga ayting. Undan oldin "
-"hech kimga bermang."
+msgid "Tell this code to the courier when you receive the order. Do not share it before that."
+msgstr "Buyurtmani qo'lingizga olganingizda bu kodni kuryerga ayting. Undan oldin hech kimga bermang."
 
 #: templates/orders/track.html templates/partials/cart_drawer.html
 msgid "Your order"
@@ -4045,6 +3611,14 @@ msgstr "Nega bekor qilmoqchisiz?"
 msgid "Resend the code"
 msgstr "Kodni qayta yuborish"
 
+#: templates/partials/active_order_bar.html
+msgid "Code for the courier"
+msgstr "Kuryerga aytiladigan kod"
+
+#: templates/partials/active_order_bar.html
+msgid "Track"
+msgstr "Kuzatish"
+
 #: templates/partials/ai_recommendation.html
 msgid "AI recommendation"
 msgstr "AI tavsiyasi"
@@ -4054,16 +3628,8 @@ msgid "just for you"
 msgstr "siz uchun maxsus"
 
 #: templates/partials/auth_modal.html
-msgid ""
-"By continuing you agree to our <a href=\"%(offer_url)s\" target=\"_blank\" "
-"class=\"underline hover:text-white\">Terms</a> and <a "
-"href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-"
-"white\">Privacy Policy</a>."
-msgstr ""
-"Davom etish orqali siz <a href=\"%(offer_url)s\" target=\"_blank\" "
-"class=\"underline hover:text-white\">Ommaviy oferta</a> va <a "
-"href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-"
-"white\">Maxfiylik siyosati</a>ga rozilik bildirasiz."
+msgid "By continuing you agree to our <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Terms</a> and <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+msgstr "Davom etish orqali siz <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Ommaviy oferta</a> va <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Maxfiylik siyosati</a>ga rozilik bildirasiz."
 
 #: templates/partials/auth_modal.html
 msgid "Change"
@@ -4112,11 +3678,8 @@ msgid "Gender"
 msgstr "Jinsi"
 
 #: templates/partials/auth_modal.html
-msgid ""
-"Get <span class=\"text-white\">%(percent)s%% cashback</span> on every order."
-msgstr ""
-"Har bir buyurtmadan <span class=\"text-white\">%(percent)s%% keshbek</span> "
-"oling."
+msgid "Get <span class=\"text-white\">%(percent)s%% cashback</span> on every order."
+msgstr "Har bir buyurtmadan <span class=\"text-white\">%(percent)s%% keshbek</span> oling."
 
 #: templates/partials/auth_modal.html
 msgid "Smart redirect"
@@ -4128,19 +3691,12 @@ msgid "Staff"
 msgstr "Xodimlar"
 
 #: templates/partials/auth_modal.html
-msgid ""
-"Super Admin, manager, kitchen and couriers sign in with the login and "
-"password given by the administrator."
-msgstr ""
-"Super Admin, menejer, oshxona va kuryerlar administrator bergan login va "
-"parol bilan kiradi."
+msgid "Super Admin, manager, kitchen and couriers sign in with the login and password given by the administrator."
+msgstr "Super Admin, menejer, oshxona va kuryerlar administrator bergan login va parol bilan kiradi."
 
 #: templates/partials/auth_modal.html
-msgid ""
-"This number has not been used for a long time — a new clean profile will be "
-"opened for you."
-msgstr ""
-"Bu raqam uzoq vaqt ishlatilmagan — siz uchun yangi toza profil ochiladi."
+msgid "This number has not been used for a long time — a new clean profile will be opened for you."
+msgstr "Bu raqam uzoq vaqt ishlatilmagan — siz uchun yangi toza profil ochiladi."
 
 #: templates/partials/auth_modal.html
 msgid "We sent an SMS code to"
@@ -4180,12 +3736,8 @@ msgid "Add to your order"
 msgstr "Buyurtmangizga qo'shing"
 
 #: templates/partials/cart_drawer.html
-msgid ""
-"After placing the order you will see the branch card number / Click link. "
-"The order goes to the kitchen once the payment is confirmed."
-msgstr ""
-"Buyurtmadan keyin filial karta raqami / Click havolasi ko'rsatiladi. To'lov "
-"tasdiqlangach buyurtma oshxonaga tushadi."
+msgid "After placing the order you will see the branch card number / Click link. The order goes to the kitchen once the payment is confirmed."
+msgstr "Buyurtmadan keyin filial karta raqami / Click havolasi ko'rsatiladi. To'lov tasdiqlangach buyurtma oshxonaga tushadi."
 
 #: templates/partials/cart_drawer.html
 msgid "Apply"
@@ -4200,16 +3752,8 @@ msgid "Book a table"
 msgstr "Dasturxon band qilish"
 
 #: templates/partials/cart_drawer.html
-msgid ""
-"By placing the order you accept the <a href=\"%(offer_url)s\" "
-"target=\"_blank\" class=\"underline hover:text-white\">public offer</a> and "
-"the <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline "
-"hover:text-white\">Privacy Policy</a>."
-msgstr ""
-"Buyurtma berish orqali siz <a href=\"%(offer_url)s\" target=\"_blank\" "
-"class=\"underline hover:text-white\">ommaviy oferta</a> va <a "
-"href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-"
-"white\">maxfiylik siyosati</a> shartlarini qabul qilasiz."
+msgid "By placing the order you accept the <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">public offer</a> and the <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+msgstr "Buyurtma berish orqali siz <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">ommaviy oferta</a> va <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">maxfiylik siyosati</a> shartlarini qabul qilasiz."
 
 #: templates/partials/cart_drawer.html
 msgid "Card"
@@ -4308,12 +3852,8 @@ msgid "Search street or landmark"
 msgstr "Ko'cha yoki mo'ljalni qidiring"
 
 #: templates/partials/cart_drawer.html
-msgid ""
-"Some dishes are temporarily unavailable at branch “{branch}”. Remove them or"
-" choose another branch."
-msgstr ""
-"Ba'zi taomlar “{branch}” filialida vaqtincha yo'q. Ularni olib tashlang yoki"
-" boshqa filialni tanlang."
+msgid "Some dishes are temporarily unavailable at branch “{branch}”. Remove them or choose another branch."
+msgstr "Ba'zi taomlar “{branch}” filialida vaqtincha yo'q. Ularni olib tashlang yoki boshqa filialni tanlang."
 
 #: templates/partials/cart_drawer.html
 msgid "Table number"

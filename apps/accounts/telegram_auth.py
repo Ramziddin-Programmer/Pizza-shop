@@ -132,11 +132,6 @@ def _update_profile(user: User, tg: dict) -> None:
         user.save(update_fields=changed)
 
 
-SITE_ACCOUNT_PHONE_MESSAGE = (
-    "Bu telefon raqami saytdagi profilga tegishli. Saytga parolingiz bilan kiring va "
-    "\"Telegram orqali kirish\" tugmasini bosing — profillar ulanadi."
-)
-
 
 def link_telegram_user(tg: dict, phone: str | None = None, current: User | None = None) -> User:
     """Foydalanuvchi va uning buyurtmalari — bitta tranzaksiyada."""
@@ -151,9 +146,8 @@ def _link_telegram_user(tg: dict, phone: str | None = None, current: User | None
     Telegram foydalanuvchisini bazadagi profilga bog'laydi (parolsiz):
     0) `current` — saytga parol bilan kirib turgan mijoz: Telegram shu profilga ulanadi (egalik parol bilan isbotlangan);
     1) telegram_id bo'yicha topiladi;
-    2) telefon berilgan bo'lsa (botda kontakt ulashilganda) — shu telefonli PAROLSIZ profil bilan birlashtiriladi.
-       Parolli sayt profiliga telefon orqali ulanmaydi: saytda telefon tasdiqlanmaydi, begona odam
-       boshqaning raqami bilan ro'yxatdan o'tib, uning Telegramini o'z profiliga "tortib" olishi mumkin edi;
+    2) telefon berilgan bo'lsa (botda kontakt ulashilganda) — shu telefonli sayt profiliga ulanadi; Telegram
+       profilida buyurtma/savatcha bo'lsa, ular sayt profiliga ko'chiriladi (merge_into);
     3) hech biri bo'lmasa — yangi mijoz profili yaratiladi.
     """
     tg_id = int(tg["id"])
@@ -180,17 +174,21 @@ def _link_telegram_user(tg: dict, phone: str | None = None, current: User | None
             # Raqam 180+ kun nofaol: operator uni yangi odamga bergan — eski profil arxivlanadi, yangisi toza
             recycle_phone(owner)
             owner = None
-        # Sayt profili telefoni SMS bilan tasdiqlangan bo'lsa — Telegram kontakti (u ham imzolangan) bilan avtomatik
-        # sinxronlanadi: ikkala tomonda ham raqam egaligi isbotlangan. Tasdiqlanmagan parolli profilga ulanmaydi.
-        if owner and owner.pk != getattr(user, "pk", None) and owner.has_usable_password() and not owner.phone_verified_at:
-            raise TelegramAuthError(SITE_ACCOUNT_PHONE_MESSAGE)
+        # Sayt profili shu telefon raqami bilan bo'lsa — Telegram kontakti (Telegram raqamni tasdiqlagan) unga ulanadi:
+        # mijozning sayt va bot buyurtmalari, savatchasi bitta profilda (egasining qarori, 2026-12-20).
+        # Eslatma: saytda telefon SMS bilan tasdiqlanmagan bo'lsa, begona odam boshqaning raqami bilan profil ochib
+        # qo'ygan bo'lishi mumkin — xavfsizroq yo'l: saytdagi ro'yxatdan o'tishda SMS kod (PHONE_VERIFICATION_REQUIRED).
         if owner and user and owner.pk != user.pk:
             if owner.telegram_id and owner.telegram_id != tg_id:
                 raise TelegramAuthError("Bu telefon raqami boshqa Telegram akkauntiga bog'langan.")
-            if not _is_stub(user):
-                raise TelegramAuthError("Bu telefon raqami boshqa profilga tegishli. Operatorga murojaat qiling.")
-            user.delete()  # bo'sh Telegram profili o'rniga sayt profili ishlatiladi
-            user = None
+            if _is_stub(user):
+                user.delete()  # bo'sh Telegram profili o'rniga sayt profili ishlatiladi
+                user = None
+            else:
+                # Telegram profilida buyurtmalar/savatcha bor — hammasi sayt profiliga ko'chiriladi, hech narsa yo'qolmaydi
+                from .merge import merge_into
+
+                user = merge_into(user, owner)
         if owner and user is None:
             if owner.telegram_id and owner.telegram_id != tg_id:
                 raise TelegramAuthError("Bu telefon raqami boshqa Telegram akkauntiga bog'langan.")

@@ -1,0 +1,19 @@
+{% load i18n %}{% if active_order_bar and request.resolver_match.view_name != "orders:track" %}
+{# Ochiq buyurtmalar: mijoz sahifadan chiqib ketsa ham buyurtmasini va kuryer kodini shu yerdan topadi (har 30 s yangilanadi). #}
+<div class="fixed inset-x-0 bottom-0 z-[70] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none">
+  <div class="mx-auto flex max-w-xl flex-col gap-2">
+    {% for o in active_order_bar %}
+    <a href="{{ o.url }}" x-data="activeOrder('{% url 'orders:status' o.public_id %}')"
+       x-show="active" class="pointer-events-auto flex min-h-[56px] items-center gap-3 rounded-2xl border border-brand/40 bg-[#1b1512]/95 px-4 py-2 text-white shadow-2xl backdrop-blur transition hover:border-brand">
+      <span class="text-2xl" aria-hidden="true">🍕</span>
+      <span class="min-w-0 flex-1">
+        <span class="block text-sm font-semibold">{% blocktranslate with id=o.id %}Order #{{ id }}{% endblocktranslate %}</span>
+        <span class="block truncate text-sm text-brand-light" x-text="label">{{ o.status_label }}</span>
+        {% if o.code %}<span class="block text-sm">{% translate "Code for the courier" %}: <b class="tracking-widest">{{ o.code }}</b></span>{% endif %}
+      </span>
+      <span class="shrink-0 whitespace-nowrap rounded-xl bg-brand px-3 py-2 text-sm font-semibold">{% translate "Track" %} →</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

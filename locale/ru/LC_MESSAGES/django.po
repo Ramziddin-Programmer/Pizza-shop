@@ -25,12 +25,8 @@ msgid "This email is already linked to another Google account."
 msgstr "Этот email уже привязан к другому аккаунту Google."
 
 #: apps/accounts/google_auth.py
-msgid ""
-"This email is already registered. Log in with your password first, then sign"
-" in with Google to link it."
-msgstr ""
-"Этот email уже зарегистрирован. Сначала войдите с паролем, затем войдите "
-"через Google, чтобы привязать его."
+msgid "This email is already registered. Log in with your password first, then sign in with Google to link it."
+msgstr "Этот email уже зарегистрирован. Сначала войдите с паролем, затем войдите через Google, чтобы привязать его."
 
 #: apps/accounts/google_auth.py
 msgid "Your Google account email is not verified."
@@ -57,11 +53,8 @@ msgid "That account is already linked to another Telegram."
 msgstr "Этот аккаунт уже привязан к другому Telegram."
 
 #: apps/accounts/merge.py
-msgid ""
-"This email is registered. Enter the password of that account to merge them."
-msgstr ""
-"Этот email уже зарегистрирован. Введите пароль этого аккаунта, чтобы "
-"объединить их."
+msgid "This email is registered. Enter the password of that account to merge them."
+msgstr "Этот email уже зарегистрирован. Введите пароль этого аккаунта, чтобы объединить их."
 
 #: apps/accounts/merge.py
 msgid "Too many attempts. Please try again in 15 minutes."
@@ -79,15 +72,11 @@ msgstr "Повар"
 msgid "Cook assistant"
 msgstr "Помощник повара"
 
-#: apps/accounts/models.py apps/dashboard/staff_views.py
-#: templates/dashboard/courier.html templates/dashboard/orders.html
-#: templates/partials/_order_tracker.html
+#: apps/accounts/models.py apps/dashboard/staff_views.py templates/dashboard/courier.html templates/dashboard/orders.html templates/partials/_order_tracker.html
 msgid "Courier"
 msgstr "Курьер"
 
-#: apps/accounts/models.py templates/admin/index.html
-#: templates/dashboard/admin_customers.html
-#: templates/dashboard/manager_home.html
+#: apps/accounts/models.py templates/admin/index.html templates/dashboard/admin_customers.html templates/dashboard/manager_home.html
 msgid "Customer"
 msgstr "Клиент"
 
@@ -155,8 +144,7 @@ msgstr "Выберите пол"
 msgid "Enter your date of birth"
 msgstr "Укажите дату рождения"
 
-#: apps/accounts/phone_views.py apps/accounts/views.py apps/core/events.py
-#: apps/orders/services.py
+#: apps/accounts/phone_views.py apps/accounts/views.py apps/core/events.py apps/orders/services.py
 msgid "Enter your name"
 msgstr "Введите имя"
 
@@ -172,8 +160,7 @@ msgstr "Запросите новый код."
 msgid "This is already your phone number."
 msgstr "Это уже ваш номер телефона."
 
-#: apps/accounts/phone_views.py apps/accounts/views.py
-#: apps/dashboard/branch_views.py
+#: apps/accounts/phone_views.py apps/accounts/views.py apps/dashboard/branch_views.py
 msgid "This phone number is already registered."
 msgstr "Этот номер телефона уже зарегистрирован."
 
@@ -210,24 +197,16 @@ msgid "Incorrect login or password."
 msgstr "Неверный логин или пароль."
 
 #: apps/accounts/views.py
-msgid ""
-"Only Uzbekistan numbers (+998) are supported. Enter your phone in the order "
-"form."
-msgstr ""
-"Поддерживаются только номера Узбекистана (+998). Укажите телефон в форме "
-"заказа."
+msgid "Only Uzbekistan numbers (+998) are supported. Enter your phone in the order form."
+msgstr "Поддерживаются только номера Узбекистана (+998). Укажите телефон в форме заказа."
 
 #: apps/accounts/views.py
 msgid "Open the app from the Telegram bot."
 msgstr "Откройте приложение через Telegram-бота."
 
 #: apps/accounts/views.py
-msgid ""
-"Password reset by email is not available. Ask the Super Admin to reset your "
-"password."
-msgstr ""
-"Восстановление пароля по email недоступно. Попросите Супер Админа сбросить "
-"пароль."
+msgid "Password reset by email is not available. Ask the Super Admin to reset your password."
+msgstr "Восстановление пароля по email недоступно. Попросите Супер Админа сбросить пароль."
 
 #: apps/accounts/views.py
 msgid "Please share your own phone number."
@@ -254,19 +233,14 @@ msgid "This email is already registered. Log in instead."
 msgstr "Этот email уже зарегистрирован. Войдите в аккаунт."
 
 #: apps/accounts/views.py
-msgid ""
-"Too many failed attempts. Please try again in 15 minutes or reset your "
-"password."
-msgstr ""
-"Слишком много неудачных попыток. Повторите через 15 минут или восстановите "
-"пароль."
+msgid "Too many failed attempts. Please try again in 15 minutes or reset your password."
+msgstr "Слишком много неудачных попыток. Повторите через 15 минут или восстановите пароль."
 
 #: apps/accounts/views.py apps/core/ratelimit.py
 msgid "Too many requests. Please wait a minute and try again."
 msgstr "Слишком много запросов. Подождите минуту и попробуйте снова."
 
-#: apps/accounts/views.py apps/core/events.py apps/dashboard/branch_views.py
-#: apps/orders/services.py
+#: apps/accounts/views.py apps/core/events.py apps/dashboard/branch_views.py apps/orders/services.py
 msgid "Use the format +998 90 123 45 67"
 msgstr "Формат: +998 90 123 45 67"
 
@@ -307,51 +281,32 @@ msgid "You have already picked up order #%(id)s — it cannot be declined."
 msgstr "Вы уже забрали заказ #%(id)s — отказаться нельзя."
 
 #: apps/catalog/inventory.py
-msgid ""
-"Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s” "
-"(ingredients ran out)."
-msgstr ""
-"Извините, %(dishes)s временно недоступно в филиале «%(branch)s» (закончились"
-" ингредиенты)."
+msgid "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s” (ingredients ran out)."
+msgstr "Извините, %(dishes)s временно недоступно в филиале «%(branch)s» (закончились ингредиенты)."
 
 #: apps/catalog/inventory.py
 msgid "Sorry, %(dishes)s is temporarily unavailable at branch “%(branch)s”."
 msgstr "Извините, %(dishes)s временно недоступно в филиале «%(branch)s»."
 
 #: apps/catalog/inventory.py
-msgid ""
-"Sorry, branch “%(branch)s” does not have enough ingredients for %(dishes)s "
-"right now. "
-msgstr ""
-"Извините, в филиале «%(branch)s» сейчас не хватает ингредиентов для "
-"%(dishes)s. Уменьшите количество или выберите другое блюдо."
+msgid "Sorry, branch “%(branch)s” does not have enough ingredients for %(dishes)s right now. "
+msgstr "Извините, в филиале «%(branch)s» сейчас не хватает ингредиентов для %(dishes)s. Уменьшите количество или выберите другое блюдо."
 
 #: apps/catalog/recommend.py
 msgid "Based on your taste, we picked “%(pick)s” for you!"
 msgstr "По вашему вкусу мы выбрали для вас «%(pick)s»!"
 
 #: apps/catalog/recommend.py
-msgid ""
-"Market hit 🔥 “%(pick)s” is our customers' favourite this month. Try it — you"
-" will love it!"
-msgstr ""
-"Хит продаж 🔥 «%(pick)s» — любимая пицца наших клиентов в этом месяце. "
-"Попробуйте — вам точно понравится!"
+msgid "Market hit 🔥 “%(pick)s” is our customers' favourite this month. Try it — you will love it!"
+msgstr "Хит продаж 🔥 «%(pick)s» — любимая пицца наших клиентов в этом месяце. Попробуйте — вам точно понравится!"
 
 #: apps/catalog/recommend.py
-msgid ""
-"You love “%(fav)s” and %(tags)s flavours — according to our analysis, our "
-"“%(pick)s” pizza will definitely suit you too!"
-msgstr ""
-"Вы любите «%(fav)s» и вкусы: %(tags)s — по нашему анализу, пицца «%(pick)s» "
-"вам тоже обязательно понравится!"
+msgid "You love “%(fav)s” and %(tags)s flavours — according to our analysis, our “%(pick)s” pizza will definitely suit you too!"
+msgstr "Вы любите «%(fav)s» и вкусы: %(tags)s — по нашему анализу, пицца «%(pick)s» вам тоже обязательно понравится!"
 
 #: apps/catalog/recommend.py
-msgid ""
-"You often order “%(fav)s” — we think “%(pick)s” will be your next favourite!"
-msgstr ""
-"Вы часто заказываете «%(fav)s» — думаем, «%(pick)s» станет вашей следующей "
-"любимой пиццей!"
+msgid "You often order “%(fav)s” — we think “%(pick)s” will be your next favourite!"
+msgstr "Вы часто заказываете «%(fav)s» — думаем, «%(pick)s» станет вашей следующей любимой пиццей!"
 
 #: apps/catalog/recommend.py apps/orders/customer.py
 msgid "cm"
@@ -426,20 +381,12 @@ msgid "Added."
 msgstr "Добавлено."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
-"All of the following related items will be deleted:"
-msgstr ""
-"Вы уверены, что хотите удалить %(object_name)s \"%(escaped_object)s\"? Все "
-"следующие связанные объекты также будут удалены:"
+msgid "Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? All of the following related items will be deleted:"
+msgstr "Вы уверены, что хотите удалить %(object_name)s \"%(escaped_object)s\"? Все следующие связанные объекты также будут удалены:"
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Are you sure you want to delete the selected %(objects_name)s? All of the "
-"following objects and their related items will be deleted:"
-msgstr ""
-"Вы уверены, что хотите удалить %(objects_name)s? Все следующие объекты и "
-"связанные с ними элементы будут удалены:"
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "Вы уверены, что хотите удалить %(objects_name)s? Все следующие объекты и связанные с ними элементы будут удалены:"
 
 #: apps/core/admin_i18n.py templates/catalog/product_detail.html
 msgid "Breadcrumbs"
@@ -515,17 +462,11 @@ msgstr "Скрыть счётчики"
 
 #: apps/core/admin_i18n.py
 msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
-msgstr ""
-"Удерживайте “Control“ (или “Command“ на Mac), чтобы выбрать несколько "
-"значений."
+msgstr "Удерживайте “Control“ (или “Command“ на Mac), чтобы выбрать несколько значений."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Items must be selected in order to perform actions on them. No items have "
-"been changed."
-msgstr ""
-"Чтобы произвести действия над объектами, необходимо их выбрать. Объекты не "
-"были изменены."
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "Чтобы произвести действия над объектами, необходимо их выбрать. Объекты не были изменены."
 
 #: apps/core/admin_i18n.py
 msgid "Log in again"
@@ -564,12 +505,8 @@ msgid "Password change"
 msgstr "Изменение пароля"
 
 #: apps/core/admin_i18n.py
-msgid ""
-"Please enter your old password, for security’s sake, and then enter your new"
-" password twice so we can verify you typed it in correctly."
-msgstr ""
-"В целях безопасности, пожалуйста, введите свой старый пароль, затем введите "
-"новый пароль дважды, чтобы мы могли убедиться в правильности написания."
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "В целях безопасности, пожалуйста, введите свой старый пароль, затем введите новый пароль дважды, чтобы мы могли убедиться в правильности написания."
 
 #: apps/core/admin_i18n.py
 msgid "Save and add another"
@@ -607,8 +544,7 @@ msgstr "Выбрать все объекты на этой странице, ч�
 msgid "Select this object for an action - {}"
 msgstr "Выбрать этот объект, чтобы применить к нему действие - {}"
 
-#: apps/core/admin_i18n.py templates/core/home.html
-#: templates/partials/footer.html
+#: apps/core/admin_i18n.py templates/core/home.html templates/partials/footer.html
 msgid "Show all"
 msgstr "Все"
 
@@ -641,39 +577,24 @@ msgid "The {name} “{obj}” was added successfully."
 msgstr "{name} \"{obj}\" был успешно добавлен."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was added successfully. You may add another {name} below."
-msgstr ""
-"{name} “{obj}“ был успешно добавлен. Вы можете добавить еще один {name} "
-"ниже."
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} “{obj}“ был успешно добавлен. Вы можете добавить еще один {name} ниже."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was added successfully. You may edit it again below."
-msgstr ""
-"{name} “{obj}” успешно добавлен(а). Вы можете отредактировать его ещё раз "
-"ниже."
+msgid "The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr "{name} “{obj}” успешно добавлен(а). Вы можете отредактировать его ещё раз ниже."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was changed successfully. You may add another {name} "
-"below."
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
 msgstr "{name} “{obj}“ был изменен. Вы можете добавить еще один {name} ниже."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"The {name} “{obj}” was changed successfully. You may edit it again below."
-msgstr ""
-"{name} “{obj}“ был изменен успешно. Вы можете отредактировать его снова "
-"ниже."
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}“ был изменен успешно. Вы можете отредактировать его снова ниже."
 
 #: apps/core/admin_i18n.py
-msgid ""
-"This object doesn’t have a change history. It probably wasn’t added via this"
-" admin site."
-msgstr ""
-"Данный объект не имеет истории изменений. Возможно, он был добавлен не через"
-" данный административный сайт."
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "Данный объект не имеет истории изменений. Возможно, он был добавлен не через данный административный сайт."
 
 #: apps/core/admin_i18n.py
 msgid "Toggle sorting"
@@ -771,8 +692,7 @@ msgstr "группа"
 msgid "groups"
 msgstr "Группы"
 
-#: apps/dashboard/admin_views.py templates/dashboard/admin_zones.html
-#: templates/dashboard/branch_detail.html templates/dashboard/branches.html
+#: apps/dashboard/admin_views.py templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "Active"
 msgstr "Активна"
 
@@ -829,15 +749,10 @@ msgid "Review hidden."
 msgstr "Отзыв скрыт."
 
 #: apps/dashboard/admin_views.py apps/dashboard/views.py
-msgid ""
-"Sending to %(n)s customers has started. Refresh the page to see the result."
-msgstr ""
-"Отправка %(n)s клиентам началась. Обновите страницу, чтобы увидеть "
-"результат."
+msgid "Sending to %(n)s customers has started. Refresh the page to see the result."
+msgstr "Отправка %(n)s клиентам началась. Обновите страницу, чтобы увидеть результат."
 
-#: apps/dashboard/admin_views.py apps/dashboard/views.py
-#: templates/dashboard/admin_customers.html
-#: templates/dashboard/promotions.html
+#: apps/dashboard/admin_views.py apps/dashboard/views.py templates/dashboard/admin_customers.html templates/dashboard/promotions.html
 msgid "Telegram bot is not configured (TELEGRAM_BOT_TOKEN)."
 msgstr "Telegram-бот не настроен (TELEGRAM_BOT_TOKEN)."
 
@@ -893,10 +808,7 @@ msgstr "Активен (принимает заказы)"
 msgid "Address"
 msgstr "Адрес"
 
-#: apps/dashboard/branch_views.py apps/dashboard/forms.py
-#: templates/admin/index.html templates/dashboard/_branch_switch.html
-#: templates/dashboard/finance.html templates/dashboard/staff.html
-#: templates/partials/cart_drawer.html
+#: apps/dashboard/branch_views.py apps/dashboard/forms.py templates/admin/index.html templates/dashboard/_branch_switch.html templates/dashboard/finance.html templates/dashboard/staff.html templates/partials/cart_drawer.html
 msgid "Branch"
 msgstr "Филиал"
 
@@ -956,8 +868,7 @@ msgstr "Фамилия"
 msgid "Latitude"
 msgstr "Широта"
 
-#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html
-#: templates/dashboard/staff.html templates/partials/auth_modal.html
+#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html templates/dashboard/staff.html templates/partials/auth_modal.html
 msgid "Login"
 msgstr "Логин"
 
@@ -977,8 +888,7 @@ msgstr "Открывается в"
 msgid "Order"
 msgstr "Заказ"
 
-#: apps/dashboard/branch_views.py templates/dashboard/admin_customers.html
-#: templates/dashboard/branch_detail.html
+#: apps/dashboard/branch_views.py templates/dashboard/admin_customers.html templates/dashboard/branch_detail.html
 msgid "Phone"
 msgstr "Телефон"
 
@@ -990,8 +900,7 @@ msgstr "Телефон (необязательно)"
 msgid "Photo deleted."
 msgstr "Фото удалено."
 
-#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html
-#: templates/dashboard/staff.html
+#: apps/dashboard/branch_views.py templates/dashboard/branch_detail.html templates/dashboard/staff.html
 msgid "Position"
 msgstr "Должность"
 
@@ -1015,9 +924,7 @@ msgstr "Этот логин занят."
 msgid "Write the position name."
 msgstr "Укажите название должности."
 
-#: apps/dashboard/branch_views.py apps/dashboard/manager_views.py
-#: apps/dashboard/staff_views.py templates/dashboard/_branch_switch.html
-#: templates/dashboard/manager_home.html
+#: apps/dashboard/branch_views.py apps/dashboard/manager_views.py apps/dashboard/staff_views.py templates/dashboard/_branch_switch.html templates/dashboard/manager_home.html
 msgid "You are not assigned to a branch yet — ask the Super Admin."
 msgstr "Вы ещё не привязаны к филиалу — обратитесь к Супер-админу."
 
@@ -1041,9 +948,7 @@ msgstr "«%(login)s» обновлён."
 msgid "Abandoned cart: untouched for at least N hours"
 msgstr "Брошенная корзина: не менялась минимум N часов"
 
-#: apps/dashboard/forms.py apps/dashboard/manager_views.py
-#: templates/dashboard/_branch_switch.html
-#: templates/dashboard/branch_detail.html templates/dashboard/promotions.html
+#: apps/dashboard/forms.py apps/dashboard/manager_views.py templates/dashboard/_branch_switch.html templates/dashboard/branch_detail.html templates/dashboard/promotions.html
 msgid "All branches"
 msgstr "Все филиалы"
 
@@ -1107,8 +1012,7 @@ msgstr "Действует до (дата)"
 msgid "Who receives it"
 msgstr "Кому отправить"
 
-#: apps/dashboard/manager_views.py apps/dashboard/menu.py
-#: templates/admin/nav_sidebar.html
+#: apps/dashboard/manager_views.py apps/dashboard/menu.py templates/admin/nav_sidebar.html
 msgid "Dashboard"
 msgstr "Главная панель"
 
@@ -1121,15 +1025,10 @@ msgid "“%(name)s” is on the stop-list in this branch."
 msgstr "«%(name)s» поставлено в стоп-лист этого филиала."
 
 #: apps/dashboard/manager_views.py
-msgid ""
-"“%(name)s” is stopped because ingredients ran out — restock them in "
-"Inventory."
-msgstr ""
-"«%(name)s» остановлено, так как закончились ингредиенты — пополните их в "
-"разделе «Склад»."
+msgid "“%(name)s” is stopped because ingredients ran out — restock them in Inventory."
+msgstr "«%(name)s» остановлено, так как закончились ингредиенты — пополните их в разделе «Склад»."
 
-#: apps/dashboard/menu.py templates/admin/base_site.html
-#: templates/dashboard/admin_panel.html
+#: apps/dashboard/menu.py templates/admin/base_site.html templates/dashboard/admin_panel.html
 msgid "Analytics"
 msgstr "Аналитика"
 
@@ -1141,8 +1040,7 @@ msgstr "Журнал аудита"
 msgid "Branches"
 msgstr "Филиалы"
 
-#: apps/dashboard/menu.py templates/dashboard/branches.html
-#: templates/dashboard/couriers.html templates/dashboard/manager_panel.html
+#: apps/dashboard/menu.py templates/dashboard/branches.html templates/dashboard/couriers.html templates/dashboard/manager_panel.html
 msgid "Couriers"
 msgstr "Курьеры"
 
@@ -1158,14 +1056,11 @@ msgstr "Финансы"
 msgid "Inventory"
 msgstr "Склад"
 
-#: apps/dashboard/menu.py templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html
-#: templates/dashboard/manager_panel.html
+#: apps/dashboard/menu.py templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/manager_panel.html
 msgid "Kitchen screen"
 msgstr "Экран кухни"
 
-#: apps/dashboard/menu.py templates/dashboard/couriers.html
-#: templates/dashboard/manager_panel.html
+#: apps/dashboard/menu.py templates/dashboard/couriers.html templates/dashboard/manager_panel.html
 msgid "Live map"
 msgstr "Карта онлайн"
 
@@ -1173,14 +1068,11 @@ msgstr "Карта онлайн"
 msgid "Management"
 msgstr "Управление"
 
-#: apps/dashboard/menu.py templates/dashboard/admin_products.html
-#: templates/dashboard/branch_menu.html
+#: apps/dashboard/menu.py templates/dashboard/admin_products.html templates/dashboard/branch_menu.html
 msgid "Menu & prices"
 msgstr "Меню и цены"
 
-#: apps/dashboard/menu.py apps/dashboard/views.py
-#: templates/dashboard/branch_detail.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_home.html templates/dashboard/orders.html
+#: apps/dashboard/menu.py apps/dashboard/views.py templates/dashboard/branch_detail.html templates/dashboard/kitchen.html templates/dashboard/manager_home.html templates/dashboard/orders.html
 msgid "Orders board"
 msgstr "Доска заказов"
 
@@ -1188,13 +1080,11 @@ msgstr "Доска заказов"
 msgid "Promotions"
 msgstr "Акции"
 
-#: apps/dashboard/menu.py templates/catalog/product_detail.html
-#: templates/dashboard/admin_reviews.html
+#: apps/dashboard/menu.py templates/catalog/product_detail.html templates/dashboard/admin_reviews.html
 msgid "Reviews"
 msgstr "Отзывы"
 
-#: apps/dashboard/menu.py templates/accounts/staff_login.html
-#: templates/dashboard/couriers.html templates/dashboard/staff.html
+#: apps/dashboard/menu.py templates/accounts/staff_login.html templates/dashboard/couriers.html templates/dashboard/staff.html
 msgid "Staff"
 msgstr "Сотрудники"
 
@@ -1240,11 +1130,9 @@ msgstr "Курьер заказа #%(id)s обновлён"
 
 #: apps/dashboard/staff_views.py
 msgid "GPS signal is too weak. Go outside or turn on high-accuracy location."
-msgstr ""
-"Сигнал GPS слишком слабый. Выйдите на улицу или включите высокую точность."
+msgstr "Сигнал GPS слишком слабый. Выйдите на улицу или включите высокую точность."
 
-#: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html
-#: templates/dashboard/promotions.html
+#: apps/dashboard/staff_views.py templates/dashboard/manager_panel.html templates/dashboard/promotions.html
 msgid "Happy hours"
 msgstr "Счастливые часы"
 
@@ -1306,8 +1194,7 @@ msgstr "Рецепт сохранён: %(row)s"
 
 #: apps/dashboard/staff_views.py
 msgid "Too many wrong codes. Ask the manager to close order #%(id)s."
-msgstr ""
-"Слишком много неверных кодов. Попросите менеджера закрыть заказ #%(id)s."
+msgstr "Слишком много неверных кодов. Попросите менеджера закрыть заказ #%(id)s."
 
 #: apps/dashboard/staff_views.py
 msgid "Turn on location (GPS) first — without it you cannot start work."
@@ -1346,11 +1233,8 @@ msgid "Happy hours “%(title)s” created"
 msgstr "Счастливые часы «%(title)s» созданы"
 
 #: apps/dashboard/views.py
-msgid ""
-"Only the courier can close a delivery order (“✅ Delivered” in the courier "
-"panel)."
-msgstr ""
-"Заказ с доставкой закрывает только курьер («✅ Доставлено» в панели курьера)."
+msgid "Only the courier can close a delivery order (“✅ Delivered” in the courier panel)."
+msgstr "Заказ с доставкой закрывает только курьер («✅ Доставлено» в панели курьера)."
 
 #: apps/dashboard/views.py
 msgid "Order #%(id)s: specify the reason for cancellation."
@@ -1358,8 +1242,7 @@ msgstr "Заказ #%(id)s: укажите причину отмены."
 
 #: apps/dashboard/views.py
 msgid "Order #%(id)s: the status can only move forward to the next step."
-msgstr ""
-"Заказ #%(id)s: статус можно перевести только на следующий шаг, назад нельзя."
+msgstr "Заказ #%(id)s: статус можно перевести только на следующий шаг, назад нельзя."
 
 #: apps/dashboard/views.py
 msgid "Unknown status."
@@ -1377,7 +1260,7 @@ msgstr "Вы можете менять только счастливые час�
 msgid "Enjoy your meal!"
 msgstr "Приятного аппетита!"
 
-#: apps/notifications/push.py templates/orders/track.html
+#: apps/notifications/push.py templates/orders/track.html templates/partials/active_order_bar.html
 msgid "Order #%(id)s"
 msgstr "Заказ #%(id)s"
 
@@ -1397,8 +1280,7 @@ msgstr "Готово — можно забирать"
 msgid "The courier is on the way"
 msgstr "Курьер в пути"
 
-#: apps/notifications/push.py apps/orders/customer.py
-#: templates/orders/pay.html
+#: apps/notifications/push.py apps/orders/customer.py templates/orders/pay.html
 msgid "The order was cancelled."
 msgstr "Заказ отменён."
 
@@ -1447,11 +1329,8 @@ msgid "The account could not be deleted. Please contact us."
 msgstr "Не удалось удалить аккаунт. Пожалуйста, свяжитесь с нами."
 
 #: apps/orders/customer.py
-msgid ""
-"The kitchen has already started cooking or the order is paid — please call "
-"us to cancel it."
-msgstr ""
-"Кухня уже начала готовить или заказ оплачен — для отмены позвоните нам."
+msgid "The kitchen has already started cooking or the order is paid — please call us to cancel it."
+msgstr "Кухня уже начала готовить или заказ оплачен — для отмены позвоните нам."
 
 #: apps/orders/customer.py
 msgid "These dishes are no longer available."
@@ -1470,12 +1349,8 @@ msgid "You have already rated this order."
 msgstr "Вы уже оценили этот заказ."
 
 #: apps/orders/customer.py templates/accounts/profile.html
-msgid ""
-"You have an active order. You can delete your account after it is delivered "
-"or cancelled."
-msgstr ""
-"У вас есть активный заказ. Удалить аккаунт можно после его доставки или "
-"отмены."
+msgid "You have an active order. You can delete your account after it is delivered or cancelled."
+msgstr "У вас есть активный заказ. Удалить аккаунт можно после его доставки или отмены."
 
 #: apps/orders/customer.py
 msgid "Your account and personal data have been deleted."
@@ -1562,24 +1437,16 @@ msgid "Quantity must be between 1 and 50"
 msgstr "Количество должно быть от 1 до 50"
 
 #: apps/orders/services.py
-msgid ""
-"Some dishes in your cart are no longer available. Please update your cart."
+msgid "Some dishes in your cart are no longer available. Please update your cart."
 msgstr "Некоторых блюд из корзины больше нет в наличии. Обновите корзину."
 
 #: apps/orders/services.py
-msgid ""
-"Sorry, this address is outside our delivery zones. Choose another address or"
-" takeaway."
-msgstr ""
-"Извините, этот адрес вне зон доставки. Выберите другой адрес или самовывоз."
+msgid "Sorry, this address is outside our delivery zones. Choose another address or takeaway."
+msgstr "Извините, этот адрес вне зон доставки. Выберите другой адрес или самовывоз."
 
 #: apps/orders/services.py
-msgid ""
-"Sorry, we do not deliver this far (%(km)s km). Choose a closer address or "
-"takeaway."
-msgstr ""
-"Извините, мы не доставляем так далеко (%(km)s км). Выберите адрес ближе или "
-"самовывоз."
+msgid "Sorry, we do not deliver this far (%(km)s km). Choose a closer address or takeaway."
+msgstr "Извините, мы не доставляем так далеко (%(km)s км). Выберите адрес ближе или самовывоз."
 
 #: apps/orders/services.py
 msgid "Takeaway discount −%(p)s%%"
@@ -1594,12 +1461,8 @@ msgid "The free pizza is not available yet."
 msgstr "Бесплатная пицца пока недоступна."
 
 #: apps/orders/services.py
-msgid ""
-"The nearest branch “%(closed)s” is closed at that time (working hours: "
-"%(hours)s). "
-msgstr ""
-"Ближайший филиал «%(closed)s» в это время закрыт (часы работы: %(hours)s). "
-"Заказ доставит открытый филиал «%(open)s»."
+msgid "The nearest branch “%(closed)s” is closed at that time (working hours: %(hours)s). "
+msgstr "Ближайший филиал «%(closed)s» в это время закрыт (часы работы: %(hours)s). Заказ доставит открытый филиал «%(open)s»."
 
 #: apps/orders/services.py
 msgid "The selected branch is not available. Please choose another branch."
@@ -1614,12 +1477,8 @@ msgid "This pizza cannot be chosen as a gift."
 msgstr "Эту пиццу нельзя выбрать в подарок."
 
 #: apps/orders/services.py
-msgid ""
-"This table is already booked by another guest for that time. Please choose "
-"another table or time."
-msgstr ""
-"Этот столик на это время уже забронирован другим гостем. Выберите другой "
-"столик или время."
+msgid "This table is already booked by another guest for that time. Please choose another table or time."
+msgstr "Этот столик на это время уже забронирован другим гостем. Выберите другой столик или время."
 
 #: apps/orders/services.py
 msgid "Too many items in the cart"
@@ -1630,8 +1489,7 @@ msgid "We are closed at that time. Working hours: %(hours)s"
 msgstr "В это время мы закрыты. Часы работы: %(hours)s"
 
 #: apps/orders/services.py
-msgid ""
-"We are closed now. Choose a time for a pre-order. Working hours: %(hours)s"
+msgid "We are closed now. Choose a time for a pre-order. Working hours: %(hours)s"
 msgstr "Сейчас мы закрыты. Выберите время предзаказа. Часы работы: %(hours)s"
 
 #: apps/orders/services.py templates/partials/cart_drawer.html
@@ -1655,12 +1513,8 @@ msgid "Order #%(id)s accepted! We will call you shortly."
 msgstr "Заказ #%(id)s принят! Скоро мы вам позвоним."
 
 #: apps/orders/views.py
-msgid ""
-"Order #%(id)s created. Pay by card / Click — the order goes to the kitchen "
-"after the payment is confirmed."
-msgstr ""
-"Заказ #%(id)s создан. Оплатите картой / Click — заказ уйдёт на кухню после "
-"подтверждения оплаты."
+msgid "Order #%(id)s created. Pay by card / Click — the order goes to the kitchen after the payment is confirmed."
+msgstr "Заказ #%(id)s создан. Оплатите картой / Click — заказ уйдёт на кухню после подтверждения оплаты."
 
 #: apps/orders/views.py
 msgid "Pre-order #%(id)s accepted for %(time)s."
@@ -1670,8 +1524,7 @@ msgstr "Предзаказ #%(id)s принят на %(time)s."
 msgid "Staff accounts cannot place orders. Log in with a customer account."
 msgstr "С аккаунта сотрудника нельзя заказывать. Войдите как клиент."
 
-#: templates/403.html templates/404.html templates/core/legal.html
-#: templates/orders/track.html
+#: templates/403.html templates/404.html templates/core/legal.html templates/orders/track.html
 msgid "Back to the site"
 msgstr "Вернуться на сайт"
 
@@ -1680,12 +1533,8 @@ msgid "No access"
 msgstr "Нет доступа"
 
 #: templates/403.html
-msgid ""
-"This page is not available for your role. If you think this is a mistake, "
-"contact the administrator."
-msgstr ""
-"Эта страница недоступна для вашей роли. Если это ошибка, обратитесь к "
-"администратору."
+msgid "This page is not available for your role. If you think this is a mistake, contact the administrator."
+msgstr "Эта страница недоступна для вашей роли. Если это ошибка, обратитесь к администратору."
 
 #: templates/404.html
 msgid "The page may have been moved or deleted, or the link has a typo."
@@ -1696,20 +1545,12 @@ msgid "Hi, %(name)s!"
 msgstr "Здравствуйте, %(name)s!"
 
 #: templates/accounts/emails/password_reset_email.txt
-msgid ""
-"The link is valid for 1 hour. If you did not request this, just ignore this "
-"email: your password will not change."
-msgstr ""
-"Ссылка действует 1 час. Если вы не запрашивали сброс, просто проигнорируйте "
-"это письмо: пароль не изменится."
+msgid "The link is valid for 1 hour. If you did not request this, just ignore this email: your password will not change."
+msgstr "Ссылка действует 1 час. Если вы не запрашивали сброс, просто проигнорируйте это письмо: пароль не изменится."
 
 #: templates/accounts/emails/password_reset_email.txt
-msgid ""
-"We received a request to reset the password for your PizzaShop account. Open"
-" the link below to set a new password:"
-msgstr ""
-"Мы получили запрос на сброс пароля для вашего аккаунта PizzaShop. Откройте "
-"ссылку ниже, чтобы задать новый пароль:"
+msgid "We received a request to reset the password for your PizzaShop account. Open the link below to set a new password:"
+msgstr "Мы получили запрос на сброс пароля для вашего аккаунта PizzaShop. Откройте ссылку ниже, чтобы задать новый пароль:"
 
 #: templates/accounts/emails/password_reset_subject.txt
 msgid "%(site_name)s: reset your password"
@@ -1719,11 +1560,7 @@ msgstr "%(site_name)s: восстановление пароля"
 msgid "Current password"
 msgstr "Текущий пароль"
 
-#: templates/accounts/password_change.html templates/accounts/profile.html
-#: templates/admin/base_site.html templates/dashboard/_welcome.html
-#: templates/dashboard/admin_panel.html templates/dashboard/courier.html
-#: templates/dashboard/kitchen.html templates/dashboard/panel_base.html
-#: templates/partials/navbar.html
+#: templates/accounts/password_change.html templates/accounts/profile.html templates/admin/base_site.html templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/panel_base.html templates/partials/navbar.html
 msgid "Log out"
 msgstr "Выйти"
 
@@ -1735,8 +1572,7 @@ msgstr "Новый пароль"
 msgid "Repeat the new password"
 msgstr "Повторите новый пароль"
 
-#: templates/accounts/password_change.html
-#: templates/accounts/password_reset_confirm.html
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html
 msgid "Save new password"
 msgstr "Сохранить новый пароль"
 
@@ -1744,9 +1580,7 @@ msgstr "Сохранить новый пароль"
 msgid "Set a new personal password"
 msgstr "Установите новый личный пароль"
 
-#: templates/accounts/password_change.html
-#: templates/accounts/password_reset_confirm.html
-#: templates/accounts/staff_login.html templates/partials/_eye_toggle.html
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html templates/accounts/staff_login.html templates/partials/_eye_toggle.html
 msgid "Show password"
 msgstr "Показать пароль"
 
@@ -1754,22 +1588,15 @@ msgstr "Показать пароль"
 msgid "Temporary password"
 msgstr "Временный пароль"
 
-#: templates/accounts/password_change.html
-#: templates/accounts/password_reset_confirm.html
+#: templates/accounts/password_change.html templates/accounts/password_reset_confirm.html
 msgid "Use at least 8 characters. Avoid common words and only numbers."
 msgstr "Не менее 8 символов. Избегайте простых слов и паролей только из цифр."
 
 #: templates/accounts/password_change.html
-msgid ""
-"You logged in with a one-time temporary password. Set your own password to "
-"continue — nobody else (not even the Super Admin) will be able to see it."
-msgstr ""
-"Вы вошли с одноразовым временным паролем. Установите свой пароль — его никто"
-" (даже Супер-админ) не сможет увидеть."
+msgid "You logged in with a one-time temporary password. Set your own password to continue — nobody else (not even the Super Admin) will be able to see it."
+msgstr "Вы вошли с одноразовым временным паролем. Установите свой пароль — его никто (даже Супер-админ) не сможет увидеть."
 
-#: templates/accounts/password_reset_complete.html
-#: templates/accounts/staff_login.html templates/partials/auth_modal.html
-#: templates/partials/navbar.html
+#: templates/accounts/password_reset_complete.html templates/accounts/staff_login.html templates/partials/auth_modal.html templates/partials/navbar.html
 msgid "Log in"
 msgstr "Войти"
 
@@ -1790,19 +1617,14 @@ msgid "Set a new password"
 msgstr "Задайте новый пароль"
 
 #: templates/accounts/password_reset_confirm.html
-msgid ""
-"The reset link was already used or is more than 1 hour old. Request a new "
-"one from the login window."
-msgstr ""
-"Ссылка уже использована или прошло больше часа. Запросите новую в окне "
-"входа."
+msgid "The reset link was already used or is more than 1 hour old. Request a new one from the login window."
+msgstr "Ссылка уже использована или прошло больше часа. Запросите новую в окне входа."
 
 #: templates/accounts/password_reset_confirm.html
 msgid "This link has expired"
 msgstr "Срок действия ссылки истёк"
 
-#: templates/accounts/profile.html templates/catalog/product_detail.html
-#: templates/partials/ai_recommendation.html
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/partials/ai_recommendation.html
 msgid "Add to cart"
 msgstr "В корзину"
 
@@ -1818,9 +1640,7 @@ msgstr "Дата рождения"
 msgid "Birthday discount"
 msgstr "Скидка в день рождения"
 
-#: templates/accounts/profile.html templates/dashboard/admin_customers.html
-#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html
-#: templates/dashboard/branches.html
+#: templates/accounts/profile.html templates/dashboard/admin_customers.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -1856,8 +1676,7 @@ msgstr "Подробнее"
 msgid "Every %(n)sth pizza is free"
 msgstr "Каждая %(n)s-я пицца бесплатно"
 
-#: templates/accounts/profile.html templates/catalog/product_detail.html
-#: templates/partials/pizza_card.html
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/partials/pizza_card.html
 msgid "Favorites"
 msgstr "Избранное"
 
@@ -1922,25 +1741,18 @@ msgid "Open tracking"
 msgstr "Открыть отслеживание"
 
 #: templates/accounts/profile.html
-msgid ""
-"Optional. If you already have a website account with this email, enter its "
-"password — your Telegram and website accounts (orders, cashback) will be "
-"merged."
-msgstr ""
-"Необязательно. Если у вас уже есть аккаунт на сайте с этим email, введите "
-"его пароль — аккаунты Telegram и сайта (заказы, кешбэк) объединятся."
+msgid "Optional. If you already have a website account with this email, enter its password — your Telegram and website accounts (orders, cashback) will be merged."
+msgstr "Необязательно. Если у вас уже есть аккаунт на сайте с этим email, введите его пароль — аккаунты Telegram и сайта (заказы, кешбэк) объединятся."
 
 #: templates/accounts/profile.html
 msgid "Order history"
 msgstr "История заказов"
 
-#: templates/accounts/profile.html templates/accounts/staff_login.html
-#: templates/dashboard/courier.html templates/partials/auth_modal.html
+#: templates/accounts/profile.html templates/accounts/staff_login.html templates/dashboard/courier.html templates/partials/auth_modal.html
 msgid "Password"
 msgstr "Пароль"
 
-#: templates/accounts/profile.html templates/partials/auth_modal.html
-#: templates/partials/cart_drawer.html
+#: templates/accounts/profile.html templates/partials/auth_modal.html templates/partials/cart_drawer.html
 msgid "Phone number"
 msgstr "Номер телефона"
 
@@ -1960,9 +1772,7 @@ msgstr "Повторите пароль"
 msgid "Same as last time"
 msgstr "Как в прошлый раз"
 
-#: templates/accounts/profile.html templates/dashboard/admin_products.html
-#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html
-#: templates/dashboard/inventory.html templates/dashboard/staff.html
+#: templates/accounts/profile.html templates/dashboard/admin_products.html templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/inventory.html templates/dashboard/staff.html
 msgid "Save"
 msgstr "Сохранить"
 
@@ -1995,37 +1805,18 @@ msgid "Your cashback balance of %(sum)s so'm will be lost."
 msgstr "Ваш кешбэк %(sum)s сум будет аннулирован."
 
 #: templates/accounts/profile.html
-msgid ""
-"Your friend orders via your link — after their first order is delivered, "
-"cashback is credited to both of you."
-msgstr ""
-"Друг заказывает по вашей ссылке — после доставки его первого заказа кешбэк "
-"начисляется вам обоим."
+msgid "Your friend orders via your link — after their first order is delivered, cashback is credited to both of you."
+msgstr "Друг заказывает по вашей ссылке — после доставки его первого заказа кешбэк начисляется вам обоим."
 
 #: templates/accounts/profile.html
-msgid ""
-"Your name, phone, saved addresses, favorites, reviews and cashback balance "
-"will be deleted permanently. Your past orders remain in our accounting "
-"without your name, phone or address. This cannot be undone."
-msgstr ""
-"Ваше имя, телефон, сохранённые адреса, избранное, отзывы и кешбэк будут "
-"удалены безвозвратно. Прошлые заказы останутся в учёте без вашего имени, "
-"телефона и адреса. Это действие нельзя отменить."
+msgid "Your name, phone, saved addresses, favorites, reviews and cashback balance will be deleted permanently. Your past orders remain in our accounting without your name, phone or address. This cannot be undone."
+msgstr "Ваше имя, телефон, сохранённые адреса, избранное, отзывы и кешбэк будут удалены безвозвратно. Прошлые заказы останутся в учёте без вашего имени, телефона и адреса. Это действие нельзя отменить."
 
 #: templates/accounts/profile.html
-msgid ""
-"Your orders, cashback and Telegram bot stay linked to your profile — only "
-"the number changes."
-msgstr ""
-"Заказы, кэшбэк и Telegram-бот остаются в вашем профиле — меняется только "
-"номер."
+msgid "Your orders, cashback and Telegram bot stay linked to your profile — only the number changes."
+msgstr "Заказы, кэшбэк и Telegram-бот остаются в вашем профиле — меняется только номер."
 
-#: templates/accounts/profile.html templates/catalog/product_detail.html
-#: templates/dashboard/admin_panel.html templates/dashboard/admin_zones.html
-#: templates/dashboard/courier.html templates/dashboard/finance.html
-#: templates/dashboard/manager_home.html templates/dashboard/orders.html
-#: templates/dashboard/receipt.html templates/orders/pay.html
-#: templates/orders/track.html templates/partials/pizza_card.html
+#: templates/accounts/profile.html templates/catalog/product_detail.html templates/dashboard/admin_panel.html templates/dashboard/admin_zones.html templates/dashboard/courier.html templates/dashboard/finance.html templates/dashboard/manager_home.html templates/dashboard/orders.html templates/dashboard/receipt.html templates/orders/pay.html templates/orders/track.html templates/partials/pizza_card.html
 msgid "so'm"
 msgstr "сум"
 
@@ -2034,14 +1825,8 @@ msgid "−%(p)s%% on orders within ±%(d)s days of your birthday."
 msgstr "−%(p)s%% на заказы в течение ±%(d)s дней от дня рождения."
 
 #: templates/accounts/staff_login.html
-msgid ""
-"After 5 wrong passwords the login is blocked for 15 minutes. Forgot your "
-"password? Ask your manager or Super Admin to reset it — you will get a one-"
-"time temporary password."
-msgstr ""
-"После 5 неверных паролей вход блокируется на 15 минут. Забыли пароль? "
-"Попросите менеджера или Супер-админа сбросить его — вы получите одноразовый "
-"временный пароль."
+msgid "After 5 wrong passwords the login is blocked for 15 minutes. Forgot your password? Ask your manager or Super Admin to reset it — you will get a one-time temporary password."
+msgstr "После 5 неверных паролей вход блокируется на 15 минут. Забыли пароль? Попросите менеджера или Супер-админа сбросить его — вы получите одноразовый временный пароль."
 
 #: templates/accounts/staff_login.html
 msgid "Control panel login"
@@ -2052,20 +1837,12 @@ msgid "Email"
 msgstr "Email"
 
 #: templates/accounts/staff_login.html
-msgid ""
-"For Super Admin, managers, couriers and kitchen staff. Customers order from "
-"the main site."
-msgstr ""
-"Для Супер-админа, менеджеров, курьеров и кухни. Клиенты заказывают на "
-"основном сайте."
+msgid "For Super Admin, managers, couriers and kitchen staff. Customers order from the main site."
+msgstr "Для Супер-админа, менеджеров, курьеров и кухни. Клиенты заказывают на основном сайте."
 
 #: templates/accounts/staff_login.html
-msgid ""
-"If this email belongs to an account, we have sent a reset link to it. The "
-"link is valid for 1 hour."
-msgstr ""
-"Если этот email привязан к аккаунту, мы отправили на него ссылку для сброса."
-" Ссылка действует 1 час."
+msgid "If this email belongs to an account, we have sent a reset link to it. The link is valid for 1 hour."
+msgstr "Если этот email привязан к аккаунту, мы отправили на него ссылку для сброса. Ссылка действует 1 час."
 
 #: templates/accounts/staff_login.html
 msgid "Login, email or phone"
@@ -2096,18 +1873,14 @@ msgid "Super Admin? Get a password reset link by email"
 msgstr "Вы Супер Админ? Получите ссылку для сброса пароля по email"
 
 #: templates/accounts/staff_login.html
-msgid ""
-"You are currently signed in as %(name)s. Signing in below will switch the "
-"account."
+msgid "You are currently signed in as %(name)s. Signing in below will switch the account."
 msgstr "Сейчас вы вошли как %(name)s. Вход ниже сменит аккаунт."
 
 #: templates/admin/base_site.html templates/dashboard/panel_base.html
 msgid "Change password"
 msgstr "Сменить пароль"
 
-#: templates/admin/base_site.html templates/catalog/product_detail.html
-#: templates/core/home.html templates/dashboard/panel_base.html
-#: templates/partials/footer.html templates/partials/navbar.html
+#: templates/admin/base_site.html templates/catalog/product_detail.html templates/core/home.html templates/dashboard/panel_base.html templates/partials/footer.html templates/partials/navbar.html
 msgid "Menu"
 msgstr "Меню"
 
@@ -2143,8 +1916,7 @@ msgstr "Все разделы"
 msgid "Amount"
 msgstr "Сумма"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Average check"
 msgstr "Средний чек"
 
@@ -2168,9 +1940,7 @@ msgstr "Заказов пока нет"
 msgid "No sales yet"
 msgstr "Продаж пока нет"
 
-#: templates/admin/index.html templates/dashboard/admin_customers.html
-#: templates/dashboard/admin_panel.html templates/dashboard/courier.html
-#: templates/dashboard/finance.html templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_customers.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/finance.html templates/dashboard/manager_home.html
 msgid "Orders"
 msgstr "Заказы"
 
@@ -2178,8 +1948,7 @@ msgstr "Заказы"
 msgid "Orders excluding cancelled, so'm"
 msgstr "Без отменённых, сум"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Orders today"
 msgstr "Заказов сегодня"
 
@@ -2191,28 +1960,23 @@ msgstr "Быстрые действия"
 msgid "Recent actions"
 msgstr "Последние действия"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Revenue"
 msgstr "Выручка"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Revenue for 14 days"
 msgstr "Выручка за 14 дней"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Revenue today"
 msgstr "Выручка сегодня"
 
-#: templates/admin/index.html templates/dashboard/branch_detail.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/branch_detail.html templates/dashboard/manager_home.html
 msgid "Status"
 msgstr "Статус"
 
-#: templates/admin/index.html templates/dashboard/audit.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/audit.html templates/dashboard/manager_home.html
 msgid "Time"
 msgstr "Время"
 
@@ -2228,8 +1992,7 @@ msgstr "Все"
 msgid "Welcome, %(name)s"
 msgstr "Добро пожаловать, %(name)s"
 
-#: templates/admin/index.html templates/dashboard/admin_panel.html
-#: templates/dashboard/manager_home.html
+#: templates/admin/index.html templates/dashboard/admin_panel.html templates/dashboard/manager_home.html
 msgid "Yesterday"
 msgstr "Вчера"
 
@@ -2249,10 +2012,7 @@ msgstr "сегодня"
 msgid "vs yesterday"
 msgstr "к вчерашнему дню"
 
-#: templates/admin/nav_sidebar.html templates/core/home.html
-#: templates/dashboard/panel_base.html templates/partials/_card_options.html
-#: templates/partials/auth_modal.html templates/partials/cart_drawer.html
-#: templates/partials/pizza_card.html
+#: templates/admin/nav_sidebar.html templates/core/home.html templates/dashboard/panel_base.html templates/partials/_card_options.html templates/partials/auth_modal.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
 msgid "Close"
 msgstr "Закрыть"
 
@@ -2277,11 +2037,8 @@ msgid "Sidebar"
 msgstr "Боковое меню"
 
 #: templates/base.html
-msgid ""
-"Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is "
-"free!"
-msgstr ""
-"Сочная пицца с доставкой за 30 минут. Если курьер опоздает, пицца бесплатно!"
+msgid "Juicy pizza delivered in 30 minutes. If the courier is late, the pizza is free!"
+msgstr "Сочная пицца с доставкой за 30 минут. Если курьер опоздает, пицца бесплатно!"
 
 #: templates/base.html
 msgid "Scroll to top"
@@ -2291,14 +2048,11 @@ msgstr "Наверх"
 msgid "The Fastest Pizza Delivery"
 msgstr "Самая быстрая доставка пиццы"
 
-#: templates/catalog/product_detail.html
-#: templates/partials/ai_recommendation.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/partials/ai_recommendation.html templates/partials/pizza_card.html
 msgid "Added"
 msgstr "Добавлено"
 
-#: templates/catalog/product_detail.html templates/partials/cart_drawer.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
 msgid "Decrease"
 msgstr "Уменьшить"
 
@@ -2306,8 +2060,7 @@ msgstr "Уменьшить"
 msgid "Delivery in 30 minutes"
 msgstr "Доставка за 30 минут"
 
-#: templates/catalog/product_detail.html templates/partials/cart_drawer.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/partials/cart_drawer.html templates/partials/pizza_card.html
 msgid "Increase"
 msgstr "Увеличить"
 
@@ -2315,8 +2068,7 @@ msgstr "Увеличить"
 msgid "Ingredients"
 msgstr "Ингредиенты"
 
-#: templates/catalog/product_detail.html templates/dashboard/inventory.html
-#: templates/partials/pizza_card.html
+#: templates/catalog/product_detail.html templates/dashboard/inventory.html templates/partials/pizza_card.html
 msgid "Size"
 msgstr "Размер"
 
@@ -2344,8 +2096,7 @@ msgstr "закажите с доставкой за 30 минут"
 msgid "reviews: %(n)s"
 msgstr "отзывов: %(n)s"
 
-#: templates/core/home.html templates/partials/footer.html
-#: templates/partials/navbar.html
+#: templates/core/home.html templates/partials/footer.html templates/partials/navbar.html
 msgid "About us"
 msgstr "О нас"
 
@@ -2378,8 +2129,7 @@ msgctxt "hero word 3"
 msgid "Delivery"
 msgstr "пиццы"
 
-#: templates/core/home.html templates/partials/footer.html
-#: templates/partials/navbar.html
+#: templates/core/home.html templates/partials/footer.html templates/partials/navbar.html
 msgid "Events"
 msgstr "События"
 
@@ -2396,14 +2146,8 @@ msgid "Go to menu"
 msgstr "Перейти в меню"
 
 #: templates/core/home.html
-msgid ""
-"In just a couple of years, we have opened 6 outlets in different cities: "
-"Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the future we plan to "
-"develop the network in other major cities of Russia."
-msgstr ""
-"Всего за пару лет мы открыли 6 точек в разных городах: Казань, Челябинск, "
-"Уфа, Самара, Ижевск, а в будущем планируем развивать сеть в других крупных "
-"городах России."
+msgid "In just a couple of years, we have opened 6 outlets in different cities: Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the future we plan to develop the network in other major cities of Russia."
+msgstr "Всего за пару лет мы открыли 6 точек в разных городах: Казань, Челябинск, Уфа, Самара, Ижевск, а в будущем планируем развивать сеть в других крупных городах России."
 
 #: templates/core/home.html
 msgid "Leave a request — we will call you back"
@@ -2488,22 +2232,12 @@ msgid "The Fastest"
 msgstr "Самая быстрая"
 
 #: templates/core/home.html
-msgid ""
-"The kitchen of each outlet is at least 400–500 square meters, with hundreds "
-"of employees working smoothly to receive, prepare, pack and deliver customer"
-" orders on time."
-msgstr ""
-"Кухня каждой точки — не менее 400–500 кв. метров и сотни сотрудников, "
-"которые слаженно работают, чтобы вовремя принять, приготовить, упаковать и "
-"доставить заказы."
+msgid "The kitchen of each outlet is at least 400–500 square meters, with hundreds of employees working smoothly to receive, prepare, pack and deliver customer orders on time."
+msgstr "Кухня каждой точки — не менее 400–500 кв. метров и сотни сотрудников, которые слаженно работают, чтобы вовремя принять, приготовить, упаковать и доставить заказы."
 
 #: templates/core/home.html
-msgid ""
-"There are regular events in our pizzeria that let you eat delicious food for"
-" a lower price!"
-msgstr ""
-"В нашей пиццерии регулярно проходят акции, которые позволяют есть вкусную "
-"еду дешевле!"
+msgid "There are regular events in our pizzeria that let you eat delicious food for a lower price!"
+msgstr "В нашей пиццерии регулярно проходят акции, которые позволяют есть вкусную еду дешевле!"
 
 #: templates/core/home.html templates/partials/footer.html
 msgid "To order"
@@ -2522,14 +2256,10 @@ msgid "Watch cooking process video"
 msgstr "Смотреть видео приготовления"
 
 #: templates/core/home.html
-msgid ""
-"We will deliver juicy pizza for your family in 30 minutes. If the courier is"
-" late,"
-msgstr ""
-"Доставим сочную пиццу для вашей семьи за 30 минут. Если курьер опоздает,"
+msgid "We will deliver juicy pizza for your family in 30 minutes. If the courier is late,"
+msgstr "Доставим сочную пиццу для вашей семьи за 30 минут. Если курьер опоздает,"
 
-#: templates/core/home.html templates/partials/auth_modal.html
-#: templates/partials/cart_drawer.html
+#: templates/core/home.html templates/partials/auth_modal.html templates/partials/cart_drawer.html
 msgid "Your name"
 msgstr "Ваше имя"
 
@@ -2549,8 +2279,7 @@ msgstr "Публичная оферта"
 msgid "Version %(v)s · updated %(d)s"
 msgstr "Версия %(v)s · обновлено %(d)s"
 
-#: templates/dashboard/_branch_switch.html
-#: templates/dashboard/branch_detail.html templates/dashboard/branches.html
+#: templates/dashboard/_branch_switch.html templates/dashboard/branch_detail.html templates/dashboard/branches.html
 msgid "inactive"
 msgstr "неактивен"
 
@@ -2558,8 +2287,7 @@ msgstr "неактивен"
 msgid "Table #%(n)s, guests: %(g)s"
 msgstr "Столик №%(n)s, гостей: %(g)s"
 
-#: templates/dashboard/_order_location.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/_order_location.html templates/partials/cart_drawer.html
 msgid "Takeaway"
 msgstr "Самовывоз"
 
@@ -2567,9 +2295,7 @@ msgstr "Самовывоз"
 msgid "Approve"
 msgstr "Одобрить"
 
-#: templates/dashboard/_review_card.html templates/dashboard/admin_zones.html
-#: templates/dashboard/branches.html templates/dashboard/inventory.html
-#: templates/dashboard/promotions.html templates/dashboard/staff.html
+#: templates/dashboard/_review_card.html templates/dashboard/admin_zones.html templates/dashboard/branches.html templates/dashboard/inventory.html templates/dashboard/promotions.html templates/dashboard/staff.html
 msgid "Delete"
 msgstr "Удалить"
 
@@ -2581,9 +2307,7 @@ msgstr "Удалить отзыв?"
 msgid "Hide"
 msgstr "Скрыть"
 
-#: templates/dashboard/_welcome.html templates/dashboard/admin_panel.html
-#: templates/dashboard/courier.html templates/dashboard/manager_home.html
-#: templates/dashboard/staff_home.html
+#: templates/dashboard/_welcome.html templates/dashboard/admin_panel.html templates/dashboard/courier.html templates/dashboard/manager_home.html templates/dashboard/staff_home.html
 msgid "Welcome, %(role)s!"
 msgstr "Добро пожаловать, %(role)s!"
 
@@ -2596,12 +2320,8 @@ msgid "By the number of delivered orders, then by amount spent."
 msgstr "По числу доставленных заказов, затем по потраченной сумме."
 
 #: templates/dashboard/admin_customers.html
-msgid ""
-"Dear {name}, thank you for being with us! Today you get 20 percent off with "
-"code TOP20 🍕"
-msgstr ""
-"Дорогой(ая) {name}, спасибо, что вы с нами! Сегодня для вас −20% по коду "
-"TOP20 🍕"
+msgid "Dear {name}, thank you for being with us! Today you get 20 percent off with code TOP20 🍕"
+msgstr "Дорогой(ая) {name}, спасибо, что вы с нами! Сегодня для вас −20% по коду TOP20 🍕"
 
 #: templates/dashboard/admin_customers.html
 msgid "Last order"
@@ -2700,11 +2420,8 @@ msgid "In stock"
 msgstr "В наличии"
 
 #: templates/dashboard/admin_products.html
-msgid ""
-"Prices, photos and availability. Names and descriptions are edited in the "
-"Django admin."
-msgstr ""
-"Цены, фото и наличие. Названия и описания редактируются в Django admin."
+msgid "Prices, photos and availability. Names and descriptions are edited in the Django admin."
+msgstr "Цены, фото и наличие. Названия и описания редактируются в Django admin."
 
 #: templates/dashboard/admin_products.html
 msgid "Shown on the site"
@@ -2738,9 +2455,7 @@ msgstr "Очистить"
 msgid "Delete the zone?"
 msgstr "Удалить зону?"
 
-#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html
-#: templates/dashboard/branches.html templates/dashboard/manager_panel.html
-#: templates/dashboard/staff.html
+#: templates/dashboard/admin_zones.html templates/dashboard/branch_detail.html templates/dashboard/branches.html templates/dashboard/manager_panel.html templates/dashboard/staff.html
 msgid "Edit"
 msgstr "Изменить"
 
@@ -2761,12 +2476,8 @@ msgid "General threshold, 0 — off. A zone can have its own."
 msgstr "Общий порог, 0 — выключено. У зоны может быть свой."
 
 #: templates/dashboard/admin_zones.html
-msgid ""
-"If at least one active zone exists, we deliver only inside zones, at the "
-"zone price. Without zones the distance tariffs are used."
-msgstr ""
-"Если есть хотя бы одна активная зона, доставляем только внутри зон по цене "
-"зоны. Без зон действуют тарифы по расстоянию."
+msgid "If at least one active zone exists, we deliver only inside zones, at the zone price. Without zones the distance tariffs are used."
+msgstr "Если есть хотя бы одна активная зона, доставляем только внутри зон по цене зоны. Без зон действуют тарифы по расстоянию."
 
 #: templates/dashboard/admin_zones.html
 msgid "New zone"
@@ -2813,12 +2524,8 @@ msgid "Who"
 msgstr "Кто"
 
 #: templates/dashboard/audit.html
-msgid ""
-"Who logged in, who created staff, who reset a password, who changed a price "
-"or an order — with IP and time. Records cannot be edited or deleted."
-msgstr ""
-"Кто вошёл, кто добавил сотрудника, кто сбросил пароль, кто изменил цену или "
-"заказ — с IP и временем. Записи нельзя изменить или удалить."
+msgid "Who logged in, who created staff, who reset a password, who changed a price or an order — with IP and time. Records cannot be edited or deleted."
+msgstr "Кто вошёл, кто добавил сотрудника, кто сбросил пароль, кто изменил цену или заказ — с IP и временем. Записи нельзя изменить или удалить."
 
 #: templates/dashboard/audit.html
 msgid "Who, object, IP…"
@@ -2844,20 +2551,15 @@ msgstr "Все сотрудники филиала"
 msgid "All time"
 msgstr "За всё время"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
-#: templates/dashboard/staff.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/couriers.html templates/dashboard/staff.html
 msgid "Blocked"
 msgstr "Заблокирован"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/finance.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html
 msgid "Card / Click"
 msgstr "Карта / Click"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/finance.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html templates/partials/cart_drawer.html
 msgid "Cash"
 msgstr "Наличные"
 
@@ -2877,18 +2579,13 @@ msgstr "Собрано у клиентов, ещё не сдано в кассу
 msgid "Couriers of this branch on the map"
 msgstr "Курьеры филиала на карте"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/finance.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/finance.html
 msgid "Delivered orders"
 msgstr "Доставленные заказы"
 
 #: templates/dashboard/branch_detail.html
-msgid ""
-"Drag the 📍 marker or click on the map to set the new branch location, then "
-"press Save."
-msgstr ""
-"Перетащите метку 📍 или нажмите на карту, чтобы выбрать новое место филиала, "
-"затем нажмите «Сохранить»."
+msgid "Drag the 📍 marker or click on the map to set the new branch location, then press Save."
+msgstr "Перетащите метку 📍 или нажмите на карту, чтобы выбрать новое место филиала, затем нажмите «Сохранить»."
 
 #: templates/dashboard/branch_detail.html
 msgid "Last login"
@@ -2898,8 +2595,7 @@ msgstr "Последний вход"
 msgid "Manage staff"
 msgstr "Управление сотрудниками"
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/manager_home.html
+#: templates/dashboard/branch_detail.html templates/dashboard/manager_home.html
 msgid "Manager panel"
 msgstr "Панель менеджера"
 
@@ -2907,8 +2603,7 @@ msgstr "Панель менеджера"
 msgid "Name"
 msgstr "Имя"
 
-#: templates/dashboard/branch_detail.html templates/dashboard/finance.html
-#: templates/dashboard/manager_panel.html
+#: templates/dashboard/branch_detail.html templates/dashboard/finance.html templates/dashboard/manager_panel.html
 msgid "No couriers yet."
 msgstr "Курьеров пока нет."
 
@@ -2920,9 +2615,7 @@ msgstr "Заказов пока нет."
 msgid "No staff yet."
 msgstr "Сотрудников пока нет."
 
-#: templates/dashboard/branch_detail.html
-#: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
-#: templates/dashboard/staff.html
+#: templates/dashboard/branch_detail.html templates/dashboard/courier_detail.html templates/dashboard/couriers.html templates/dashboard/staff.html
 msgid "Offline"
 msgstr "Офлайн"
 
@@ -2950,8 +2643,7 @@ msgstr "Общая выручка"
 msgid "temporary password"
 msgstr "временный пароль"
 
-#: templates/dashboard/branch_menu.html templates/dashboard/receipt.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/branch_menu.html templates/dashboard/receipt.html templates/partials/cart_drawer.html
 msgid "Dishes"
 msgstr "Блюда"
 
@@ -2976,13 +2668,8 @@ msgid "Only stopped"
 msgstr "Только остановленные"
 
 #: templates/dashboard/branch_menu.html
-msgid ""
-"Prices are the same for the whole network and are set by the Super Admin. "
-"Here you can temporarily take a dish off the menu in your branch (stop-list)"
-" and bring it back."
-msgstr ""
-"Цены едины для всей сети, их устанавливает Супер-админ. Здесь можно временно"
-" убрать блюдо из меню своего филиала (стоп-лист) и вернуть его."
+msgid "Prices are the same for the whole network and are set by the Super Admin. Here you can temporarily take a dish off the menu in your branch (stop-list) and bring it back."
+msgstr "Цены едины для всей сети, их устанавливает Супер-админ. Здесь можно временно убрать блюдо из меню своего филиала (стоп-лист) и вернуть его."
 
 #: templates/dashboard/branch_menu.html
 msgid "Put on the stop-list"
@@ -3049,12 +2736,8 @@ msgid "Delete the branch?"
 msgstr "Удалить филиал?"
 
 #: templates/dashboard/branches.html
-msgid ""
-"Delivery orders automatically go to the branch nearest to the customer, and "
-"to the nearest free courier of that branch."
-msgstr ""
-"Заказы на доставку автоматически уходят в ближайший к клиенту филиал и "
-"ближайшему свободному курьеру этого филиала."
+msgid "Delivery orders automatically go to the branch nearest to the customer, and to the nearest free courier of that branch."
+msgstr "Заказы на доставку автоматически уходят в ближайший к клиенту филиал и ближайшему свободному курьеру этого филиала."
 
 #: templates/dashboard/branches.html
 msgid "Location on the map — click to place the branch"
@@ -3133,12 +2816,8 @@ msgid "If you do not answer in time, the order goes to another courier."
 msgstr "Если не ответить вовремя, заказ перейдёт другому курьеру."
 
 #: templates/dashboard/courier.html
-msgid ""
-"Location access is blocked. Allow location for this site in the browser "
-"settings (🔒 next to the address), then press the button again."
-msgstr ""
-"Доступ к геолокации запрещён. Разрешите его для сайта в настройках браузера "
-"(🔒 рядом с адресом) и нажмите кнопку снова."
+msgid "Location access is blocked. Allow location for this site in the browser settings (🔒 next to the address), then press the button again."
+msgstr "Доступ к геолокации запрещён. Разрешите его для сайта в настройках браузера (🔒 рядом с адресом) и нажмите кнопку снова."
 
 #: templates/dashboard/courier.html
 msgid "My deliveries"
@@ -3153,15 +2832,10 @@ msgid "No deliveries yet."
 msgstr "Доставок пока нет."
 
 #: templates/dashboard/courier.html
-msgid ""
-"Orders are assigned to the courier nearest to the branch, so the system "
-"needs your location. Without GPS no orders will come to you."
-msgstr ""
-"Заказы назначаются ближайшему к филиалу курьеру, поэтому системе нужно ваше "
-"местоположение. Без GPS заказы к вам не поступят."
+msgid "Orders are assigned to the courier nearest to the branch, so the system needs your location. Without GPS no orders will come to you."
+msgstr "Заказы назначаются ближайшему к филиалу курьеру, поэтому системе нужно ваше местоположение. Без GPS заказы к вам не поступят."
 
-#: templates/dashboard/courier.html templates/dashboard/kitchen.html
-#: templates/dashboard/manager_panel.html
+#: templates/dashboard/courier.html templates/dashboard/kitchen.html templates/dashboard/manager_panel.html
 msgid "Print receipt"
 msgstr "Печать чека"
 
@@ -3174,12 +2848,8 @@ msgid "The panel is locked until GPS is on"
 msgstr "Панель заблокирована, пока не включён GPS"
 
 #: templates/dashboard/courier.html
-msgid ""
-"This browser cannot share location. Open the panel in Chrome or Safari on "
-"your phone."
-msgstr ""
-"Этот браузер не передаёт геолокацию. Откройте панель в Chrome или Safari на "
-"телефоне."
+msgid "This browser cannot share location. Open the panel in Chrome or Safari on your phone."
+msgstr "Этот браузер не передаёт геолокацию. Откройте панель в Chrome или Safari на телефоне."
 
 #: templates/dashboard/courier.html
 msgid "Tip (optional)"
@@ -3215,8 +2885,7 @@ msgstr "Заработок курьера"
 
 #: templates/dashboard/courier_detail.html
 msgid "Courier earned = delivery fees + tips from delivered orders."
-msgstr ""
-"Заработок курьера = плата за доставку + чаевые по доставленным заказам."
+msgstr "Заработок курьера = плата за доставку + чаевые по доставленным заказам."
 
 #: templates/dashboard/courier_detail.html
 msgid "Current shift"
@@ -3235,12 +2904,8 @@ msgid "Hired %(d)s"
 msgstr "Принят: %(d)s"
 
 #: templates/dashboard/courier_detail.html
-msgid ""
-"No shifts yet. A shift is recorded when the courier presses “Start work” and"
-" ends with “Finish work”."
-msgstr ""
-"Смен пока нет. Смена начинается, когда курьер нажимает «Начать работу», и "
-"закрывается кнопкой «Завершить работу»."
+msgid "No shifts yet. A shift is recorded when the courier presses “Start work” and ends with “Finish work”."
+msgstr "Смен пока нет. Смена начинается, когда курьер нажимает «Начать работу», и закрывается кнопкой «Завершить работу»."
 
 #: templates/dashboard/courier_detail.html templates/dashboard/couriers.html
 msgid "Order total"
@@ -3291,8 +2956,7 @@ msgid "Couriers: %(n)s"
 msgstr "Курьеров: %(n)s"
 
 #: templates/dashboard/couriers.html
-msgid ""
-"Hire a courier in the Staff section — they will appear here right away."
+msgid "Hire a courier in the Staff section — they will appear here right away."
 msgstr "Наймите курьера в разделе «Сотрудники» — он сразу появится здесь."
 
 #: templates/dashboard/couriers.html
@@ -3335,18 +2999,13 @@ msgstr "Филиалов пока нет."
 msgid "Revenue of delivered orders: cash and card / Click separately."
 msgstr "Выручка доставленных заказов: наличные и карта / Click отдельно."
 
-#: templates/dashboard/finance.html templates/orders/track.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/finance.html templates/orders/track.html templates/partials/cart_drawer.html
 msgid "Total"
 msgstr "Итого"
 
 #: templates/dashboard/finance.html
-msgid ""
-"When a courier delivers a cash order, the amount is added to their balance. "
-"Accept the money and press the button."
-msgstr ""
-"Когда курьер доставляет заказ за наличные, сумма добавляется на его баланс. "
-"Примите деньги и нажмите кнопку."
+msgid "When a courier delivers a cash order, the amount is added to their balance. Accept the money and press the button."
+msgstr "Когда курьер доставляет заказ за наличные, сумма добавляется на его баланс. Примите деньги и нажмите кнопку."
 
 #: templates/dashboard/finance.html
 msgid "cash orders not handed over"
@@ -3369,31 +3028,16 @@ msgid "Dish"
 msgstr "Блюдо"
 
 #: templates/dashboard/inventory.html
-msgid ""
-"Each branch has its own stock. When the cook starts an order, the "
-"ingredients of its recipe are written off from that branch (for example, a "
-"pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient "
-"runs out, the dishes that use it go to this branch's stop-list automatically"
-" and come back after restocking."
-msgstr ""
-"У каждого филиала свой склад. Когда повар начинает готовить заказ, "
-"ингредиенты по рецепту списываются со склада этого филиала (например, пицца "
-"с 300 г помидоров списывает 300 г). Если ингредиент закончился, блюда с ним "
-"автоматически попадают в стоп-лист филиала и возвращаются после прихода."
+msgid "Each branch has its own stock. When the cook starts an order, the ingredients of its recipe are written off from that branch (for example, a pizza with 300 g of tomatoes takes 300 g off the stock). When an ingredient runs out, the dishes that use it go to this branch's stop-list automatically and come back after restocking."
+msgstr "У каждого филиала свой склад. Когда повар начинает готовить заказ, ингредиенты по рецепту списываются со склада этого филиала (например, пицца с 300 г помидоров списывает 300 г). Если ингредиент закончился, блюда с ним автоматически попадают в стоп-лист филиала и возвращаются после прихода."
 
 #: templates/dashboard/inventory.html
 msgid "Enough"
 msgstr "Достаточно"
 
 #: templates/dashboard/inventory.html
-msgid ""
-"How much of each ingredient one portion of a dish takes. Leave the size "
-"empty — the line applies to all sizes; a line for a specific size takes "
-"priority. Extra toppings are written off by their “extra portion”."
-msgstr ""
-"Сколько каждого ингредиента уходит на одну порцию блюда. Пустой размер — "
-"строка для всех размеров; строка для конкретного размера важнее. "
-"Дополнительные ингредиенты списываются по «дополнительной порции»."
+msgid "How much of each ingredient one portion of a dish takes. Leave the size empty — the line applies to all sizes; a line for a specific size takes priority. Extra toppings are written off by their “extra portion”."
+msgstr "Сколько каждого ингредиента уходит на одну порцию блюда. Пустой размер — строка для всех размеров; строка для конкретного размера важнее. Дополнительные ингредиенты списываются по «дополнительной порции»."
 
 #: templates/dashboard/inventory.html
 msgid "Ingredient"
@@ -3500,12 +3144,8 @@ msgid "accepted, cooking, ready, on the way"
 msgstr "принятые, готовятся, готовы, в пути"
 
 #: templates/dashboard/manager_panel.html
-msgid ""
-"Check the branch card. When the money arrives, confirm — the order goes to "
-"the kitchen and the nearest courier."
-msgstr ""
-"Проверьте карту филиала. Когда деньги придут, подтвердите — заказ уйдёт на "
-"кухню и ближайшему курьеру."
+msgid "Check the branch card. When the money arrives, confirm — the order goes to the kitchen and the nearest courier."
+msgstr "Проверьте карту филиала. Когда деньги придут, подтвердите — заказ уйдёт на кухню и ближайшему курьеру."
 
 #: templates/dashboard/manager_panel.html
 msgid "Choose a courier"
@@ -3572,12 +3212,8 @@ msgid "running now"
 msgstr "действует сейчас"
 
 #: templates/dashboard/orders.html
-msgid ""
-"Active orders. When the status changes, the customer gets a Telegram message"
-" from the bot."
-msgstr ""
-"Активные заказы. При смене статуса клиент получает сообщение от бота в "
-"Telegram."
+msgid "Active orders. When the status changes, the customer gets a Telegram message from the bot."
+msgstr "Активные заказы. При смене статуса клиент получает сообщение от бота в Telegram."
 
 #: templates/dashboard/orders.html
 msgid "Assign"
@@ -3628,26 +3264,16 @@ msgid "Yes, cancel"
 msgstr "Да, отменить"
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Counted with default settings, only customers with Telegram. Saved carts in "
-"total: %(a)s, customers with 3+ orders: %(r)s."
-msgstr ""
-"Посчитано с настройками по умолчанию, только клиенты с Telegram. Всего "
-"сохранённых корзин: %(a)s, клиентов с 3+ заказами: %(r)s."
+msgid "Counted with default settings, only customers with Telegram. Saved carts in total: %(a)s, customers with 3+ orders: %(r)s."
+msgstr "Посчитано с настройками по умолчанию, только клиенты с Telegram. Всего сохранённых корзин: %(a)s, клиентов с 3+ заказами: %(r)s."
 
 #: templates/dashboard/promotions.html
 msgid "Create happy hours"
 msgstr "Создать счастливые часы"
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Discounts that switch on automatically on the chosen days and hours "
-"(Tashkent time). If several apply, the biggest one wins; takeaway discount "
-"and happy hours do not add up."
-msgstr ""
-"Скидки, которые включаются автоматически в выбранные дни и часы (время "
-"Ташкента). Если подходят несколько — применяется наибольшая; скидка на "
-"самовывоз и счастливые часы не суммируются."
+msgid "Discounts that switch on automatically on the chosen days and hours (Tashkent time). If several apply, the biggest one wins; takeaway discount and happy hours do not add up."
+msgstr "Скидки, которые включаются автоматически в выбранные дни и часы (время Ташкента). Если подходят несколько — применяется наибольшая; скидка на самовывоз и счастливые часы не суммируются."
 
 #: templates/dashboard/promotions.html
 msgid "No happy hours yet."
@@ -3658,12 +3284,8 @@ msgid "Nothing sent yet."
 msgstr "Пока ничего не отправлено."
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Only managers and the super admin can change these. Customers see the result"
-" in the cart."
-msgstr ""
-"Изменять это могут только менеджер и супер-админ. Клиенты видят результат в "
-"корзине."
+msgid "Only managers and the super admin can change these. Customers see the result in the cart."
+msgstr "Изменять это могут только менеджер и супер-админ. Клиенты видят результат в корзине."
 
 #: templates/dashboard/promotions.html
 msgid "Send the message now?"
@@ -3674,12 +3296,8 @@ msgid "Send via Telegram"
 msgstr "Отправить через Telegram"
 
 #: templates/dashboard/promotions.html
-msgid ""
-"Sent by the bot to customers who connected Telegram. Use {name} for the "
-"customer's name and {cart} for the dishes left in their cart."
-msgstr ""
-"Бот отправит клиентам, подключившим Telegram. {name} — имя клиента, {cart} —"
-" блюда, оставшиеся в корзине."
+msgid "Sent by the bot to customers who connected Telegram. Use {name} for the customer's name and {cart} for the dishes left in their cart."
+msgstr "Бот отправит клиентам, подключившим Telegram. {name} — имя клиента, {cart} — блюда, оставшиеся в корзине."
 
 #: templates/dashboard/promotions.html
 msgid "Set by the Super Admin"
@@ -3765,8 +3383,7 @@ msgstr "Стол"
 msgid "Thank you! Enjoy your meal!"
 msgstr "Спасибо! Приятного аппетита!"
 
-#: templates/dashboard/receipt.html templates/orders/pay.html
-#: templates/partials/cart_drawer.html
+#: templates/dashboard/receipt.html templates/orders/pay.html templates/partials/cart_drawer.html
 msgid "Track the order"
 msgstr "Отследить заказ"
 
@@ -3791,12 +3408,8 @@ msgid "Create"
 msgstr "Создать"
 
 #: templates/dashboard/staff.html
-msgid ""
-"Create managers and staff for any branch. Choose a branch to see its full "
-"staff list."
-msgstr ""
-"Создавайте менеджеров и сотрудников для любого филиала. Выберите филиал, "
-"чтобы увидеть весь состав."
+msgid "Create managers and staff for any branch. Choose a branch to see its full staff list."
+msgstr "Создавайте менеджеров и сотрудников для любого филиала. Выберите филиал, чтобы увидеть весь состав."
 
 #: templates/dashboard/staff.html
 msgid "Delete the account?"
@@ -3823,32 +3436,20 @@ msgid "Reset password"
 msgstr "Сбросить пароль"
 
 #: templates/dashboard/staff.html
-msgid ""
-"Reset the password? The employee will get a new one-time password and old "
-"sessions will be closed."
-msgstr ""
-"Сбросить пароль? Сотрудник получит новый одноразовый пароль, старые сессии "
-"закроются."
+msgid "Reset the password? The employee will get a new one-time password and old sessions will be closed."
+msgstr "Сбросить пароль? Сотрудник получит новый одноразовый пароль, старые сессии закроются."
 
 #: templates/dashboard/staff.html
 msgid "Staff login page"
 msgstr "Страница входа сотрудников"
 
 #: templates/dashboard/staff.html
-msgid ""
-"The system generates a one-time temporary password. The employee sets a "
-"personal password on first login."
-msgstr ""
-"Система создаст одноразовый временный пароль. При первом входе сотрудник "
-"установит свой."
+msgid "The system generates a one-time temporary password. The employee sets a personal password on first login."
+msgstr "Система создаст одноразовый временный пароль. При первом входе сотрудник установит свой."
 
 #: templates/dashboard/staff.html
-msgid ""
-"This password is shown only once and is not stored anywhere — hand it to the"
-" employee now. On first login they must set their own password."
-msgstr ""
-"Пароль показывается только один раз и нигде не хранится — передайте его "
-"сотруднику сейчас. При первом входе он обязан установить свой пароль."
+msgid "This password is shown only once and is not stored anywhere — hand it to the employee now. On first login they must set their own password."
+msgstr "Пароль показывается только один раз и нигде не хранится — передайте его сотруднику сейчас. При первом входе он обязан установить свой пароль."
 
 #: templates/dashboard/staff.html
 msgid "Unblock"
@@ -3875,12 +3476,8 @@ msgid "Amount to pay"
 msgstr "Сумма к оплате"
 
 #: templates/orders/pay.html
-msgid ""
-"Card details for this branch are not set yet. Our operator will call you to "
-"arrange the payment."
-msgstr ""
-"Реквизиты карты для этого филиала ещё не указаны. Оператор позвонит вам для "
-"оплаты."
+msgid "Card details for this branch are not set yet. Our operator will call you to arrange the payment."
+msgstr "Реквизиты карты для этого филиала ещё не указаны. Оператор позвонит вам для оплаты."
 
 #: templates/orders/pay.html
 msgid "I have paid"
@@ -3907,17 +3504,12 @@ msgid "Payment for order #%(id)s"
 msgstr "Оплата заказа #%(id)s"
 
 #: templates/orders/pay.html
-msgid ""
-"Press after the transfer — the manager will check the card and confirm."
+msgid "Press after the transfer — the manager will check the card and confirm."
 msgstr "Нажмите после перевода — менеджер проверит карту и подтвердит."
 
 #: templates/orders/pay.html
-msgid ""
-"Thank you! The manager is checking the payment. As soon as it is confirmed, "
-"the order goes to the kitchen."
-msgstr ""
-"Спасибо! Менеджер проверяет оплату. Сразу после подтверждения заказ уйдёт на"
-" кухню."
+msgid "Thank you! The manager is checking the payment. As soon as it is confirmed, the order goes to the kitchen."
+msgstr "Спасибо! Менеджер проверяет оплату. Сразу после подтверждения заказ уйдёт на кухню."
 
 #: templates/orders/pay.html
 msgid "Transfer to the card"
@@ -3948,11 +3540,8 @@ msgid "Questions about the order?"
 msgstr "Вопросы по заказу?"
 
 #: templates/orders/track.html
-msgid ""
-"Tell this code to the courier when you receive the order. Do not share it "
-"before that."
-msgstr ""
-"Назовите этот код курьеру, когда получите заказ. Не сообщайте его раньше."
+msgid "Tell this code to the courier when you receive the order. Do not share it before that."
+msgstr "Назовите этот код курьеру, когда получите заказ. Не сообщайте его раньше."
 
 #: templates/orders/track.html templates/partials/cart_drawer.html
 msgid "Your order"
@@ -4022,6 +3611,14 @@ msgstr "Почему вы хотите отменить?"
 msgid "Resend the code"
 msgstr "Отправить код ещё раз"
 
+#: templates/partials/active_order_bar.html
+msgid "Code for the courier"
+msgstr "Код для курьера"
+
+#: templates/partials/active_order_bar.html
+msgid "Track"
+msgstr "Отследить"
+
 #: templates/partials/ai_recommendation.html
 msgid "AI recommendation"
 msgstr "AI-рекомендация"
@@ -4031,16 +3628,8 @@ msgid "just for you"
 msgstr "специально для вас"
 
 #: templates/partials/auth_modal.html
-msgid ""
-"By continuing you agree to our <a href=\"%(offer_url)s\" target=\"_blank\" "
-"class=\"underline hover:text-white\">Terms</a> and <a "
-"href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-"
-"white\">Privacy Policy</a>."
-msgstr ""
-"Продолжая, вы соглашаетесь с <a href=\"%(offer_url)s\" target=\"_blank\" "
-"class=\"underline hover:text-white\">публичной офертой</a> и <a "
-"href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-"
-"white\">политикой конфиденциальности</a>."
+msgid "By continuing you agree to our <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Terms</a> and <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+msgstr "Продолжая, вы соглашаетесь с <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">публичной офертой</a> и <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">политикой конфиденциальности</a>."
 
 #: templates/partials/auth_modal.html
 msgid "Change"
@@ -4089,11 +3678,8 @@ msgid "Gender"
 msgstr "Пол"
 
 #: templates/partials/auth_modal.html
-msgid ""
-"Get <span class=\"text-white\">%(percent)s%% cashback</span> on every order."
-msgstr ""
-"Получайте <span class=\"text-white\">%(percent)s%% кешбэка</span> с каждого "
-"заказа."
+msgid "Get <span class=\"text-white\">%(percent)s%% cashback</span> on every order."
+msgstr "Получайте <span class=\"text-white\">%(percent)s%% кешбэка</span> с каждого заказа."
 
 #: templates/partials/auth_modal.html
 msgid "Smart redirect"
@@ -4105,19 +3691,12 @@ msgid "Staff"
 msgstr "Вход для"
 
 #: templates/partials/auth_modal.html
-msgid ""
-"Super Admin, manager, kitchen and couriers sign in with the login and "
-"password given by the administrator."
-msgstr ""
-"Супер-админ, менеджер, кухня и курьеры входят по логину и паролю от "
-"администратора."
+msgid "Super Admin, manager, kitchen and couriers sign in with the login and password given by the administrator."
+msgstr "Супер-админ, менеджер, кухня и курьеры входят по логину и паролю от администратора."
 
 #: templates/partials/auth_modal.html
-msgid ""
-"This number has not been used for a long time — a new clean profile will be "
-"opened for you."
-msgstr ""
-"Этот номер долго не использовался — для вас будет создан новый профиль."
+msgid "This number has not been used for a long time — a new clean profile will be opened for you."
+msgstr "Этот номер долго не использовался — для вас будет создан новый профиль."
 
 #: templates/partials/auth_modal.html
 msgid "We sent an SMS code to"
@@ -4157,12 +3736,8 @@ msgid "Add to your order"
 msgstr "Добавьте к заказу"
 
 #: templates/partials/cart_drawer.html
-msgid ""
-"After placing the order you will see the branch card number / Click link. "
-"The order goes to the kitchen once the payment is confirmed."
-msgstr ""
-"После оформления вы увидите номер карты филиала / ссылку Click. Заказ уйдёт "
-"на кухню после подтверждения оплаты."
+msgid "After placing the order you will see the branch card number / Click link. The order goes to the kitchen once the payment is confirmed."
+msgstr "После оформления вы увидите номер карты филиала / ссылку Click. Заказ уйдёт на кухню после подтверждения оплаты."
 
 #: templates/partials/cart_drawer.html
 msgid "Apply"
@@ -4177,16 +3752,8 @@ msgid "Book a table"
 msgstr "Забронировать стол"
 
 #: templates/partials/cart_drawer.html
-msgid ""
-"By placing the order you accept the <a href=\"%(offer_url)s\" "
-"target=\"_blank\" class=\"underline hover:text-white\">public offer</a> and "
-"the <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline "
-"hover:text-white\">Privacy Policy</a>."
-msgstr ""
-"Оформляя заказ, вы принимаете условия <a href=\"%(offer_url)s\" "
-"target=\"_blank\" class=\"underline hover:text-white\">публичной оферты</a> "
-"и <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline "
-"hover:text-white\">политики конфиденциальности</a>."
+msgid "By placing the order you accept the <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">public offer</a> and the <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">Privacy Policy</a>."
+msgstr "Оформляя заказ, вы принимаете условия <a href=\"%(offer_url)s\" target=\"_blank\" class=\"underline hover:text-white\">публичной оферты</a> и <a href=\"%(privacy_url)s\" target=\"_blank\" class=\"underline hover:text-white\">политики конфиденциальности</a>."
 
 #: templates/partials/cart_drawer.html
 msgid "Card"
@@ -4285,12 +3852,8 @@ msgid "Search street or landmark"
 msgstr "Поиск улицы или ориентира"
 
 #: templates/partials/cart_drawer.html
-msgid ""
-"Some dishes are temporarily unavailable at branch “{branch}”. Remove them or"
-" choose another branch."
-msgstr ""
-"Некоторые блюда временно недоступны в филиале «{branch}». Удалите их или "
-"выберите другой филиал."
+msgid "Some dishes are temporarily unavailable at branch “{branch}”. Remove them or choose another branch."
+msgstr "Некоторые блюда временно недоступны в филиале «{branch}». Удалите их или выберите другой филиал."
 
 #: templates/partials/cart_drawer.html
 msgid "Table number"

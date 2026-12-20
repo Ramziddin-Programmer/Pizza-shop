@@ -49,6 +49,7 @@
   {% block site_footer %}
   {% if not user.is_employee %}
   {% include "partials/footer.html" %}
+  {% if not user.is_employee %}{% include "partials/active_order_bar.html" %}{% endif %}
   {% include "partials/cart_drawer.html" %}
   {% include "partials/auth_modal.html" %}
   {% endif %}

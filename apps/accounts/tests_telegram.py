@@ -66,15 +66,28 @@ class LinkingTests(TestCase):
         self.assertFalse(user.has_usable_password())
         self.assertEqual(link_telegram_user({"id": 7}).pk, user.pk)
 
-    def test_contact_does_not_merge_into_password_account(self):
-        # Saytda telefon tasdiqlanmaydi: begona odam shu raqam bilan ro'yxatdan o'tgan bo'lishi mumkin
+    def test_contact_links_password_account_by_phone(self):
+        # Egasining qarori: sayt profili shu raqam bilan bo'lsa — Telegram unga ulanadi (bitta profil, bitta savatcha)
         site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")
         stub = link_telegram_user({"id": 7, "first_name": "Ali"})
-        with self.assertRaises(TelegramAuthError):
-            link_telegram_user({"id": 7}, phone="998901234567")
-        site_user.refresh_from_db()
-        self.assertIsNone(site_user.telegram_id)
-        self.assertTrue(User.objects.filter(pk=stub.pk).exists())
+        user = link_telegram_user({"id": 7}, phone="998901234567")
+        self.assertEqual(user.pk, site_user.pk)
+        self.assertEqual(user.telegram_id, 7)
+        self.assertFalse(User.objects.filter(pk=stub.pk).exists())
+
+    def test_contact_moves_telegram_orders_and_cart_to_site_account(self):
+        from apps.orders.models import AbandonedCart, Order
+
+        site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")
+        tg_user = link_telegram_user({"id": 7, "first_name": "Ali"})
+        order = Order.objects.create(user=tg_user, customer_name="Ali", phone="+998901234567")
+        AbandonedCart.objects.create(user=tg_user, items=[])
+        user = link_telegram_user({"id": 7}, phone="998901234567")
+        self.assertEqual(user.pk, site_user.pk)
+        order.refresh_from_db()
+        self.assertEqual(order.user_id, site_user.pk)
+        self.assertTrue(AbandonedCart.objects.filter(user=site_user).exists())
+        self.assertFalse(User.objects.filter(pk=tg_user.pk).exists())
 
     def test_contact_merges_into_passwordless_account(self):
         # Parolsiz profil (masalan, operator yaratgan) — unga hech kim parol bilan kira olmaydi, birlashtirish xavfsiz
@@ -212,13 +225,15 @@ class WebAppPhoneTests(TestCase):
         res = self.post("accounts:telegram_contact", {"response": make_contact_response({"user_id": 99, "phone_number": "998901234567"})})
         self.assertEqual(res.status_code, 403)
 
-    def test_contact_of_site_account_phone_refused(self):
+    def test_contact_of_site_account_phone_links_to_it(self):
+        # Sayt profili shu raqam bilan — Web App mijozi o'sha profilga ulanadi (sayt va bot savatchasi umumiy)
         site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")
         self.login_webapp()
         res = self.post("accounts:telegram_contact", {"response": make_contact_response({"user_id": 42, "phone_number": "+998901234567"})})
-        self.assertEqual(res.status_code, 400)
-        self.assertIn("phone", res.json()["errors"])
-        self.assertNotEqual(int(self.client.session["_auth_user_id"]), site_user.pk)
+        self.assertEqual(res.status_code, 200)
+        site_user.refresh_from_db()
+        self.assertEqual(site_user.telegram_id, 42)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), site_user.pk)
 
     def test_password_login_then_webapp_links_telegram(self):
         site_user = User.objects.create_user(email="a@mail.uz", phone="+998901234567", password="Xx-12345678")

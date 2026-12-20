@@ -31,6 +31,8 @@ class Command(BaseCommand):
             status=Order.Status.PENDING_PAYMENT,
             payment_status=Order.PaymentStatus.UNPAID,
             created_at__lt=cutoff,
+            # Mijoz "To'ladim" bosgan — pulni menejer tekshiradi, avtomatik bekor qilinmaydi
+            payment_claimed_at__isnull=True,
         ).order_by("pk")
         done = 0
         for order in orders:

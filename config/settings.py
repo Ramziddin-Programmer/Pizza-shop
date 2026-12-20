@@ -119,6 +119,7 @@ TEMPLATES = [
                 "apps.core.context_processors.asset_version",
                 "apps.core.context_processors.i18n_links",
                 "apps.core.context_processors.checkout",
+                "apps.core.context_processors.active_orders",
             ],
         },
     },

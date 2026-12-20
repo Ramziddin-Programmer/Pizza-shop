@@ -151,3 +151,43 @@ class CancelUnpaidCommandTests(CheckoutBase):
         self.assertEqual(old.status, Order.Status.CANCELLED)
         self.assertEqual(fresh.status, Order.Status.PENDING_PAYMENT)
         self.assertEqual(self.customer.bonus_balance, Decimal("5000"))
+
+    def test_payment_claimed_orders_are_not_auto_cancelled(self):
+        # Mijoz "To'ladim" bosgan: pulni menejer tekshiradi, 30 daqiqadan keyin ham avtomatik bekor qilinmaydi
+        claimed = Order.objects.create(customer_name="A", phone="+998901112233", status=Order.Status.PENDING_PAYMENT,
+                                       payment_method="payme", payment_claimed_at=timezone.now())
+        Order.objects.filter(pk=claimed.pk).update(created_at=timezone.now() - timedelta(hours=1))
+        call_command("cancel_unpaid_orders", "--minutes", "30", stdout=mock.MagicMock())
+        claimed.refresh_from_db()
+        self.assertEqual(claimed.status, Order.Status.PENDING_PAYMENT)
+
+
+class ActiveOrderBarTests(CheckoutBase):
+    """Mijoz kuzatish sahifasidan chiqib ketsa ham, har sahifa pastida ochiq buyurtmasi va kuryer kodi ko'rinadi."""
+
+    def make_order(self, **extra):
+        return Order.objects.create(user=self.customer, customer_name="A", phone="+998901112233", **extra)
+
+    def test_open_order_shown_on_home_with_track_link(self):
+        order = self.make_order(delivery_type=Order.DeliveryType.DELIVERY)
+        self.client.force_login(self.customer)
+        res = self.client.get(reverse("core:home"))
+        bar = res.context["active_order_bar"]
+        self.assertEqual([o["id"] for o in bar], [order.pk])
+        self.assertIn(str(order.public_id), bar[0]["url"])
+        self.assertEqual(bar[0]["code"], order.delivery_code)
+        self.assertContains(res, bar[0]["url"].replace("&", "&amp;"))
+
+    def test_closed_orders_and_other_customers_hidden(self):
+        self.make_order(status=Order.Status.DELIVERED)
+        Order.objects.create(customer_name="B", phone="+998901112244")
+        self.client.force_login(self.customer)
+        self.assertNotIn("active_order_bar", self.client.get(reverse("core:home")).context)
+
+    def test_guest_session_orders_shown(self):
+        order = Order.objects.create(customer_name="B", phone="+998901112244")
+        session = self.client.session
+        session["my_orders"] = [str(order.public_id)]
+        session.save()
+        bar = self.client.get(reverse("core:home")).context["active_order_bar"]
+        self.assertEqual([o["id"] for o in bar], [order.pk])

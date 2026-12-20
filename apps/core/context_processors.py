@@ -128,3 +128,42 @@ def asset_version(request):
         except OSError:
             pass
     return {"asset_v": max(stamps, default=0)}
+
+
+def active_orders(request):
+    """
+    Mijozning ochiq buyurtmalari — har sahifa pastidagi "Buyurtmangiz: ... · Kuzatish" paneli uchun.
+    Mijoz kuzatish sahifasidan chiqib ketsa ham (sayt yoki Telegram Web App) qaytib kirganda buyurtmasini topadi
+    va kuryerga aytadigan kodni ko'radi. Login bo'lgan mijoz — profil bo'yicha, aks holda sessiyadagi buyurtmalar.
+    """
+    user = getattr(request, "user", None)
+    if user is not None and user.is_authenticated and getattr(user, "is_employee", False):
+        return {}
+    from apps.orders.models import Order
+    from apps.orders.views import private_track_path
+
+    if user is not None and user.is_authenticated:
+        qs = Order.objects.filter(user=user)
+    else:
+        session = getattr(request, "session", None)
+        ids = (session.get("my_orders") if session is not None else None) or []
+        if not ids:
+            return {}
+        qs = Order.objects.filter(public_id__in=ids)
+    orders = list(qs.exclude(status__in=Order.CLOSED_STATUSES).order_by("-created_at")[:3])
+    if not orders:
+        return {}
+    show_code = getattr(settings, "DELIVERY_CODE_REQUIRED", True)
+    return {
+        "active_order_bar": [
+            {
+                "id": o.pk,
+                "public_id": str(o.public_id),
+                "status": o.status,
+                "status_label": o.get_status_display(),
+                "url": private_track_path(o),
+                "code": o.delivery_code if show_code and o.delivery_code else "",
+            }
+            for o in orders
+        ]
+    }
