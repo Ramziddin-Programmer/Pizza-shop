@@ -415,6 +415,9 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
+# Brauzer statik fayllarni (CSS, JS, shrift, rasm) 7 kun keshlaydi — har sahifada qayta so'ramaydi.
+# CSS/JS manzilida ?v=<versiya> bor (asset_version): yangi deployda darhol yangilanadi.
+WHITENOISE_MAX_AGE = 0 if DEBUG else int(os.getenv("STATIC_MAX_AGE", str(7 * 24 * 3600)))
 
 # --- Loglar: konsolga (Docker loglari), xatolar alohida ---
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
