@@ -163,3 +163,12 @@ $C up -d --build          # yangilash (kod yuklangandan keyin; migrate avtomatik
 
 Zaxira nusxalar: `/opt/pizzashop/backups/` (har kuni, 14 kun). Kompyuterdagi `start_all.bat` ni ishga tushirmang —
 botlar serverda ishlaydi, bitta token ikki joyda ishlasa Telegram "Conflict" beradi.
+
+### Avtomatik deploy (GitHub Actions)
+
+`main` ga push → testlar (SQLite + PostgreSQL) va Docker build → `deploy` bosqichi kodni (`git archive`) SSH orqali
+serverga yuboradi. Serverdagi kalit `restrict,command="/usr/local/bin/pizzashop-deploy"` bilan cheklangan — u bilan
+faqat `deploy/server-deploy.sh` ishlaydi: bazaning zaxira nusxasi (`backups/predeploy-*.dump`, 7 kun) → kod
+(`.env` va `backups/` tegilmaydi) → build → sayt tekshiruvi; sayt tirilmasa — oldingi image'ga qaytadi.
+Skript o'zgarsa, serverga qayta nusxalang: `scp deploy/server-deploy.sh root@<server>:/usr/local/bin/pizzashop-deploy`.
+GitHub Secrets: `DEPLOY_SSH_KEY` (deploy kalitining maxfiy qismi), `DEPLOY_KNOWN_HOSTS` (`ssh-keyscan -t ed25519 <server>`).
