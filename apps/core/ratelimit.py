@@ -6,12 +6,32 @@ So'rovlar sonini cheklash (rate limiting) — Django keshi orqali (productionda 
 
 Limitdan oshsa — 429 va JSON xato ({"ok": false, "errors": {"form": ...}}), frontend uni toast qilib ko'rsatadi.
 """
+import ipaddress
 from functools import wraps
 
 from django.conf import settings
 from django.core.cache import cache
 from django.http import JsonResponse
 from django.utils.translation import gettext as _
+
+
+# IP aniqlanmasa (masalan, testlardagi force_login: REMOTE_ADDR siz so'rov). "unknown" emas — django-axes IP ni
+# bazaga yozadi, PostgreSQL ning inet maydoni esa faqat to'g'ri IP ni qabul qiladi.
+FALLBACK_IP = "127.0.0.1"
+
+
+def _valid_ip(value) -> str | None:
+    """To'g'ri IPv4/IPv6 bo'lsa — o'zi, aks holda None."""
+    value = (value or "").strip()
+    try:
+        ipaddress.ip_address(value)
+    except ValueError:
+        return None
+    return value
+
+
+def _remote_addr(request) -> str:
+    return _valid_ip(request.META.get("REMOTE_ADDR")) or FALLBACK_IP
 
 
 def client_ip(request) -> str:
@@ -23,10 +43,8 @@ def client_ip(request) -> str:
     header = getattr(settings, "CLIENT_IP_HEADER", "")
     if header and request.META.get(header):
         return trusted_client_ip(request)
-    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if forwarded:
-        return forwarded.split(",")[0].strip()[:45]
-    return (request.META.get("REMOTE_ADDR") or "unknown")[:45]
+    forwarded = _valid_ip(request.META.get("HTTP_X_FORWARDED_FOR", "").split(",")[0])
+    return forwarded or _remote_addr(request)
 
 
 def trusted_client_ip(request) -> str:
@@ -40,10 +58,10 @@ def trusted_client_ip(request) -> str:
     """
     header = getattr(settings, "CLIENT_IP_HEADER", "")
     if header:
-        value = (request.META.get(header) or "").split(",")[0].strip()
+        value = _valid_ip((request.META.get(header) or "").split(",")[0])
         if value:
-            return value[:45]
-    return (request.META.get("REMOTE_ADDR") or "unknown")[:45]
+            return value
+    return _remote_addr(request)
 
 
 def axes_username(request, credentials=None) -> str | None:
