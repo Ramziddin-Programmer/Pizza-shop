@@ -341,7 +341,8 @@ def courier_decline(order, courier, *, timeout=False) -> str | None:
     from apps.orders.models import Order
 
     with transaction.atomic():
-        fresh = Order.objects.select_for_update().select_related("branch").filter(pk=order.pk).first()
+        # of=("self",): PostgreSQL LEFT JOIN (branch bo'sh bo'lishi mumkin) ning nullable tomonini qulflay olmaydi
+        fresh = Order.objects.select_for_update(of=("self",)).select_related("branch").filter(pk=order.pk).first()
         if fresh is None or fresh.courier_id != courier.pk or not fresh.is_active:
             return _("Order #%(id)s is no longer assigned to you.") % {"id": order.pk}
         if fresh.picked_up_at or fresh.status == Order.Status.ON_THE_WAY:

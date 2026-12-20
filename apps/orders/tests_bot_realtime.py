@@ -501,6 +501,14 @@ class ReceiptTests(CheckoutBase):
 # ---------------------------------------------------------------- 4. WebSocket
 
 class WebSocketTests(CheckoutBase):
+    def setUp(self):
+        super().setUp()
+        # channels.database_sync_to_async har chaqiruvda close_old_connections() qiladi; TestCase tranzaksiyasi ichida
+        # (autocommit o'chiq) bu PostgreSQL ulanishini yopib qo'yadi (SQLite xotira bazasini Django yopmaydi).
+        patcher = mock.patch("channels.db.close_old_connections")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def connect(self, user):
         from channels.testing import WebsocketCommunicator
 
