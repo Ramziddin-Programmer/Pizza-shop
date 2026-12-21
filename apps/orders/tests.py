@@ -10,7 +10,7 @@ from decimal import Decimal
 from unittest import mock
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone, translation
 
@@ -20,7 +20,7 @@ from apps.catalog.models import Category, Ingredient, Product, ProductSize
 from apps.core.models import SiteSettings
 
 from .models import AbandonedCart, DeliveryTariff, HappyHour, Order, PromoBroadcast, PromoCode
-from .services import CheckoutError, build_quote, place_order
+from .services import CheckoutError, build_quote, place_order, save_cart_snapshot
 
 User = get_user_model()
 TZ = timezone.get_current_timezone()
@@ -464,3 +464,24 @@ class OrderPrivacyScopeTests(TestCase):
         self.assertFalse(self.check(None))
         self.order.courier_id = other_courier.pk
         self.assertTrue(self.check(other_courier))
+
+
+@override_settings(CUSTOMER_TELEGRAM_ONLY=True)
+class TelegramOnlyReloadTests(CheckoutBase):
+    """Telegram orqali kirgach sahifa yangilanadi: savatcha va faol buyurtmani kuzatish paneli saqlanib qoladi."""
+
+    def setUp(self):
+        super().setUp()
+        self.customer.phone_verified_at = timezone.now()
+        self.customer.save(update_fields=["phone_verified_at"])
+        self.client.force_login(self.customer)
+
+    def test_cart_and_track_bar_survive_reload(self):
+        order = place_order(self.data(), self.customer)
+        save_cart_snapshot(self.customer, self.items(qty=3))
+        res = self.client.get(reverse("core:home"))  # Telegram kirishidan keyingi location.reload()
+        self.assertContains(res, reverse("orders:track", args=[order.public_id]))
+        cfg = res.context["checkout_config"]
+        self.assertEqual(cfg["cartOwner"], self.customer.pk)
+        self.assertEqual(cfg["cart"][0]["qty"], 3)
+        self.assertContains(res, 'readonly x-model="$store.checkout.phone"')

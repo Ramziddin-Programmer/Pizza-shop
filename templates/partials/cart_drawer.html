@@ -300,8 +300,9 @@
           </template>
           <div>
             {% if customer_telegram_only and user.is_authenticated %}{# Faqat Telegram'da tasdiqlangan o'z raqami #}
-            <input type="tel" class="auth-input !h-11 text-sm opacity-80" readonly value="{{ user.phone|default:'' }}"
-                   x-init="$store.checkout.phone = $el.value" aria-label="{% translate 'Phone number' %}">
+            {# x-model: Mini App'da raqam ulashilsa (sahifa yangilanmaydi) maydon o'zi yangilanadi #}
+            <input type="tel" class="auth-input !h-11 text-sm opacity-80" readonly x-model="$store.checkout.phone"
+                   x-init="$store.checkout.phone = '{{ user.phone|default:''|escapejs }}'" aria-label="{% translate 'Phone number' %}">
             <p class="mt-1 text-xs text-brand-muted">{% translate "Your phone number confirmed in Telegram." %}</p>
             {% else %}
             <input type="tel" class="auth-input !h-11 text-sm" maxlength="19" autocomplete="tel" inputmode="tel" x-model="$store.checkout.phone"
