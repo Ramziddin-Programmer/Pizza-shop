@@ -427,3 +427,19 @@ class TelegramOnlyModeTests(TestCase):
         self.client.logout()
         res = self.post("orders:place", {"items": []})  # mehmon — buyurtma yo'q
         self.assertEqual(res.status_code, 401)
+
+    def test_order_phone_forced_to_own_verified_phone(self):
+        from unittest import mock as _m
+        user = User.objects.create_user("t2", telegram_id=6, phone="+998901112233", phone_verified_at=timezone.now())
+        self.client.force_login(user)
+        with _m.patch("apps.orders.views.place_order", side_effect=lambda data, *a, **k: self.fail(data["phone"])
+                      if data["phone"] != "+998901112233" else (_ for _ in ()).throw(RuntimeError("ok"))):
+            with self.assertRaisesMessage(RuntimeError, "ok"):
+                self.post("orders:place", {"items": [], "phone": "+998907777777"})
+
+    def test_legacy_unverified_password_profile_claimed_via_telegram(self):
+        old = User.objects.create_user(email="l@mail.uz", phone="+998903334455", password="Xx-12345678")
+        user = link_telegram_user({"id": 77}, phone="+998903334455")
+        self.assertEqual(user.pk, old.pk)
+        self.assertEqual(user.telegram_id, 77)
+        self.assertIsNotNone(user.phone_verified_at)

@@ -3931,6 +3931,10 @@ msgstr "Qayta urinish"
 msgid "Use cashback points"
 msgstr "Keshbek ballarini ishlatish"
 
+#: templates/partials/cart_drawer.html
+msgid "Your phone number confirmed in Telegram."
+msgstr "Telegram'da tasdiqlangan raqamingiz."
+
 #: templates/partials/event_card.html
 msgid "More"
 msgstr "Batafsil"

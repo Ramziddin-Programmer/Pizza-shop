@@ -184,7 +184,10 @@ def _link_telegram_user(tg: dict, phone: str | None = None, current: User | None
         # kontakti (Telegram raqamni tasdiqlagan) unga ulanadi: sayt va bot buyurtmalari, savatchasi bitta profilda.
         # Raqami tasdiqlanmagan parolli profilga ulanmaydi: begona odam boshqaning raqami bilan ro'yxatdan o'tgan
         # bo'lishi mumkin. Bunday mijoz saytga paroli bilan kirib "Telegram orqali kirish" ni bossa — profillar birlashadi.
-        if owner and owner.pk != getattr(user, "pk", None) and owner.has_usable_password() and not owner.phone_verified_at:
+        # Telegram-only rejimida parol bilan kirib bo'lmaydi: eski mijoz o'z profiliga faqat shu yo'l bilan qaytadi.
+        # Raqam egaligini Telegram isbotladi — profil (buyurtmalar, keshbek) raqam egasiga beriladi.
+        if (owner and owner.pk != getattr(user, "pk", None) and owner.has_usable_password() and not owner.phone_verified_at
+                and not settings.CUSTOMER_TELEGRAM_ONLY):
             raise TelegramAuthError(SITE_ACCOUNT_PHONE_MESSAGE)
         if owner and user and owner.pk != user.pk:
             if owner.telegram_id and owner.telegram_id != tg_id:

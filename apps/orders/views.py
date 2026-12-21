@@ -123,6 +123,10 @@ def place_order_view(request):
         if request.user.is_customer and not (request.user.phone and request.user.phone_verified_at):
             return JsonResponse({"ok": False, "needLogin": True, "errors": {
                 "form": _("Share your phone number in our Telegram bot to place an order.")}}, status=401)
+        if request.user.is_customer:
+            # Aloqa raqami — faqat hisobning Telegram'da tasdiqlangan raqami (saytda maydon o'zgartirib bo'lmaydi;
+            # boshqa raqam yuborilsa ham e'tiborga olinmaydi — begona raqam bilan buyurtma yo'q)
+            data["phone"] = request.user.phone
     elif settings.PHONE_VERIFICATION_REQUIRED and phone and not otp.is_verified(request, phone):
         return JsonResponse(
             {"ok": False, "needOtp": True, "errors": {"otp": _("Confirm your phone number with the SMS code.")}}, status=400

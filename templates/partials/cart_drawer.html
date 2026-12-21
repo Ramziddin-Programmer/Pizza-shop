@@ -299,9 +299,15 @@
             </div>
           </template>
           <div>
+            {% if customer_telegram_only and user.is_authenticated %}{# Faqat Telegram'da tasdiqlangan o'z raqami #}
+            <input type="tel" class="auth-input !h-11 text-sm opacity-80" readonly value="{{ user.phone|default:'' }}"
+                   x-init="$store.checkout.phone = $el.value" aria-label="{% translate 'Phone number' %}">
+            <p class="mt-1 text-xs text-brand-muted">{% translate "Your phone number confirmed in Telegram." %}</p>
+            {% else %}
             <input type="tel" class="auth-input !h-11 text-sm" maxlength="19" autocomplete="tel" inputmode="tel" x-model="$store.checkout.phone"
                    :class="$store.checkout.errors.phone && 'is-invalid'" @input="$store.checkout.phoneChanged()"
                    placeholder="+998 90 123 45 67" aria-label="{% translate 'Phone number' %}">
+            {% endif %}
             <p x-show="$store.checkout.errors.phone" class="auth-error" x-text="$store.checkout.errors.phone"></p>
           </div>
 

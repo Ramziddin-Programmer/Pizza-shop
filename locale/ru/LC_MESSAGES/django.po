@@ -3931,6 +3931,10 @@ msgstr "Повторить"
 msgid "Use cashback points"
 msgstr "Списать баллы кешбэка"
 
+#: templates/partials/cart_drawer.html
+msgid "Your phone number confirmed in Telegram."
+msgstr "Ваш номер, подтверждённый в Telegram."
+
 #: templates/partials/event_card.html
 msgid "More"
 msgstr "Подробнее"
