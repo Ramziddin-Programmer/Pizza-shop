@@ -73,6 +73,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: docker build
         run: docker build -t pizzashop:ci .
+      - name: Zaxira xizmati image'i yig'iladimi (pg_dump + age + rclone)
+        run: |
+          docker build -t pizzashop-backup:ci deploy/backup
+          docker run --rm --entrypoint sh pizzashop-backup:ci -c 'pg_dump --version && age --version && rclone version | head -1 && sh -n /usr/local/bin/pizzashop-backup'
 
   # Avtomatik deploy: faqat main ga push bo'lganda va testlar + Docker build muvaffaqiyatli o'tganda.
   # Kod serverga SSH orqali yuboriladi; serverdagi kalit cheklangan — faqat /usr/local/bin/pizzashop-deploy

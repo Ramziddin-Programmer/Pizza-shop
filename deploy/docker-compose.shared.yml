@@ -121,24 +121,25 @@ services:
     restart: unless-stopped
     logging: *logging
 
+  # Har kuni 03:00: lokal zaxira (./backups, 14 kun) + shifrlangan nusxa Backblaze B2 ga; yakshanba — tiklash testi.
+  # Sozlash: deploy/backup/README.md (B2_*, BACKUP_AGE_RECIPIENT — .env da; bo'lmasa faqat lokal zaxira)
   backup:
-    image: postgres:16-alpine
+    build: ./deploy/backup
+    image: pizzashop-backup:latest
+    env_file: .env
     environment:
       PGPASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Asia/Tashkent
     volumes:
       - ./backups:/backups
-    entrypoint: ["sh", "-c"]
-    command:
-      - |
-        while true; do
-          ts=$$(date +%Y%m%d-%H%M)
-          pg_dump -h db -U pizzashop -Fc pizzashop > "/backups/pizzashop-$$ts.dump" && echo "backup ok: $$ts"
-          find /backups -name '*.dump' -mtime +14 -delete
-          sleep 86400
-        done
+    healthcheck:
+      test: ["CMD-SHELL", "test -n \"$$(find /tmp/backup-heartbeat -mmin -15)\""]
+      interval: 5m
+      timeout: 10s
+      retries: 2
     depends_on:
       db: { condition: service_healthy }
-    mem_limit: 48m
+    mem_limit: 128m
     restart: unless-stopped
     logging: *logging
 

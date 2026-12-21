@@ -107,24 +107,17 @@ services:
       - web
     restart: unless-stopped
 
-  # Har kuni bazaning zaxira nusxasi ./backups ga (14 kundan eskilari o'chiriladi)
+  # Har kuni 03:00: lokal zaxira ./backups ga (14 kun) + .env da B2 sozlangan bo'lsa shifrlangan nusxa Backblaze B2 ga.
+  # Batafsil: deploy/backup/README.md
   backup:
-    image: postgres:16-alpine
+    build: ./deploy/backup
+    image: pizzashop-backup:latest
+    env_file: .env
     environment:
       PGPASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Asia/Tashkent
     volumes:
       - ./backups:/backups
-    entrypoint: ["sh", "-c"]
-    command:
-      - |
-        while true; do
-          ts=$$(date +%Y%m%d-%H%M)
-          for db in pizzashop; do
-            pg_dump -h db -U pizzashop -Fc "$$db" > "/backups/$$db-$$ts.dump" && echo "backup ok: $$db-$$ts"
-          done
-          find /backups -name '*.dump' -mtime +14 -delete
-          sleep 86400
-        done
     depends_on:
       db: { condition: service_healthy }
     restart: unless-stopped
