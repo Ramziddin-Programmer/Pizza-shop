@@ -209,6 +209,10 @@ msgid "Password reset by email is not available. Ask the Super Admin to reset yo
 msgstr "Email orqali parolni tiklash ishlamaydi. Parolni tiklashni Super Admindan so'rang."
 
 #: apps/accounts/views.py
+msgid "Please log in with Telegram."
+msgstr "Iltimos, Telegram orqali kiring."
+
+#: apps/accounts/views.py
 msgid "Please share your own phone number."
 msgstr "Iltimos, o‘zingizning raqamingizni ulashing."
 
@@ -1531,6 +1535,10 @@ msgstr "#%(id)s buyurtma yaratildi. Karta / Click orqali to'lang — to'lov tasd
 #: apps/orders/views.py
 msgid "Pre-order #%(id)s accepted for %(time)s."
 msgstr "#%(id)s oldindan buyurtma %(time)s ga qabul qilindi."
+
+#: apps/orders/views.py
+msgid "Share your phone number in our Telegram bot to place an order."
+msgstr "Buyurtma berish uchun Telegram botimizda raqamingizni ulashing."
 
 #: apps/orders/views.py
 msgid "Staff accounts cannot place orders. Log in with a customer account."

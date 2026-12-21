@@ -425,3 +425,42 @@ class OrderMoneyEffectsTests(TestCase):
         order.set_status(Order.Status.DELIVERED)
         order.refresh_from_db()
         self.assertIn("+4 500", customer_status_text(order))
+
+
+class OrderPrivacyScopeTests(TestCase):
+    """Manzil va kuryer xaritasi: faqat egasi, biriktirilgan kuryer yoki shu filial xodimi."""
+
+    def setUp(self):
+        import uuid
+        from types import SimpleNamespace
+        self.b1 = Branch.objects.create(name="A", address="x", latitude=41.3, longitude=69.2)
+        self.b2 = Branch.objects.create(name="B", address="y", latitude=41.4, longitude=69.3)
+        self.owner = User.objects.create_user("own", password="x", phone="+998900000001")
+        self.order = SimpleNamespace(user_id=self.owner.pk, public_id=uuid.uuid4(), branch_id=self.b1.pk, courier_id=None)
+
+    def check(self, user):
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory
+        from apps.orders.views import can_view_private
+        req = RequestFactory().get("/")
+        req.session = {}
+        req.user = user or AnonymousUser()
+        return can_view_private(req, self.order)
+
+    def test_scope(self):
+        def mk(name, role, branch):
+            return User.objects.create_user(name, password="x", role=role, branch=branch)
+        same = mk("m1", User.Role.MANAGER, self.b1)
+        other = mk("m2", User.Role.MANAGER, self.b2)
+        other_courier = mk("c2", User.Role.COURIER, self.b2)
+        admin = mk("sa", User.Role.SUPER_ADMIN, None)
+        stranger = User.objects.create_user("s", password="x", phone="+998900000002")
+        self.assertTrue(self.check(self.owner))
+        self.assertTrue(self.check(same))
+        self.assertTrue(self.check(admin))
+        self.assertFalse(self.check(other))
+        self.assertFalse(self.check(other_courier))
+        self.assertFalse(self.check(stranger))
+        self.assertFalse(self.check(None))
+        self.order.courier_id = other_courier.pk
+        self.assertTrue(self.check(other_courier))

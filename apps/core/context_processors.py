@@ -10,7 +10,8 @@ LANG_SHORT = {"uz": "UZ", "ru": "RU", "en": "EN"}
 
 def site(request):
     """Har bir shablonda `site` (ish vaqti, telefon...) va xodimning filiali (`staff_branch`) mavjud bo'ladi."""
-    ctx = {"site": SiteSettings.load(), "vapid_public_key": settings.VAPID_PUBLIC_KEY}
+    ctx = {"site": SiteSettings.load(), "vapid_public_key": settings.VAPID_PUBLIC_KEY,
+           "customer_telegram_only": settings.CUSTOMER_TELEGRAM_ONLY}
     user = getattr(request, "user", None)
     if user is not None and user.is_authenticated and getattr(user, "branch_id", None):
         from apps.branches.models import Branch

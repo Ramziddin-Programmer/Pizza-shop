@@ -23,7 +23,7 @@ from apps.core.ratelimit import client_ip, ratelimit
 from . import otp, phone_auth
 from .backends import normalize_phone
 from .roles import redirect_for
-from .views import errors_response, read_json, start_session, user_payload
+from .views import customer_alt_auth, errors_response, read_json, start_session, user_payload
 
 PHONE_ERROR = "Use the format +998 90 123 45 67"
 SESSION_KEY = "phone_auth"
@@ -40,6 +40,7 @@ def _send(request, phone: str, extra: dict) -> JsonResponse:
     return JsonResponse(data)
 
 
+@customer_alt_auth
 @require_POST
 @ratelimit("phone-start", limit=10, window=60)
 def phone_start_view(request):
@@ -61,6 +62,7 @@ def _parse_birth_date(value: str):
     return d if date(today.year - 110, 1, 1) <= d <= today else None
 
 
+@customer_alt_auth
 @require_POST
 @ratelimit("phone-verify", limit=20, window=60)
 def phone_verify_view(request):
@@ -122,6 +124,7 @@ def _customer_or_403(request):
     return user
 
 
+@customer_alt_auth
 @require_POST
 @ratelimit("phone-change", limit=10, window=60)
 def phone_change_send_view(request):
@@ -140,6 +143,7 @@ def phone_change_send_view(request):
     return _send(request, phone, {})
 
 
+@customer_alt_auth
 @require_POST
 @ratelimit("phone-change-verify", limit=20, window=60)
 def phone_change_verify_view(request):

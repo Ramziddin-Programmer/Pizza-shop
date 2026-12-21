@@ -62,9 +62,14 @@ def grant_access_from_key(request, order) -> bool:
 
 
 def can_view_private(request, order) -> bool:
-    """Manzil va kuryer xaritasini ko'rish: buyurtma egasi yoki xodim."""
+    """Manzil va kuryer xaritasini ko'rish: buyurtma egasi, biriktirilgan kuryer yoki shu filial xodimi."""
+    if owns_order(request, order):
+        return True
     user = request.user
-    return owns_order(request, order) or bool(user.is_authenticated and user.is_employee)
+    if not (user.is_authenticated and user.is_employee):
+        return False
+    from apps.branches.scope import can_access_order
+    return order.courier_id == user.pk or can_access_order(user, order)
 
 
 def read_json(request) -> dict:
@@ -113,7 +118,12 @@ def place_order_view(request):
     data = read_json(request)
     # Soxta buyurtmalardan himoya: telefon SMS kod bilan tasdiqlangan bo'lishi kerak (apps.accounts.otp)
     phone = normalize_phone(data.get("phone") or "")
-    if settings.PHONE_VERIFICATION_REQUIRED and phone and not otp.is_verified(request, phone):
+    if settings.CUSTOMER_TELEGRAM_ONLY:
+        # SMS yo'q: hisob raqami Telegram'da tasdiqlangan bo'lishi shart (Telegram orqali kirish shuni ta'minlaydi)
+        if request.user.is_customer and not (request.user.phone and request.user.phone_verified_at):
+            return JsonResponse({"ok": False, "needLogin": True, "errors": {
+                "form": _("Share your phone number in our Telegram bot to place an order.")}}, status=401)
+    elif settings.PHONE_VERIFICATION_REQUIRED and phone and not otp.is_verified(request, phone):
         return JsonResponse(
             {"ok": False, "needOtp": True, "errors": {"otp": _("Confirm your phone number with the SMS code.")}}, status=400
         )

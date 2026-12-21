@@ -360,6 +360,9 @@ ESKIZ_PASSWORD = os.getenv("ESKIZ_PASSWORD", "")
 SMS_SENDER = os.getenv("SMS_SENDER", "4546")
 # Buyurtma berishdan oldin telefon SMS kod bilan tasdiqlanadimi (soxta buyurtmalardan himoya)
 PHONE_VERIFICATION_REQUIRED = env_bool("PHONE_VERIFICATION_REQUIRED", True)
+# Mijozlar FAQAT Telegram orqali kiradi / ro'yxatdan o'tadi (raqamni Telegram tasdiqlaydi). SMS, parol, Google
+# kirishlari yopiq va saytda ko'rinmaydi. SMS (Eskiz) ulangach qaytarish: CUSTOMER_TELEGRAM_ONLY=False
+CUSTOMER_TELEGRAM_ONLY = env_bool("CUSTOMER_TELEGRAM_ONLY", True)
 # Eskiz test rejimi (akkaunt hali faollashtirilmagan): Eskiz faqat o'zining test matnini qabul qiladi —
 # SMS shu matn bilan yuboriladi, haqiqiy kod esa saytda ko'rsatiladi (yolg'on buyurtma himoyasi sinovi uchun).
 ESKIZ_TEST_MODE = env_bool("ESKIZ_TEST_MODE", False)
@@ -380,6 +383,8 @@ if _TESTING:
     # Mavjud testlar tasdiqlashsiz ishlaydi; OTP testlari override_settings bilan yoqadi
     PHONE_VERIFICATION_REQUIRED = False
     SMS_BACKEND = "console"
+    # Mavjud (SMS / parol) testlar uchun; Telegram-only testlari override_settings bilan yoqadi
+    CUSTOMER_TELEGRAM_ONLY = False
 
 # --- WebSocket (Django Channels): xodim panellari real-time yangilanadi (apps/dashboard/realtime.py) ---
 # REDIS_URL bo'lsa Redis kanal qatlami — web va bot (alohida jarayonlar) bir-biriga xabar bera oladi.

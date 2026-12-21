@@ -34,6 +34,19 @@ logger = logging.getLogger(__name__)
 MAX_JSON_BYTES = 10_000
 
 
+def customer_alt_auth(view):
+    """Mijozning SMS / parol / Google kirishi: CUSTOMER_TELEGRAM_ONLY=True bo'lsa yopiq (faqat Telegram orqali)."""
+    from functools import wraps
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if settings.CUSTOMER_TELEGRAM_ONLY:
+            return JsonResponse({"ok": False, "errors": {"form": _("Please log in with Telegram.")}}, status=404)
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
 def user_payload(user):
     """Frontendga (navbar, modal) beriladigan ma'lumot. Hech qanday maxfiy maydon yo'q."""
     if user is None or not user.is_authenticated:
@@ -100,7 +113,8 @@ def login_view(request):
     user = authenticate(request, identifier=identifier, password=password)
     if getattr(request, "axes_locked_out", False):
         return lockout_response(request)
-    if user is None or (data.get("staff") and not user.is_employee):
+    staff_only = data.get("staff") or settings.CUSTOMER_TELEGRAM_ONLY
+    if user is None or (staff_only and not user.is_employee):
         # "Xodimlar kirishi" tabi: mijoz hisobi bu yerdan kira olmaydi (mijozlar — telefon + SMS kod)
         return errors_response({"form": _("Incorrect login or password.")})
 
@@ -132,6 +146,7 @@ def after_login_url(request, user, next_url=None):
     return redirect_for(request, user, next_url)
 
 
+@customer_alt_auth
 @sensitive_post_parameters()
 @require_POST
 def signup_view(request):
@@ -229,7 +244,8 @@ def _telegram_login(request, tg_user: dict, *, webapp: bool):
 
     try:
         # Saytga parol bilan kirib turgan mijoz "Telegram orqali kirish"ni bossa — Telegram shu profilga ulanadi
-        user = link_telegram_user(tg_user, current=request.user)
+        current = None if settings.CUSTOMER_TELEGRAM_ONLY else request.user  # Telegram-only: akkauntlar aralashmaydi
+        user = link_telegram_user(tg_user, current=current)
     except TelegramAuthError as e:
         return errors_response({"form": str(e)})
     if not user.is_active:
@@ -260,6 +276,7 @@ def telegram_webapp_login_view(request):
     return _telegram_login(request, tg_user, webapp=True)
 
 
+@customer_alt_auth
 @require_POST
 def google_login_view(request):
     """"Google bilan kirish": Google Identity Services ID tokeni → imzo tekshiriladi → mijoz sifatida kirish."""

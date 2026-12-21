@@ -7,11 +7,12 @@ from apps.core.ratelimit import client_ip, ratelimit
 
 from . import otp
 from .backends import normalize_phone
-from .views import read_json
+from .views import customer_alt_auth, read_json
 
 PHONE_ERROR = "Use the format +998 90 123 45 67"
 
 
+@customer_alt_auth
 @require_POST
 @ratelimit("otp-send", limit=5, window=60)
 def otp_send_view(request):
@@ -29,6 +30,7 @@ def otp_send_view(request):
     return JsonResponse(data)
 
 
+@customer_alt_auth
 @require_POST
 @ratelimit("otp-verify", limit=20, window=60)
 def otp_verify_view(request):

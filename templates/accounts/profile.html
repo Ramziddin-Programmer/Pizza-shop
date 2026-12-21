@@ -26,7 +26,9 @@
         <p class="font-semibold">📱 {% translate "Phone number" %}</p>
         <p class="mt-0.5 text-sm text-brand-muted" x-text="current || gettext('Not set')"></p>
       </div>
+      {% if not customer_telegram_only %}{# Hozircha raqam faqat Telegram orqali (SMS ulanmagan) #}
       <button type="button" x-show="step === 'idle'" @click="start()" class="btn-outline h-10 !px-5 text-sm">{% translate "Change phone number" %}</button>
+      {% endif %}
     </div>
     <div x-show="debugCode && step === 'code'" x-cloak class="mt-3 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-sm text-amber-200">
       <span class="font-mono text-xs font-bold">[TEST]</span> {% translate "Your SMS code:" %} <b class="font-mono tracking-[0.3em]" x-text="debugCode"></b>

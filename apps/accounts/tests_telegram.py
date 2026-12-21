@@ -359,3 +359,71 @@ class TelegramLinkLoginTests(TestCase):
         self.assertEqual((site_user.telegram_id, order.user_id), (77, site_user.pk))
         self.assertEqual(int(self.client.session["_auth_user_id"]), site_user.pk)
         self.assertIsNone(site_user.phone_verified_at)  # boshqa raqam — sayt raqami tasdiqlanmaydi
+
+
+@override_settings(TELEGRAM_BOT_TOKEN=TOKEN, TELEGRAM_ADMIN_CHAT_ID="", CUSTOMER_TELEGRAM_ONLY=True, RATELIMIT_ENABLED=False)
+class TelegramOnlyModeTests(TestCase):
+    """SMS ulanmaguncha: mijoz faqat Telegram orqali kiradi; akkauntlar aralashmaydi; buyurtma — tasdiqlangan raqam bilan."""
+
+    def post(self, name, body):
+        return self.client.post(reverse(name), data=json.dumps(body), content_type="application/json")
+
+    def test_sms_password_google_endpoints_closed(self):
+        for name, body in [
+            ("accounts:phone_start", {"phone": "+998901234567"}),
+            ("accounts:phone_verify", {"phone": "+998901234567", "code": "1234"}),
+            ("accounts:otp_send", {"phone": "+998901234567"}),
+            ("accounts:otp_verify", {"phone": "+998901234567", "code": "1234"}),
+            ("accounts:phone_change_send", {"phone": "+998901234567"}),
+            ("accounts:phone_change_verify", {"phone": "+998901234567", "code": "1234"}),
+            ("accounts:signup", {"name": "Ali", "email": "a@mail.uz", "phone": "+998901234567", "password": "Xx-12345678"}),
+            ("accounts:google_login", {"credential": "x"}),
+        ]:
+            res = self.post(name, body)
+            self.assertEqual(res.status_code, 404, name)
+            self.assertNotIn("debugCode", res.json(), name)
+        self.assertFalse(User.objects.exists())
+
+    def test_customer_password_login_refused_staff_allowed(self):
+        User.objects.create_user("mijoz", email="m@mail.uz", password="Xx-12345678")
+        User.objects.create_user("menejer", password="Xx-12345678", role=User.Role.MANAGER)
+        res = self.post("accounts:login", {"identifier": "mijoz", "password": "Xx-12345678"})
+        self.assertEqual(res.status_code, 400)
+        self.assertNotIn("_auth_user_id", self.client.session)
+        res = self.post("accounts:login", {"identifier": "menejer", "password": "Xx-12345678", "staff": True})
+        self.assertEqual(res.status_code, 200)
+
+    def test_login_modal_has_no_sms_form(self):
+        res = self.client.get(reverse("core:home"))
+        self.assertNotContains(res, 'id="cust-phone"')
+        self.assertContains(res, "telegramLogin()")
+
+    def test_other_telegram_account_is_separate_profile(self):
+        # A akkaunti bilan kirgan brauzerda B akkaunti bilan kirilsa — B ning o'z profili, A ga tegmaydi
+        self.post("accounts:telegram_webapp", {"initData": make_init_data({"id": 1, "first_name": "A"})})
+        a = User.objects.get(telegram_id=1)
+        self.post("accounts:telegram_webapp", {"initData": make_init_data({"id": 2, "first_name": "B"})})
+        b = User.objects.get(telegram_id=2)
+        self.assertNotEqual(a.pk, b.pk)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), b.pk)
+        a.refresh_from_db()
+        self.assertEqual(a.telegram_id, 1)
+
+    def test_site_session_is_not_merged_into_telegram(self):
+        # Eski (parolli) sessiyadagi mijoz Telegram bilan kirsa — Telegram unga ulanmaydi (aralashmaydi)
+        old = User.objects.create_user(email="o@mail.uz", phone="+998901111111", password="Xx-12345678")
+        self.client.force_login(old)
+        self.post("accounts:telegram_webapp", {"initData": make_init_data({"id": 9, "first_name": "T"})})
+        old.refresh_from_db()
+        self.assertIsNone(old.telegram_id)
+        self.assertNotEqual(User.objects.get(telegram_id=9).pk, old.pk)
+
+    def test_order_needs_telegram_verified_phone(self):
+        user = User.objects.create_user("t1", telegram_id=5)  # Telegram bilan kirgan, raqam ulashilmagan
+        self.client.force_login(user)
+        res = self.post("orders:place", {"items": [], "phone": "+998901234567"})
+        self.assertEqual(res.status_code, 401)
+        self.assertTrue(res.json()["needLogin"])
+        self.client.logout()
+        res = self.post("orders:place", {"items": []})  # mehmon — buyurtma yo'q
+        self.assertEqual(res.status_code, 401)

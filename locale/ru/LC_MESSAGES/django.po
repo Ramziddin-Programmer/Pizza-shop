@@ -209,6 +209,10 @@ msgid "Password reset by email is not available. Ask the Super Admin to reset yo
 msgstr "Восстановление пароля по email недоступно. Попросите Супер Админа сбросить пароль."
 
 #: apps/accounts/views.py
+msgid "Please log in with Telegram."
+msgstr "Пожалуйста, войдите через Telegram."
+
+#: apps/accounts/views.py
 msgid "Please share your own phone number."
 msgstr "Пожалуйста, поделитесь своим номером."
 
@@ -1531,6 +1535,10 @@ msgstr "Заказ #%(id)s создан. Оплатите картой / Click �
 #: apps/orders/views.py
 msgid "Pre-order #%(id)s accepted for %(time)s."
 msgstr "Предзаказ #%(id)s принят на %(time)s."
+
+#: apps/orders/views.py
+msgid "Share your phone number in our Telegram bot to place an order."
+msgstr "Чтобы оформить заказ, поделитесь номером в нашем Telegram-боте."
 
 #: apps/orders/views.py
 msgid "Staff accounts cannot place orders. Log in with a customer account."
